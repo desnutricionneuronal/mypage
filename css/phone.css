@@ -49,7 +49,10 @@ html.dx-phone #window-layer { position: fixed; inset: 0; }
 /* La app ocupa toda la pantalla, también detrás de la barra de abajo (sin huecos donde se vea el fondo) */
 html.dx-phone .win { padding-bottom: var(--ph-nav) !important; box-sizing: border-box; }
 html.dx-phone .win-frame { background: #eef7fd; }
-html.dx-phone.ph-app #wallpaper, html.dx-phone.ph-app #desktop-icons, html.dx-phone.ph-app #sticky-layer, html.dx-phone.ph-app #sticky-top-layer { visibility: hidden; }
+html.dx-phone.ph-app #wallpaper, html.dx-phone.ph-app #desktop-icons, html.dx-phone.ph-app #sticky-layer, html.dx-phone.ph-app #sticky-top-layer { visibility: hidden; content-visibility: hidden; }
+/* ⚡ Rendimiento: lo que no se ve (el inicio detrás de una app, las apps minimizadas, el conejito escondido) no se dibuja ni se anima */
+html.dx-phone .win.minimized { content-visibility: hidden; }
+html.dx-phone.ph-app .dx-fab *, html.dx-phone.ph-sheet-open .dx-fab * { animation-play-state: paused !important; }
 html.dx-phone.ph-app body { background: #eef7fd; }
 html.dx-phone .win-opening { animation: phAppOpen .22s cubic-bezier(.2,.9,.25,1); }
 @keyframes phAppOpen { from { opacity: .4; transform: translateY(18px); } }
@@ -65,17 +68,18 @@ html.dx-phone .win-body input:not([type=checkbox]):not([type=radio]):not([type=r
 html.dx-phone .win.minimized { transform: translateY(40px) scale(.94); }
 html.dx-phone .win:not(.active) .win-titlebar { opacity: 1; }
 /* Barra de arriba: azul brillante, «‹ Inicio» a la izquierda, el nombre al medio y ✕ para cerrar */
-html.dx-phone .win-titlebar { flex: 0 0 calc(58px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 8px 0; gap: 8px; touch-action: manipulation;
+html.dx-phone .win-titlebar { flex: 0 0 calc(34px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 6px 0 12px; gap: 6px; touch-action: manipulation;
   background: linear-gradient(180deg, #c6e9ff 0%, #78c4f6 48%, #4eaaee 52%, #8bd0fa 100%); border-bottom: 1px solid #3f8fcc; box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
 html.dx-phone .win-icon { display: none; }
-html.dx-phone .win-title { text-align: center; color: #fff; font-size: 19px; text-shadow: 0 1px 2px rgba(20,80,140,.55); }
+html.dx-phone .win-title { text-align: left; color: #fff; font-size: 14.5px; text-shadow: 0 1px 2px rgba(20,80,140,.55); }
 html.dx-phone .wmin, html.dx-phone .wmax { display: none; }
 html.dx-phone .win-buttons { align-self: center; box-shadow: none; border-radius: 20px; overflow: visible; }
-html.dx-phone .ph-back, html.dx-phone .wbtn.wclose { flex: none; height: 42px; border-radius: 21px; border: 1px solid #7fb6dd; color: #1f5f99; cursor: pointer;
+html.dx-phone .ph-back { display: none !important; }
+html.dx-phone .wbtn.wclose { flex: none; height: 26px; border-radius: 13px; border: 1px solid #7fb6dd; color: #1f5f99; cursor: pointer;
   font: 700 16px 'Trebuchet MS', Verdana, sans-serif; text-shadow: 0 1px 0 #fff; background: var(--ph-btn); box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(20,80,140,.3); }
 html.dx-phone .ph-back { padding: 0 14px 0 12px; }
-html.dx-phone .wbtn.wclose { width: 46px; background: linear-gradient(180deg, #fff 0%, #ffeef3 46%, #ffd5e0 54%, #fff0f4 100%); border-color: #eaa0b6; }
-html.dx-phone .wbtn.wclose i::before, html.dx-phone .wbtn.wclose i::after { width: 16px; height: 3px; background: #d0577a; box-shadow: none; }
+html.dx-phone .wbtn.wclose { width: 34px; background: linear-gradient(180deg, #fff 0%, #ffeef3 46%, #ffd5e0 54%, #fff0f4 100%); border-color: #eaa0b6; }
+html.dx-phone .wbtn.wclose i::before, html.dx-phone .wbtn.wclose i::after { width: 12px; height: 2.5px; background: #d0577a; box-shadow: none; }
 html.dx-phone .ph-back:active, html.dx-phone .wbtn.wclose:active { filter: brightness(.93); }
 html:not(.dx-phone) .ph-back { display: none; }
 /* Con una app al frente, el conejito flotante se esconde (no tapa botones); en el inicio vuelve */
@@ -146,7 +150,7 @@ html.dx-phone .toast { font-size: 15px; }
 .ph-seg button + button { border-left: 1px solid #a9d2ef; }
 .ph-seg button.on { background: linear-gradient(180deg, #d9f3ff, #8fd0ff 50%, #6cbcf5); color: #fff; text-shadow: 0 1px 1px rgba(20,80,140,.5); }
 .ph-set-go { flex: none; min-height: 42px; padding: 0 16px; border-radius: 21px; border: 1px solid #a9d2ef; background: var(--ph-btn, #fff); color: #2c5f8e; font: 700 15px 'Trebuchet MS', Verdana, sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 #fff; }
-html.dx-phone .win[data-app="settings"] .win-body > * { zoom: 1; }
+
 
 /* Mantener apretado no selecciona texto de la interfaz (sí en campos y textos de las apps) */
 html.dx-phone #desktop, #ph-nav, html.dx-phone .win-titlebar, html.dx-phone .xw, html.dx-phone .ctx-menu, #ph-sheet { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -207,7 +211,14 @@ html.dx-phone .app-assistant .as-head:not(#_) { flex-wrap: wrap; row-gap: 6px; }
 /* ---------- Ícono apretado: se agranda, tiembla y muestra la ✕ ---------- */
 html.dx-phone .desk-icon-img { position: relative; }
 html.dx-phone .desk-icon.ph-jiggle .desk-icon-img { animation: phJig .26s ease-in-out infinite alternate; transform-origin: 50% 60%; }
-@keyframes phJig { from { transform: scale(1.1) rotate(-3deg); } to { transform: scale(1.1) rotate(3deg); } }
+@keyframes phJig { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+html.dx-phone .desk-icon.ph-jiggle:nth-child(even) .desk-icon-img { animation-delay: -.13s; }
+/* Modo edición: los íconos se agarran con el dedo (sin que la página se mueva) */
+html.dx-phone.ph-editing #desktop-icons .desk-icon, html.dx-phone #desktop-icons .desk-icon { touch-action: none; }
+html.dx-phone .desk-icon.ph-drag-src { opacity: .25; }
+html.dx-phone .desk-icon.ph-drag-src .desk-icon-img { animation: none; }
+html.dx-phone .desk-icon.ph-ghost { position: fixed !important; z-index: 2147482950; pointer-events: none; margin: 0; transform: scale(1.18); filter: drop-shadow(0 10px 14px rgba(0,30,70,.4)); transition: transform .12s; }
+.ph-ghost .desk-icon-img { animation: none !important; }
 .ph-x { position: absolute; top: -9px; left: -9px; z-index: 2; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; pointer-events: auto; cursor: pointer;
   font: 700 14px/1 'Trebuchet MS', Verdana, sans-serif; color: #fff; text-shadow: 0 1px 1px rgba(120,0,40,.5);
   background: radial-gradient(circle at 40% 30%, #ffc2d1 0, #f06b8e 45%, #d23e66 100%); border: 2px solid #fff; box-shadow: 0 2px 5px rgba(120,0,40,.35); animation: none; }
@@ -221,3 +232,107 @@ html.dx-phone .desk-icon.ph-jiggle .desk-icon-img { animation: phJig .26s ease-i
   font: 700 13px 'Trebuchet MS', Verdana, sans-serif; color: #b02a52; text-shadow: none;
   background: linear-gradient(180deg, #fff, #ffeef3 50%, #ffdbe5 51%, #fff3f6); border: 1px solid #f0a5bb; box-shadow: 0 4px 12px rgba(120,0,40,.25), inset 0 1px 0 #fff; animation: phUnpinIn .18s ease; }
 @keyframes phUnpinIn { from { opacity: 0; } }
+
+/* ---------- Apps abiertas: baraja de tarjetas (deslizar a los costados, tocar para abrir, arriba para cerrar) ---------- */
+#ph-deck { position: fixed; left: 0; right: 0; top: 0; bottom: var(--ph-nav); z-index: 49991; display: flex; flex-direction: column; color: #fff;
+  background: radial-gradient(120% 60% at 50% 0%, rgba(140,200,245,.55), transparent 70%), rgba(18,52,86,.72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); animation: phDeckIn .2s ease; -webkit-user-select: none; user-select: none; }
+@keyframes phDeckIn { from { opacity: 0; } }
+.ph-deck-head { display: flex; align-items: center; gap: 8px; padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 4px; font: 700 17px 'Trebuchet MS', Verdana, sans-serif; text-shadow: 0 1px 2px rgba(0,30,60,.5); }
+.ph-deck-count:not(:empty) { min-width: 22px; padding: 1px 7px; border-radius: 11px; background: rgba(255,255,255,.25); font-size: 13px; text-align: center; }
+.ph-deck-track { flex: 1; display: flex; align-items: center; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  padding: 0 calc((100vw - var(--card-w)) / 2); scrollbar-width: none; overscroll-behavior: contain; }
+.ph-deck-track::-webkit-scrollbar { display: none; }
+.ph-card { flex: none; width: var(--card-w); scroll-snap-align: center; display: flex; flex-direction: column; gap: 6px; touch-action: pan-x; cursor: pointer;
+  transition: transform .22s cubic-bezier(.2,.9,.25,1), opacity .22s, width .22s, margin .22s; }
+.ph-card.dragging { transition: none; }
+.ph-card.shrink { width: 0 !important; margin-right: -16px; opacity: 0; }
+.ph-card-head { display: flex; align-items: center; gap: 8px; padding: 0 2px; min-width: 0; }
+.ph-card-ic { width: 26px; height: 26px; flex: none; } .ph-card-ic svg { width: 100%; height: 100%; display: block; }
+.ph-card-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 15px 'Trebuchet MS', Verdana, sans-serif; text-shadow: 0 1px 2px rgba(0,30,60,.6); }
+.ph-card-x { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); background: rgba(255,255,255,.2); color: #fff; font-size: 14px; cursor: pointer; }
+.ph-card-shot { position: relative; width: var(--card-w); height: var(--card-h); overflow: hidden; border-radius: 18px; background: #eef7fd; pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.55), 0 14px 30px rgba(0,20,50,.45); }
+.ph-card-scale { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.ph-card-scale > .win { position: absolute !important; display: flex; opacity: 1 !important; visibility: visible !important; content-visibility: visible !important; animation: none !important; }
+.ph-snap-media { width: 100%; height: 100%; min-height: 80px; background: linear-gradient(135deg, #cfe6f7, #eef7fd); }
+.ph-card:active .ph-card-shot { filter: brightness(.96); }
+.ph-deck-empty { margin: auto; text-align: center; font: 700 17px/1.5 'Trebuchet MS', Verdana, sans-serif; opacity: .9; }
+.ph-deck-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 16px 14px; }
+.ph-deck-hint { font-size: 12.5px; opacity: .8; text-align: center; }
+.ph-deck-all { min-height: 38px; padding: 0 18px; border-radius: 19px; border: 1px solid rgba(255,255,255,.65); background: rgba(255,255,255,.18); color: #fff; font: 700 14px 'Trebuchet MS', Verdana, sans-serif; cursor: pointer; }
+.ph-deck-all[hidden], .ph-deck-hint[hidden] { display: none; }
+/* ---------- 📝 Notas en el celular: lista cómoda, «＋» al alcance del pulgar y editor sin amontonar ---------- */
+.n-fab { display: none; }
+.n-more { display: none; }
+html.dx-phone .app-notes .n-fab { display: grid; place-items: center; position: absolute; right: 16px; bottom: 16px; z-index: 5; width: 60px; height: 60px; padding: 0; border-radius: 50%; cursor: pointer;
+  font: 700 32px/1 'Trebuchet MS', Verdana, sans-serif; color: #fff; text-shadow: 0 1px 2px rgba(120,80,0,.4); border: 2px solid #fff;
+  background: radial-gradient(circle at 35% 25%, #fff3b0 0, #f8cf45 45%, #e9a923 100%); box-shadow: 0 6px 16px rgba(140,100,0,.35), inset 0 1px 0 rgba(255,255,255,.7); }
+html.dx-phone .app-notes .n-fab:active { transform: scale(.92); }
+html.dx-phone .app-notes.editing .n-fab { display: none; }
+html.dx-phone .app-notes .n-top > .btn.primary { display: none; }
+html.dx-phone .app-notes .n-top { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 10px; }
+html.dx-phone .app-notes .n-top select, html.dx-phone .app-notes .n-top .search { max-width: none; width: 100%; box-sizing: border-box; }
+html.dx-phone .app-notes .n-grid { columns: 2; column-gap: 10px; padding: 10px 10px 90px; }
+html.dx-phone .app-notes .n-card { margin-bottom: 10px; }
+html.dx-phone .app-notes .n-card:hover { transform: rotate(var(--rot, 0deg)); }
+/* Editor: arriba «← Notas», el estado y «⋯» (fijar, adhesiva, vincular, eliminar); la carpeta en otra línea */
+html.dx-phone .app-notes .n-pc { display: none !important; }
+html.dx-phone .app-notes .n-more { display: inline-flex; min-width: 44px; justify-content: center; font-size: 20px; }
+html.dx-phone .app-notes .n-ed-head { padding: 8px 10px; row-gap: 6px; }
+html.dx-phone .app-notes .n-where { order: 10; flex-basis: 100%; }
+html.dx-phone .app-notes .n-where select { max-width: none; flex: 1; }
+html.dx-phone .app-notes .n-title { font-size: 22px; padding: 10px 14px 4px; }
+html.dx-phone .app-notes .n-toolbar { flex-wrap: nowrap; overflow-x: auto; padding: 6px 10px; gap: 5px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  border-top: 1px dashed rgba(160,150,100,.25); border-bottom: 1px dashed rgba(160,150,100,.25); }
+html.dx-phone .app-notes .n-toolbar::-webkit-scrollbar { display: none; }
+html.dx-phone .app-notes .tbtn { flex: none; min-width: 42px; height: 42px; font-size: 17px; border-color: rgba(160,150,100,.25); }
+html.dx-phone .app-notes .n-body { font-size: 17px; line-height: 1.65; padding: 12px 16px 40px; }
+html.dx-phone .app-notes .n-body ul.chk > li { padding-left: 36px; min-height: 30px; margin: 6px 0; }
+html.dx-phone .app-notes .n-body ul.chk > li::before { width: 24px; height: 24px; top: 1px; border-radius: 7px; }
+html.dx-phone .app-notes .n-ed-foot { padding: 8px 12px; }
+html.dx-phone .app-notes .n-color { width: 30px; height: 30px; }
+html.dx-phone .app-notes .n-colors { gap: 8px; flex-wrap: wrap; }
+/* ---------- 📅 Calendario en el celular: mes compacto arriba, la agenda del día elegido abajo ---------- */
+.c-menu, .c-fab, .c-swipehint { display: none; }
+@keyframes cSlideL { from { transform: translateX(40px); opacity: .3; } }
+@keyframes cSlideR { from { transform: translateX(-40px); opacity: .3; } }
+.c-grid.c-slide-l { animation: cSlideL .22s ease-out; }
+.c-grid.c-slide-r { animation: cSlideR .22s ease-out; }
+html.dx-phone .app-cal .c-pc, html.dx-phone .app-cal .c-close, html.dx-phone .app-cal .c-hint { display: none !important; }
+html.dx-phone .app-cal .c-head { flex-wrap: nowrap; gap: 6px; padding: 8px 10px; }
+html.dx-phone .app-cal .c-head .grow { display: none; }
+html.dx-phone .app-cal .c-title { flex: 1; min-width: 0; text-align: center; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.dx-phone .app-cal .c-head .ibtn { min-width: 40px; min-height: 40px; order: 0; }
+html.dx-phone .app-cal .c-head .ibtn:nth-child(2) { order: 2; }
+html.dx-phone .app-cal .c-title { order: 1; }
+html.dx-phone .app-cal .c-head > .btn.blue { order: 3; }
+html.dx-phone .app-cal .c-menu { display: inline-flex; order: 4; min-width: 40px; justify-content: center; font-size: 18px; }
+html.dx-phone .app-cal .c-draghint { display: none; }
+/* Todo en una sola columna que se desliza hacia abajo: el mes y debajo el día */
+html.dx-phone .app-cal .c-body { display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; }
+html.dx-phone .app-cal .c-month { flex: none; overflow: visible; padding: 6px 8px 2px; touch-action: pan-y; }
+html.dx-phone .app-cal .c-week { gap: 3px; font-size: 12px; }
+html.dx-phone .app-cal .c-grid { grid-auto-rows: minmax(52px, auto); gap: 3px; grid-template-rows: none; }
+html.dx-phone .app-cal .c-day { flex-direction: row; flex-wrap: wrap; align-content: flex-start; gap: 2px; padding: 3px 3px 4px; border-radius: 10px; }
+html.dx-phone .app-cal .c-num { flex-basis: 100%; justify-content: center; position: relative; font-size: 13.5px; }
+html.dx-phone .app-cal .c-num span:first-child { min-width: 26px; height: 26px; }
+html.dx-phone .app-cal .c-count { position: absolute; top: -5px; right: -5px; font-size: 9px; padding: 0 3px; line-height: 14px; }
+html.dx-phone .app-cal .c-day.on { box-shadow: 0 0 0 2.5px #4fb7a8; background: #effaf8; }
+/* Eventos = puntitos de color; materias = rayita de color */
+html.dx-phone .app-cal .c-day .c-ev { width: 8px; height: 8px; min-height: 0 !important; flex: none; padding: 0; margin: 0 auto 0 0; border-radius: 50%; font-size: 0; box-shadow: none; }
+html.dx-phone .app-cal .c-day .c-ev:first-of-type { margin-left: auto; }
+html.dx-phone .app-cal .c-day .c-ev:last-of-type { margin-right: auto; }
+html.dx-phone .app-cal .c-more { flex-basis: 100%; text-align: center; font-size: 9.5px; padding: 0; }
+html.dx-phone .app-cal .c-subjs { order: 5; flex-basis: 100%; flex-wrap: nowrap; gap: 2px; margin: 2px 0 0; }
+html.dx-phone .app-cal .c-subj { flex: 1; height: 4px; min-width: 0; padding: 0; font-size: 0; border-radius: 2px; border: 0; background: var(--fc); }
+html.dx-phone .app-cal .c-swipehint { display: block; margin: 6px 4px 0; text-align: center; font-size: 12px; color: #5f9e98; }
+/* Agenda del día elegido (debajo del mes, no tapándolo) */
+html.dx-phone .app-cal .c-panel { display: flex !important; position: static; inset: auto; flex: none; overflow: visible; margin: 8px 8px 90px; padding: 12px; border: 1px solid #d3eeea; border-radius: 18px; background: #fffdfb; box-shadow: 0 3px 12px rgba(40,120,110,.1); }
+html.dx-phone .app-cal .c-panel-head { font-size: 17px; }
+html.dx-phone .app-cal .c-evrow, html.dx-phone .app-cal .c-task { min-height: 48px; }
+html.dx-phone .app-cal .c-evbtns .btn { min-width: 40px; }
+html.dx-phone .app-cal .c-fab { display: grid; place-items: center; position: absolute; right: 16px; bottom: 16px; z-index: 6; width: 58px; height: 58px; padding: 0; border-radius: 50%; cursor: pointer;
+  font: 700 30px/1 'Trebuchet MS', Verdana, sans-serif; color: #fff; text-shadow: 0 1px 2px rgba(0,80,70,.4); border: 2px solid #fff;
+  background: radial-gradient(circle at 35% 25%, #b9f3e6 0, #4fc7b3 45%, #2f9f8f 100%); box-shadow: 0 6px 16px rgba(0,90,80,.35), inset 0 1px 0 rgba(255,255,255,.7); }
+html.dx-phone .app-cal .c-fab:active { transform: scale(.92); }

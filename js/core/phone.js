@@ -101,7 +101,7 @@
      Si no alcanza el lugar, primero se juntan los íconos y después se achican un poco los widgets. */
   let fitting = false;
   function fitHome() {
-    if (!P.on || fitting) return;
+    if (!P.on || fitting || root.classList.contains('ph-app')) return;   // con una app al frente el inicio no se dibuja: se acomoda al volver
     const d = document.getElementById('desktop'), st = document.getElementById('sticky-layer'), ic = document.getElementById('desktop-icons');
     if (!d || !d.clientHeight) return;
     fitting = true;
@@ -344,7 +344,8 @@
   function settingsApp(ctx) {
     const box = h('div.app.ph-settings');
     const sw = (on, run) => h('button.ph-switch', { type: 'button', role: 'switch', 'aria-checked': String(!!on), class: on ? 'ph-switch on' : 'ph-switch',
-      on: { click: async () => { await run(!on); render(); } } }, h('i'));
+      // Se ve el cambio al instante; después se guarda (si falla, vuelve a como estaba)
+      on: { click: async e => { const b = e.currentTarget; b.classList.toggle('on', !on); b.setAttribute('aria-checked', String(!on)); try { await run(!on); } finally { render(true); } } } }, h('i'));
     const row = (ic, title, sub, control) => h('div.ph-set-row', h('span.ph-set-ic', ic), h('div.ph-set-txt', h('b', title), sub ? h('small', sub) : null), control);
     const group = (title, ...rows) => h('section.ph-set-group', h('h3', title), h('div.ph-set-card', ...rows.filter(Boolean)));
     const go = (label, run) => h('button.ph-set-go', { type: 'button', on: { click: run } }, label, ' ›');
@@ -366,7 +367,7 @@
           row('⛶', 'Pantalla completa', 'Oculta la barra del navegador', sw(!!document.fullscreenElement, async () => { await DX.wm.toggleFullscreen(); })),
           row('🔒', 'Pantalla de bloqueo', 'Al abrir: hora, pendientes y «deslizá para desbloquear»', sw(P.lockOn(), v => S.setSetting('phoneLock', v))),
           row('🔠', 'Tamaño del texto', null, h('div.ph-seg', TEXT_SIZES.map(t => h('button', { type: 'button', class: t.id === textScale() ? 'on' : '',
-            on: { click: async () => { await S.setSetting('phoneTextScale', t.id); applyText(); render(); } } }, t.label)))),
+            on: { click: e => { const seg = e.currentTarget.parentElement; seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === e.currentTarget)); root.style.setProperty('--ph-zoom', String(t.id)); S.setSetting('phoneTextScale', t.id).then(() => render(true)); } } }, t.label)))),
           row('🖼', 'Fondo de pantalla', null, go('Cambiar', () => DX.wm.wallpaperDialog()))),
         group('Pet',
           row('🐰', 'Conejito flotante', 'El pet en la pantalla de inicio', sw(fab, async v => { await S.setSetting('assistFab', v); if (DX.assistFab && DX.assistFab.sync) DX.assistFab.sync(); })),

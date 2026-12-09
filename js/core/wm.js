@@ -382,6 +382,19 @@
       else await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
     } catch (err) { DX.ui.toast('El navegador no permitió la pantalla completa.'); }
   };
+  /* El selector de archivos del celular (elegir una imagen de fondo, una foto…) saca al navegador de pantalla completa,
+     y no deja volver solo: se vuelve a pantalla completa con el próximo toque. */
+  let fsBack = 0;
+  const nativeInputClick = HTMLInputElement.prototype.click;
+  HTMLInputElement.prototype.click = function () { if (this.type === 'file' && document.fullscreenElement) fsBack = Date.now(); return nativeInputClick.call(this); };
+  const fsReenter = () => {
+    if (!fsBack) return;
+    if (document.fullscreenElement || Date.now() - fsBack > 10 * 60000) { fsBack = 0; return; }
+    fsBack = 0;
+    try { const p = document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } catch (err) { /* nada */ }
+  };
+  document.addEventListener('pointerup', fsReenter, true);
+  document.addEventListener('keydown', fsReenter, true);
   function onViewportChange() {
     for (const w of windows.values()) { if (w.snapped) WM.snap(w.id, w.snapped); else if (!w.maximized) applyBounds(w); notifyResize(w); }
     if (els && els.icons) layoutIcons();

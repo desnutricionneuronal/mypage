@@ -256,7 +256,7 @@
     const el = h('div#dx-welcome', { role: 'dialog', 'aria-label': 'Inicio de sesión', on: { click: () => { pop.hidden = true; } } },
       h('div.wl-bg'), h('div.wl-glow'), swoosh, motes, sparks,
       h('div.wl-center', ava, name, mailRow, h('div.wl-entry', field, pass, apass, go), change, status, createBtn, newAcct, offline),
-      h('div.wl-brand', h('span.wl-logo', { html: U.uniqIds(DX.appIcons.assistant || '') }), h('span', 'bunny', h('b', 'OS'))),
+      h('div.wl-brand', (DX.bunnyReadingImg ? h('span.wl-logo.wl-logo-read', h('img', { src: DX.bunnyReadingImg, alt: '', draggable: 'false' })) : h('span.wl-logo', { html: U.uniqIds(DX.appIcons.assistant || '') })), h('span', 'bunny', h('b', 'OS'))),
       opts, pop, full, picker);
     document.body.append(el);
     // 🖼 Fondo con tu imagen (si está): reemplaza el degradé y las líneas dibujadas
