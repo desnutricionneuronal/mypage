@@ -36,9 +36,9 @@
     long: { label: 'Pausa larga', ic: '💤', c: '#a08fe0' },
   };
 
-  /* ---------- BunnyBuddy, la mascota, acompaña el Pomodoro ---------- */
+  /* ---------- Vinny, la mascota, acompaña el Pomodoro ---------- */
   let bunnyN = 0;
-  /** Dibujo de BunnyBuddy: el mismo de su ícono. Una personita Frutiger Aero gordita, verde y
+  /** Dibujo de Vinny: el mismo de su ícono. Una personita Frutiger Aero gordita, verde y
       brillante, con orejitas de conejo. NO tiene ojos, boca ni nada rosa: el momento se nota
       solo por lo que tiene al lado (lápiz, taza, zZ, zanahoria) y por las orejas. */
   function bunnySVG(mood) {
@@ -50,11 +50,11 @@
       : mood === 'long' ? '<g class="pbb-z" fill="#8f7fd6" font-weight="900" font-family="Segoe UI, sans-serif"><text x="88" y="38" font-size="14">z</text><text x="98" y="26" font-size="18">z</text><text x="108" y="12" font-size="22">Z</text></g>'
       : mood === 'done' ? '<g class="pbb-carrot" transform="rotate(-25 100 96)"><path d="M92 86l18 4-14 28z" fill="#f39b4a" stroke="#d8782a" stroke-width="1.6" stroke-linejoin="round"/><path d="M100 84q-3-9 2-12M104 86q2-9 8-10M98 86q-8-5-7-11" stroke="#62b043" stroke-width="3" fill="none" stroke-linecap="round"/></g>'
       : '';
-    // La mascota del Pomodoro es la imagen de BunnyBuddy leyendo (js/study/bunny-img.js).
+    // La mascota del Pomodoro es la imagen de Vinny leyendo (js/study/bunny-img.js).
     // Mientras se concentra, lee; en las pausas aparece su taza, las zZ o la zanahoria al lado.
     if (DX.bunnyImg) {
       const side = mood === 'focus' ? '' : extra;
-      return `<img class="pbb pbb-img" src="${DX.bunnyImg}" alt="BunnyBuddy leyendo" draggable="false">${side ? `<svg class="pbb-extra" viewBox="80 0 44 124" aria-hidden="true">${side}</svg>` : ''}`;
+      return `<img class="pbb pbb-img" src="${DX.bunnyImg}" alt="Vinny leyendo" draggable="false">${side ? `<svg class="pbb-extra" viewBox="80 0 44 124" aria-hidden="true">${side}</svg>` : ''}`;
     }
     // (Respaldo si faltara la imagen) Silueta única (orejas + cabeza + cuerpo) con un solo contorno
     // Orejas finitas y juntas (como un conejo de verdad)
@@ -77,9 +77,9 @@
       <path d="M24 116c3-11 16-18 36-18s33 7 36 18c-20-5-52-5-72 0z" fill="url(#${id}s)" opacity=".75"/>
       ${extra}</svg>`;
   }
-  /** Lo que dice BunnyBuddy en cada momento (cambia cada un rato mientras estudiás). */
+  /** Lo que dice Vinny en cada momento (cambia cada un rato mientras estudiás). */
   const BUNNY_SAYS = {
-    // BunnyBuddy es reservado: habla poco, con respeto, y hace bien su trabajo.
+    // Vinny es reservado: habla poco, con respeto, y hace bien su trabajo.
     ready: ['Cuando quieras, empezamos.', 'Elegí un pendiente y tocá ▶ Empezar.'],
     focus: ['Yo cuido el tiempo.', 'Vas bien.', 'Sigo acá.'],
     pause: ['En pausa. Sin apuro.'],
@@ -194,10 +194,10 @@
   const floatChip = h('button.pomo-float', { type: 'button', hidden: true, title: 'Abrir el Pomodoro', on: { click: () => ST.open('pomodoro') } });
   function paintFloat() {
     if (!st) return;
-    // Con el conejito flotante prendido, la cuenta la lleva BunnyBuddy en su burbujita (assistant.js)
+    // Con el conejito flotante prendido, la cuenta la lleva Vinny en su burbujita (assistant.js)
     const show = !viewing && (st.running || (st.sessionStart && st.phase === 'focus')) && !(S.setting('assistFab', true) && DX.assistFab && DX.assistFab.el && !DX.assistFab.el.hidden);
     floatChip.hidden = !show;
-    if (show) { floatChip.style.setProperty('--pc', PH[st.phase].c); floatChip.innerHTML = `<svg class="pomo-chip-bb" viewBox="0 0 24 24" aria-hidden="true"><g fill="#8fd166" stroke="#62b043" stroke-width="1.2" stroke-linejoin="round"><rect x="9" y="1.5" width="2.5" height="10" rx="1.25" transform="rotate(-5 10.25 11)"/><rect x="12.5" y="1.5" width="2.5" height="10" rx="1.25" transform="rotate(5 13.75 11)"/><ellipse cx="12" cy="13" rx="5.6" ry="5"/><path d="M2.5 23.5c0-4.5 4.2-7 9.5-7s9.5 2.5 9.5 7z"/></g></svg> ${PH[st.phase].ic} ${mmss(PM.left())}${st.running ? '' : ' ⏸'}`; floatChip.title = 'Pomodoro con BunnyBuddy'; }
+    if (show) { floatChip.style.setProperty('--pc', PH[st.phase].c); floatChip.innerHTML = `<svg class="pomo-chip-bb" viewBox="0 0 24 24" aria-hidden="true"><g fill="#8fd166" stroke="#62b043" stroke-width="1.2" stroke-linejoin="round"><rect x="9" y="1.5" width="2.5" height="10" rx="1.25" transform="rotate(-5 10.25 11)"/><rect x="12.5" y="1.5" width="2.5" height="10" rx="1.25" transform="rotate(5 13.75 11)"/><ellipse cx="12" cy="13" rx="5.6" ry="5"/><path d="M2.5 23.5c0-4.5 4.2-7 9.5-7s9.5 2.5 9.5 7z"/></g></svg> ${PH[st.phase].ic} ${mmss(PM.left())}${st.running ? '' : ' ⏸'}`; floatChip.title = 'Pomodoro con Vinny'; }
   }
   PM.on(paintFloat);
 
@@ -220,7 +220,7 @@
     const R = 92, CIRC = 2 * Math.PI * R;
     const ring = h('div.pomo-ringwrap', { html: `<svg class="pomo-ring" viewBox="0 0 220 220"><circle cx="110" cy="110" r="${R}" class="pomo-track"/><circle cx="110" cy="110" r="${R}" class="pomo-prog" stroke-dasharray="${CIRC}" stroke-dashoffset="0" transform="rotate(-90 110 110)"/></svg>` });
     const time = h('div.pomo-time'), phaseLbl = h('div.pomo-phase');
-    // BunnyBuddy con su globito
+    // Vinny con su globito
     const bunny = h('div.pomo-bunny'), bubble = h('div.pomo-bubble');
     const carrots = h('div.pomo-carrots');
     let lastMood = null, lastSay = -1;
@@ -260,7 +260,7 @@
       for (const b of tabs.children) b.classList.toggle('on', b.dataset.p === st.phase);
       const every = cfg().every; const inSet = st.round % every;
       roundLbl.textContent = `Bloque ${inSet + 1} de ${every} antes de la pausa larga · ${U.plural(st.round, 'bloque', 'bloques')} completos en esta tanda`;
-      // Cara y frase de BunnyBuddy
+      // Cara y frase de Vinny
       const justDone = Date.now() - lastDone < 6000 && st.phase !== 'focus';
       const mood = justDone ? 'done' : st.phase !== 'focus' ? st.phase : st.running ? 'focus' : left < total ? 'pause' : 'ready';
       const face = mood === 'pause' || mood === 'ready' ? 'idle' : mood;
@@ -300,7 +300,7 @@
     }
 
     wrap.append(
-      h('div.st-head', h('h2', 'Pomodoro con BunnyBuddy'), h('span.grow'), h('button.btn.sm', { type: 'button', on: { click: settings } }, '⚙ Ajustes')),
+      h('div.st-head', h('h2', 'Pomodoro con Vinny'), h('span.grow'), h('button.btn.sm', { type: 'button', on: { click: settings } }, '⚙ Ajustes')),
       h('div.pomo-grid',
         h('section.st-card.pomo-main', tabs,
           h('div.pomo-scene', bunny, bubble),
@@ -491,7 +491,7 @@
     if (worst && worst.late) out.push(`⚠ La materia con más atrasos es ${worst.s.name} (${U.plural(worst.late, 'pendiente vencido', 'pendientes vencidos')}).`);
     const noStudy = p.rows.filter(r => (r.pending + r.late) > 0 && r.min === 0);
     if (noStudy.length && p.minutes) out.push(`💡 Tenés pendientes de ${noStudy.slice(0, 3).map(r => r.s.name).join(', ')} pero no registraste estudio de ${noStudy.length === 1 ? 'esa materia' : 'esas materias'} en el Pomodoro.`);
-    if (p.withDue.length >= 3) { const r = Math.round((p.onTime / p.withDue.length) * 100); out.push(r >= 80 ? `✅ Entregás a tiempo el ${r}% de tus pendientes. ¡Muy bien!` : `⏰ Entregaste a tiempo el ${r}%: probá empezar antes con «Plan de estudio» de BunnyBuddy.`); }
+    if (p.withDue.length >= 3) { const r = Math.round((p.onTime / p.withDue.length) * 100); out.push(r >= 80 ? `✅ Entregás a tiempo el ${r}% de tus pendientes. ¡Muy bien!` : `⏰ Entregaste a tiempo el ${r}%: probá empezar antes con «Plan de estudio» de Vinny.`); }
     if (!out.length) out.push('🌱 Todavía hay pocos datos. Usá el Pomodoro y marcá tus pendientes como terminados: acá vas a ver cómo te va.');
     return out;
   }

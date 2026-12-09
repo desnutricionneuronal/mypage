@@ -236,7 +236,7 @@
     const t = { ...task, updatedAt: now() };
     t.title = (t.title || '').trim() || 'Tarea sin título';
     t.dueDate = D.computeDue(t);
-    // Cuándo se marcó como hecho (para «Rendimiento» y los consejos de BunnyBuddy)
+    // Cuándo se marcó como hecho (para «Rendimiento» y los consejos de Vinny)
     const prev = S.get('tasks', t.id);
     if (t.done) { if (!t.doneAt || !(prev && prev.done)) t.doneAt = (prev && prev.done && prev.doneAt) || now(); }
     else t.doneAt = null;
@@ -256,7 +256,7 @@
       t.eventId = null;
     }
     await S.commit({ put, del });
-    // BunnyBuddy te acompaña: cada tarea que terminás lo cansa y lo ensucia un poco
+    // Vinny te acompaña: cada tarea que terminás lo cansa y lo ensucia un poco
     if (t.done && !(prev && prev.done) && DX.bunnyNeeds && DX.bunnyNeeds.didTask) DX.bunnyNeeds.didTask().catch(() => {});
     return t;
   };

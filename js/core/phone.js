@@ -13,9 +13,12 @@
   const DX = window.DX, S = DX.store, U = DX.util, h = U.h;
   const root = document.documentElement;
   const MQ = window.matchMedia('(max-width: 520px), (pointer: coarse) and (max-width: 1024px)');
-  const forced = /[?&]celular\b/.test(location.search);
+  // ⚙ «Sistema» elegido a mano (pantalla de inicio de la compu o Configuración del celular): 'phone' | 'pc' | automático
+  const sys = (() => { try { return localStorage.getItem('dxSystem') || ''; } catch (e) { return ''; } })();
+  const forced = /[?&]celular\b/.test(location.search) || sys === 'phone';
+  const noPhone = sys === 'pc' && !/[?&]celular\b/.test(location.search);
   const P = DX.phone = { on: false };
-  root.classList.toggle('dx-phone', forced || MQ.matches);   // ya desde el arranque (sin mostrar el escritorio de compu un instante)
+  root.classList.toggle('dx-phone', !noPhone && (forced || MQ.matches));   // ya desde el arranque (sin mostrar el escritorio de compu un instante)
 
   /* ---------- El teclado se abre solo si tocás el campo ----------
      En el celular, las apps no pueden poner el cursor solas en un campo de texto (eso abre el teclado):
@@ -34,7 +37,7 @@
   };
 
   function apply() {
-    const v = forced || MQ.matches;
+    const v = !noPhone && (forced || MQ.matches);
     if (v === P.on) return;
     P.on = v;
     root.classList.toggle('dx-phone', v);
@@ -209,7 +212,7 @@
      ✕ = quitarlo del inicio (sigue en «Más aplicaciones»). Tocar en cualquier otro lado = vuelve a la normalidad. */
   function editIcons() {
     let active = null, swallowUntil = 0;
-    const stop = () => { if (!active) return; active.classList.remove('ph-jiggle'); active.querySelectorAll('.ph-x').forEach(x => x.remove()); active = null; };
+    const stop = () => { if (!active) return; active.classList.remove('ph-jiggle'); document.querySelectorAll('.ph-x, .ph-unpin').forEach(x => x.remove()); active = null; };
     document.addEventListener('contextmenu', e => {
       if (!P.on) return;
       const ic = e.target.closest && e.target.closest('#desktop-icons .desk-icon'); if (!ic) return;
@@ -217,12 +220,18 @@
       stop(); active = ic; ic.classList.add('ph-jiggle');
       const def = appDef(ic.dataset.app);
       ic.querySelector('.desk-icon-img').append(h('span.ph-x', { role: 'button', 'aria-label': `Quitar ${def ? def.title : 'la app'} del inicio` }, '✕'));
+      // Botón «Desanclar del inicio» flotando debajo del ícono (fijo en pantalla, sin que lo corte el inicio)
+      const r = ic.getBoundingClientRect(), pill = h('span.ph-unpin', { role: 'button' }, 'Desanclar del inicio');
+      document.body.append(pill);
+      const w = pill.offsetWidth, nav = (document.getElementById('ph-nav') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
+      pill.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2))}px`;
+      pill.style.top = `${r.bottom + 6 + pill.offsetHeight > nav - 4 ? r.top - pill.offsetHeight - 6 : r.bottom + 6}px`;
       if (navigator.vibrate) try { navigator.vibrate(20); } catch (err) { /* sin vibración */ }
     }, true);
     document.addEventListener('pointerdown', e => {
       if (!active) return;
       e.preventDefault(); e.stopImmediatePropagation(); swallowUntil = Date.now() + 700;
-      if (e.target.closest && e.target.closest('.ph-x')) { const id = active.dataset.app; stop(); DX.wm.setIconHidden(id, true); }
+      if (e.target.closest && e.target.closest('.ph-x, .ph-unpin')) { const id = active.dataset.app; stop(); DX.wm.setIconHidden(id, true); }
       else stop();
     }, true);
     // El toque que sale del modo (o que tocó la ✕) no abre nada
@@ -240,14 +249,14 @@
         contextmenu: e => { e.preventDefault(); e.stopPropagation(); DX.ui.menu(e.clientX, e.clientY, [
           { label: 'Abrir', icon: '▶', run: () => { closeSheet(); DX.wm.open(a.id); } },
           onHome
-            ? { label: 'Quitar del inicio', icon: '✕', danger: true, run: async () => { await DX.wm.setIconHidden(a.id, true); openMore(); } }
+            ? { label: 'Desanclar del inicio', icon: '✕', danger: true, run: async () => { await DX.wm.setIconHidden(a.id, true); openMore(); } }
             : { label: 'Anclar al inicio', icon: '📌', run: async () => { await DX.wm.setIconHidden(a.id, false); openMore(); DX.ui.toast(`📌 «${a.title}» quedó en el inicio.`, 'ok'); } },
         ]); },
-      } }, h('span.ph-app-icw', h('span.ph-app-ic', { html: U.uniqIds(a.icon) }), onHome ? h('i.ph-pin', { title: 'Está en el inicio' }, '📌') : null), h('span', a.title));
+      } }, h('span.ph-app-icw', h('span.ph-app-ic', { html: U.uniqIds(a.icon) })), h('span', a.title));
     };
     openSheet('more', 'Más aplicaciones',
       h('div.ph-app-grid', DX.apps.list().map(tile)),
-      h('p.ph-hint', 'Mantené apretada una app para anclarla al inicio (📌 = ya está en el inicio).'));
+      h('p.ph-hint', 'Mantené apretada una app para anclarla al inicio o desanclarla.'));
   }
 
   /* ---------- Atrás (botón de la barra o el «atrás» de Android) ----------
@@ -339,30 +348,41 @@
     const row = (ic, title, sub, control) => h('div.ph-set-row', h('span.ph-set-ic', ic), h('div.ph-set-txt', h('b', title), sub ? h('small', sub) : null), control);
     const group = (title, ...rows) => h('section.ph-set-group', h('h3', title), h('div.ph-set-card', ...rows.filter(Boolean)));
     const go = (label, run) => h('button.ph-set-go', { type: 'button', on: { click: run } }, label, ' ›');
-    function render() {
-      const hidden = DX.wm.hiddenIcons ? DX.wm.hiddenIcons() : [];
+    // Se vuelve a dibujar SOLO si cambió algo: si se redibujara en cada toque (al enfocar la ventana),
+    // el botón tocado desaparece antes de soltar el dedo y el toque no hace nada.
+    let lastSig = null;
+    function render(force) {
       const fab = S.setting('assistFab', true) !== false;
+      const sig = JSON.stringify([fab, !!document.fullscreenElement, P.lockOn(), textScale(), DX.bunnySound ? DX.bunnySound.on() : 0, DX.bunnyCareOn ? DX.bunnyCareOn() : 0,
+        DX.gsync ? [DX.gsync.enabled(), DX.gsync.state] : 0, DX.profiles ? [DX.profiles.list().length, DX.profiles.current] : 0]);
+      if (!force && sig === lastSig) return;
+      lastSig = sig;
       box.replaceChildren(
+        group('Sistema',
+          row('🖥', 'Versión del sistema', 'Pasar a bunnyOS Escritorio (la de la compu)', go('Cambiar', () => { try { localStorage.setItem('dxSystem', 'pc'); } catch (e) { /* nada */ } location.reload(); })),
+          DX.profiles && DX.profiles.list().length > 1 ? row('👥', 'Perfil', DX.profiles.me().name || 'Perfil principal', h('select.ph-set-sel', { on: { change: e => DX.profiles.switchTo(e.target.value, { showLogin: false }) } },
+            DX.profiles.list().map(p => h('option', { value: p.id, selected: p.id === DX.profiles.current }, p.name || 'Perfil principal')))) : null),
         group('Pantalla',
           row('⛶', 'Pantalla completa', 'Oculta la barra del navegador', sw(!!document.fullscreenElement, async () => { await DX.wm.toggleFullscreen(); })),
           row('🔒', 'Pantalla de bloqueo', 'Al abrir: hora, pendientes y «deslizá para desbloquear»', sw(P.lockOn(), v => S.setSetting('phoneLock', v))),
           row('🔠', 'Tamaño del texto', null, h('div.ph-seg', TEXT_SIZES.map(t => h('button', { type: 'button', class: t.id === textScale() ? 'on' : '',
             on: { click: async () => { await S.setSetting('phoneTextScale', t.id); applyText(); render(); } } }, t.label)))),
           row('🖼', 'Fondo de pantalla', null, go('Cambiar', () => DX.wm.wallpaperDialog()))),
-        group('BunnyBuddy',
-          row('🐰', 'Conejito flotante', 'BunnyBuddy en la pantalla de inicio', sw(fab, async v => { await S.setSetting('assistFab', v); if (DX.assistFab && DX.assistFab.sync) DX.assistFab.sync(); })),
-          DX.bunnySound ? row('🔔', 'Sonido', 'Cuando BunnyBuddy te habla', sw(DX.bunnySound.on(), v => DX.bunnySound.setOn(v))) : null,
+        group('Pet',
+          row('🐰', 'Conejito flotante', 'El pet en la pantalla de inicio', sw(fab, async v => { await S.setSetting('assistFab', v); if (DX.assistFab && DX.assistFab.sync) DX.assistFab.sync(); })),
+          DX.bunnySound ? row('🔔', 'Sonido', 'Cuando el pet te habla', sw(DX.bunnySound.on(), v => DX.bunnySound.setOn(v))) : null,
           DX.setBunnyCare ? row('🧼', 'Cuidados', 'Hambre, limpieza, energía y diversión', sw(DX.bunnyCareOn(), v => DX.setBunnyCare(v))) : null),
         group('Datos',
-          DX.gsync ? row('☁', 'Sincronizar con Google Drive', DX.gsync.enabled() ? ({ ok: '✓ Conectado', syncing: 'Sincronizando…', auth: 'Falta volver a conectar', error: 'Hubo un problema' }[DX.gsync.state] || 'Conectado') : 'Celular y PC con los mismos datos', go('Abrir', () => DX.gsync.dialog())) : null,
+          DX.gsync && DX.gsync.loggedIn() ? row('📂', 'Mis archivos en la nube', 'Ver, descargar o borrar', go('Abrir', () => DX.gsync.filesDialog())) : null,
+          DX.gsync && DX.gsync.loggedIn() ? row('⏻', 'Cerrar sesión', DX.gsync.account(), go('Salir', () => DX.gsync.signOut())) : null,
           DX.backup ? row('💾', 'Copia de seguridad', 'Exportar o importar todo', go('Abrir', () => DX.backup.dialog())) : null));
     }
     render();
-    const off = S.on(ch => { if (ch.has('settings:hiddenIcons') || ch.has('settings:assistFab') || ch.has('settings:bunnyCareOn') || ch.has('settings:bunnySoundOn')) render(); });
+    const off = S.on(ch => { if (ch.has('settings:assistFab') || ch.has('settings:bunnyCareOn') || ch.has('settings:bunnySoundOn') || ch.has('settings:phoneTextScale') || ch.has('settings:phoneLock')) render(); });
     const fs = () => render();
     document.addEventListener('fullscreenchange', fs);
     ctx.body.append(box);
-    return { onClose() { if (typeof off === 'function') off(); document.removeEventListener('fullscreenchange', fs); }, onFocus: render };
+    return { onClose() { if (typeof off === 'function') off(); document.removeEventListener('fullscreenchange', fs); }, onFocus: () => render() };
   }
   if (root.classList.contains('dx-phone') && DX.apps && DX.apps.register) {
     DX.apps.register({ id: 'settings', title: 'Configuración', icon: GEAR, accent: '#7fa3c4', description: 'Pantalla completa, bloqueo, texto y más',

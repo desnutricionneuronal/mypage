@@ -1,5 +1,5 @@
 /* =====================================================================
-   «Cuidados» de BunnyBuddy (dentro de la app BunnyBuddy).
+   «Cuidados» de Vinny (dentro de la app Vinny).
    - Barras: limpieza, energía, diversión y hambre (bunny-needs.js).
    - 🧽 Bañar, en dos pasos:
        1) Enjabonar: pasás la esponja por encima y se llena de espuma.
@@ -49,7 +49,7 @@
       return h('div.as-need', { class: `as-need as-need-${k}`, title: tip || '' }, h('span.as-need-l', `${ic} ${label}`), h('span.as-need-bar', fill), val);
     };
     const status = h('p.small.as-care-status');
-    const bun = h('img.as-stage-bun', { src: DX.bunnyIdleImg || DX.bunnyHeadsetImg, alt: 'BunnyBuddy', draggable: 'false', title: 'Arrastralo para levantarlo y tirarlo · frotalo para acariciarlo · clic derecho = pegarle' });
+    const bun = h('img.as-stage-bun', { src: DX.bunnyIdleImg || DX.bunnyHeadsetImg, alt: 'Vinny', draggable: 'false', title: 'Arrastralo para levantarlo y tirarlo · frotalo para acariciarlo · clic derecho = pegarle' });
     const mark = h('div.as-stage-mark', { 'aria-hidden': 'true' });            // 💢 cuando se enoja
     const zzz = h('div.as-stage-zzz', { 'aria-hidden': 'true' }, h('span', 'z'), h('span', 'z'), h('span', 'Z'));
     const tool = h('div.as-tool', { 'aria-hidden': 'true' });                  // 🧽 o 🚿 que sigue al cursor
@@ -221,7 +221,7 @@
       if (adjId === it.id) closeAdj();
       await W8.removeCustom(it.id); renderWearList();
     }
-    /* 👕 ¿A quién vestís? BunnyBuddy o cualquiera de los otros pets (cada uno tiene su ropa). */
+    /* 👕 ¿A quién vestís? Vinny o cualquiera de los otros pets (cada uno tiene su ropa). */
     let wearWho = 'main';
     const BP = () => DX.bunnyPets;
     const wearPets = () => (BP() ? BP().friends().filter(f => !f.dead && !f.boxed) : []);
@@ -243,7 +243,7 @@
       if (wearWho !== 'main' && !list.some(f => f.id === wearWho)) wearWho = 'main';
       wearWhoRow.hidden = !list.length;
       const b = (id, label) => h('button.as-wear-opt.as-who-b' + (wearWho === id ? '.on' : ''), { type: 'button', on: { click: () => { wearWho = id; renderWearList(); } } }, label);
-      wearWhoRow.replaceChildren(h('span.as-adj-l', 'Vestir a:'), b('main', `🐰 ${typeof petName === 'function' ? petName() : 'BunnyBuddy'}`), ...list.map(f => b(f.id, `${f.grow != null && f.grow < 1 ? '🍼' : '🐇'} ${f.name || 'pet'}`)));
+      wearWhoRow.replaceChildren(h('span.as-adj-l', 'Vestir a:'), b('main', `🐰 ${typeof petName === 'function' ? petName() : 'Vinny'}`), ...list.map(f => b(f.id, `${f.grow != null && f.grow < 1 ? '🍼' : '🐇'} ${f.name || 'pet'}`)));
     }
     const wearList = h('div.as-wear-items.as-wear-list');
     function renderWearList() {
@@ -369,8 +369,8 @@
         stage.classList.toggle('corpse', corpse); stage.classList.toggle('floor', corpse); bun.classList.toggle('lying', corpse);
         stage.classList.remove('cold', 'collapsed', 'inbed'); quilt.hidden = true; qItem.hidden = true;
         if (corpse) { status.textContent = `💀 ${petName()} se murió… su cuerpito quedó tirado en el piso. Tocalo para decidir qué hacer.`; return; }
-        if (v.gone) { status.textContent = `${petName()} ya no está… Comprá un 🐰 newpet en la 🛒 Tienda para tener un BunnyBuddy nuevo.`; return; }
-        status.textContent = `🪦 ${petName()} se murió… Ya no podés hacer nada con él. En la 🛒 Tienda: unos 🧪 químicos sospechosos quizás hagan algo sobre la lápida o un 🐰 newpet te da un BunnyBuddy nuevo.`;
+        if (v.gone) { status.textContent = `${petName()} ya no está… Comprá un 🐰 newpet en la 🛒 Tienda para tener un Vinny nuevo.`; return; }
+        status.textContent = `🪦 ${petName()} se murió… Ya no podés hacer nada con él. En la 🛒 Tienda: unos 🧪 químicos sospechosos quizás hagan algo sobre la lápida o un 🐰 newpet te da un Vinny nuevo.`;
         return;
       }
       if (stage.dxDead) { stage.dxDead = false; stage.classList.remove('corpse'); for (const b of tray.querySelectorAll('.as-slot')) b.disabled = false; }
@@ -427,7 +427,7 @@
       const terror = terrorNow();
       setSlot(bedSlot, asleep ? 'Despertar' : hiding || tucked ? 'Sacarlo' : BED.placed ? 'Guardar cama' : 'Cama', asleep || hiding || tucked || BED.placed, !asleep && !hiding && !tucked && bathing,
         asleep ? 'Clic para despertarlo' : hiding || tucked ? 'Clic para sacarlo de la cama'
-          : BED.placed ? 'La cama está en el escenario: arrastrala para moverla, o clic acá para guardarla. Arrastrá a BunnyBuddy hasta la cama para acostarlo.'
+          : BED.placed ? 'La cama está en el escenario: arrastrala para moverla, o clic acá para guardarla. Arrastrá a Vinny hasta la cama para acostarlo.'
           : terror ? 'Está aterrado: arrastrá la cama hasta él y se mete a temblar bajo la mantita'
           : 'Arrastrá la cama al escenario y ponela donde quieras. Si la soltás encima de él y tiene sueño, se duerme; si no, arrastralo vos hasta la cama.');
       const md = mood();
@@ -509,7 +509,7 @@
         Al soltarla vuelve a la bandeja (el baño queda a medias hasta que lo termines).
         Un clic sin arrastrar, con el baño empezado, lo termina. */
     let toolOn = false;
-    /** 🧽🚿 Bañar solo a los otros pets (BunnyBuddy duerme, se escondió o no está) */
+    /** 🧽🚿 Bañar solo a los otros pets (Vinny duerme, se escondió o no está) */
     function petToolDrag(e, k) {
       e.preventDefault();
       toolOn = true; tool.textContent = k === 'rinse' ? '🚿' : '🧽'; stage.classList.add('tooling'); moveTool(e);
@@ -1867,7 +1867,7 @@
       if (ev && ev.type === 'pointerup' && overBed(ev) && !N().get().sleeping) { B.held = false; stage.classList.remove('grabbing'); bun.classList.remove('held'); tuckIn(); return; }   // ¡a la cama!
       if (ev && ev.type === 'pointerup' && pets && pets.petBedAt && !isDead()) {   // 🛏 lo soltaste en la cama de un pet: si hay alguien acostado… ¡cría!
         const key = pets.petBedAt(ev);
-        if (key && !N().get().sleeping && pets.swapToMain) {   // 🛏 BunnyBuddy también duerme en la cama de un pet (todas las camas son iguales)
+        if (key && !N().get().sleeping && pets.swapToMain) {   // 🛏 Vinny también duerme en la cama de un pet (todas las camas son iguales)
           const f = pets.swapToMain(key, BED.placed ? BED.f : null);
           if (f != null) { BED.placed = true; BED.f = f; saveBed(); B.held = false; stage.classList.remove('grabbing'); bun.classList.remove('held'); tuckIn(); if (!N().get().sleeping) pets.mainJoinBed('main'); return; }   // (si no se duerme, igual: ¡cría!)
         }
@@ -1965,14 +1965,14 @@
     ball.hidden = true;
 
     /* ======================= VIDA, SALUD, TIENDA Y MASCOTAS ======================= */
-    const petName = () => (DX.bunnyPets ? DX.bunnyPets.mainName() : 'BunnyBuddy');
+    const petName = () => (DX.bunnyPets ? DX.bunnyPets.mainName() : 'Vinny');
     const INV = () => (DX.coins ? DX.coins.inv() : { lolli: 0, potion: 0 });
     function paintShopSlots() {
       const iv = INV();
       lolliSlot.hidden = !(iv.lolli > 0); lolliSlot.lastChild.textContent = `Paletita (${iv.lolli || 0})`;
       lolliSlot.title = 'Arrastrá la paletita hasta él (o hasta otra mascota) para dársela';
       pillSlot.hidden = !(iv.pills > 0); pillSlot.lastChild.textContent = `Pastillas (${iv.pills || 0})`;
-      pillSlot.title = 'Arrastrá la pastilla hasta un pet enfermo (o hasta BunnyBuddy) para curarlo';
+      pillSlot.title = 'Arrastrá la pastilla hasta un pet enfermo (o hasta Vinny) para curarlo';
       potionSlot.hidden = !(iv.potion > 0); potionSlot.lastChild.textContent = `Químicos (${iv.potion || 0})`;
       potionSlot.title = 'Químicos sospechosos… ¿y si los probás sobre una lápida 🪦?';
       const meat = (iv.meat || []).length; meatSlot.hidden = !meat; meatSlot.lastChild.textContent = `Carne (${meat})`; meatSlot.title = 'Carne… arrastrala hasta una mascota para dársela';
@@ -2048,7 +2048,7 @@
       window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
     }
 
-    /** Arrastrar algo de la bandeja y soltarlo sobre BunnyBuddy u otra mascota (o una lápida). */
+    /** Arrastrar algo de la bandeja y soltarlo sobre Vinny u otra mascota (o una lápida). */
     function dropDrag(e, ic, onDrop) {
       if (e.button !== 0) return;
       e.preventDefault();
@@ -2083,7 +2083,7 @@
         bump('fun', 15); bump('love', 5); bump('hurt', -8); bump('food', 3);
       });
     }
-    /* 💊 Pastillas: curan al que está enfermo (pet o BunnyBuddy). Si no está enfermo, no la gasta. */
+    /* 💊 Pastillas: curan al que está enfermo (pet o Vinny). Si no está enfermo, no la gasta. */
     function pillDrag(e) {
       dropDrag(e, '💊', async (who, fr) => {
         if (who === 'friend') {
@@ -2187,7 +2187,7 @@
         Object.assign(qItem.style, { width: `${w}px`, left: `${B.x + B.face * bw * 0.32 - w / 2}px`, top: `${floorY - (B.jump || 0) - bh * 0.62}px` });
       }
     }
-    function paintQuiltSlot() { quiltSlot.hidden = Q.where !== 'tray'; quiltSlot.title = 'El acolchado de BunnyBuddy: arrastralo hasta la cama para taparlo'; }
+    function paintQuiltSlot() { quiltSlot.hidden = Q.where !== 'tray'; quiltSlot.title = 'El acolchado de Vinny: arrastralo hasta la cama para taparlo'; }
     /** Lo agarrás vos (de la cama, del piso, de sus patitas o de la bandeja): cuelga de tu mano. */
     function dragQuilt(e) {
       const from = Q.where;
@@ -2310,8 +2310,8 @@
       if (isDead()) {
         const choice = await new Promise(res => DX.ui.dialog({ title: 'Newpet', icon: '🐰', width: 440,
           body: h('div', h('p.dlg-msg', `${petName()} se murió. ¿Qué querés que sea el newpet?`),
-            h('p.dlg-msg.small', `Si lo hacés tu BunnyBuddy nuevo, ${petName()} ya no vuelve (para revivirlo, probá con unos 🧪 químicos sospechosos en vez de esto).`)),
-          actions: [{ label: 'Cancelar', value: null }, { label: 'Un amiguito más', value: 'friend' }, { label: 'Mi BunnyBuddy nuevo', kind: 'primary', value: 'main' }],
+            h('p.dlg-msg.small', `Si lo hacés tu Vinny nuevo, ${petName()} ya no vuelve (para revivirlo, probá con unos 🧪 químicos sospechosos en vez de esto).`)),
+          actions: [{ label: 'Cancelar', value: null }, { label: 'Un amiguito más', value: 'friend' }, { label: 'Mi Vinny nuevo', kind: 'primary', value: 'main' }],
           onClose: v => res(v || null) }));
         if (!choice) return false;
         if (!await DX.coins.buy('newpet')) return false;
@@ -2319,7 +2319,7 @@
           await N().revive(); await S.setSetting('bunnyPet', { name: 'newpet' });
           stage.dxDead = false; for (const b of tray.querySelectorAll('.as-slot')) b.disabled = false;
           moodC.v = null; paint(); sparkle();
-          DX.ui.toast('🐰 ¡Llegó tu BunnyBuddy nuevo! Se llama «newpet» (tocá su nombre para cambiarlo).', 'ok');
+          DX.ui.toast('🐰 ¡Llegó tu Vinny nuevo! Se llama «newpet» (tocá su nombre para cambiarlo).', 'ok');
           return true;
         }
       } else if (!await DX.coins.buy('newpet')) return false;
@@ -2367,14 +2367,14 @@
       handBusy: () => toolOn || T.held || P.held || B.held,
       // 🎾🧸 juguetes para los otros pets
       ballPos: () => (mode === 'play' && !P.held && !ball.hidden ? { x: P.carried ? B.x : P.x, y: P.carried ? stage.clientHeight - 30 : P.y, carried: P.carried } : null),
-      kickBall: dir => { if (mode !== 'play' || P.held) return; if (P.carried) { dropBall(0, 0); surprised(700); B.state = 'chase'; } P.vx = dir * rnd(380, 650); P.vy = -rnd(320, 520); ensureLoop(); },   // si la tenía BunnyBuddy, ¡se la sacan!
+      kickBall: dir => { if (mode !== 'play' || P.held) return; if (P.carried) { dropBall(0, 0); surprised(700); B.state = 'chase'; } P.vx = dir * rnd(380, 650); P.vy = -rnd(320, 520); ensureLoop(); },   // si la tenía Vinny, ¡se la sacan!
       teddyPos: () => (teddyLying() ? { x: T.x, y: T.y } : null),
       teddyHolder: () => T.pet || null,
       grabTeddyPet: id => { if (!teddyLying()) return false; T.pet = id; teddy.classList.add('hug'); teddy.classList.remove('drop'); return true; },
       placeTeddyAt: (x, y) => { if (!T.pet) return; T.x = x; T.y = y; placeTeddy(); },
       dropTeddyPet: x => { if (!T.pet) return; T.pet = null; teddy.classList.remove('hug'); T.x = x; dropTeddy(); T.fetchAt = performance.now() + rnd(4000, 9000); ensureLoop(); },
       overTray: ev => overTray(ev),
-      // 📋 En qué estado está BunnyBuddy (para el panel 📊, igual que los pets)
+      // 📋 En qué estado está Vinny (para el panel 📊, igual que los pets)
       mainStates: () => {
         const now = performance.now(), out = [];
         if (isDead()) return out;
@@ -2464,7 +2464,7 @@
       if (pets) { pets.bloodBurst(p.x, p.y, 6); pets.stain(p.x); }
       N().addBlood(d);
     }
-    /** Tocaste un cuerpo (A = amigo, o nada = BunnyBuddy): enterrarlo, botarlo o… carnearlo. */
+    /** Tocaste un cuerpo (A = amigo, o nada = Vinny): enterrarlo, botarlo o… carnearlo. */
     async function corpseMenu(A) {
       const id = A ? A.id : 'main', name = A ? A.f.name : petName();
       const x = A ? A.x : bunX();
@@ -2501,7 +2501,7 @@
       if (!A) await S.setSetting('bunnyPet', Object.assign({}, S.setting('bunnyPet', null) || {}, { killedBy: null }));
       moodC.v = null; paint(); if (pets) pets.sync();
     }
-    // Tocar el cuerpo de BunnyBuddy
+    // Tocar el cuerpo de Vinny
     stage.addEventListener('pointerdown', e => {
       if (e.button !== 0 || !isDead() || !N().get().corpse || !onBun(e, 0)) return;
       e.preventDefault(); e.stopImmediatePropagation();
@@ -2552,7 +2552,7 @@
     }
     function meatDrag(e) { dropDrag(e, '🍖', (who, fr) => feedMeat(who === 'main' ? 'main' : fr)); }
 
-    /* 😈 BunnyBuddy caníbal: sale a cazar a quien no conoce */
+    /* 😈 Vinny caníbal: sale a cazar a quien no conoce */
     const huntIv = setInterval(() => {
       if (!el.isConnected) { clearInterval(huntIv); return; }
       if (el.hidden || !pets || isDead() || B.hunt || JAIL.id === 'main') return;

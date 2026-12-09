@@ -1,5 +1,5 @@
 /* =====================================================================
-   Salud de BunnyBuddy (capa encima del dibujo, como la ropa y la suciedad):
+   Salud de Vinny (capa encima del dibujo, como la ropa y la suciedad):
    - 💧 Mojado (después de la ducha): azulado, gotea, tirita y lloriquea. Se seca con el
      secador; si no, se seca solo a los 30 s… con chances de enfermarse.
    - 🤧 Enfermo: más pálido, moquito en la nariz (una burbujita que se infla) y estornuda.
@@ -17,13 +17,13 @@
     '<path d="M14 124 V48 Q14 10 50 10 Q86 10 86 48 V124 Z" fill="#a9adb5" stroke="#6e737c" stroke-width="3"/>' +
     '<path d="M22 120 V50 Q22 20 50 18" fill="none" stroke="#c9ccd2" stroke-width="4" stroke-linecap="round" opacity=".8"/>' +
     '<text x="50" y="62" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#5b6068">RIP</text>' +
-    '<text x="50" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#5b6068">BunnyBuddy</text>' +
+    '<text x="50" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#5b6068">Vinny</text>' +
     '<path d="M40 100 h20 M50 92 v18" stroke="#5b6068" stroke-width="3" stroke-linecap="round"/>' +
     '<path d="M6 126 q6 -10 10 0 q4 -12 9 0 M74 126 q5 -11 9 0 q4 -9 9 0" fill="#5fae4a" stroke="#3f8a33" stroke-width="1.5"/>' +
     '<circle cx="30" cy="121" r="3.5" fill="#f28db2"/><circle cx="70" cy="121" r="3.5" fill="#ffd34d"/></svg>';
 
   const layers = new Set();
-  /** opts.state = () => ({ sick, fever, sleeping, … }): la salud de OTRO pet (si no, la de BunnyBuddy) */
+  /** opts.state = () => ({ sick, fever, sleeping, … }): la salud de OTRO pet (si no, la de Vinny) */
   function attach(img, opts = {}) {
     if (!img || !img.parentNode) return null;
     if (img.dxHealth) return img.dxHealth;
@@ -150,12 +150,12 @@
     try { DX.store.setting('bunnyNeeds', null); } catch (e) { return; }   // todavía no cargaron los datos
     const v = st(), now = { sick: !!v.sick, dead: !!v.dead };
     document.body.classList.toggle('bunny-dead', now.dead);   // foto en blanco y negro con moño de luto
-    const nm = DX.bunnyPets ? DX.bunnyPets.mainName() : 'BunnyBuddy';
+    const nm = DX.bunnyPets ? DX.bunnyPets.mainName() : 'Vinny';
     for (const L of layers) { const t = L.tomb.querySelectorAll('text')[1]; if (t && t.textContent !== nm) t.textContent = nm.slice(0, 14); }
     if (prev && DX.ui) {
-      if (now.dead && !prev.dead) DX.ui.toast('💀 BunnyBuddy se murió… Su cuerpito quedó en Cuidados: tocalo para decidir qué hacer.', 'warn');
-      else if (now.sick && !prev.sick) DX.ui.toast('🤧 BunnyBuddy se enfermó. Metelo en la cama bien tapadito y tratalo bien unos minutos para que se cure (si no, le sube la fiebre 🌡).', 'warn');
-      else if (!now.sick && prev.sick && !now.dead) DX.ui.toast('💚 ¡BunnyBuddy se curó!', 'ok');
+      if (now.dead && !prev.dead) DX.ui.toast('💀 Vinny se murió… Su cuerpito quedó en Cuidados: tocalo para decidir qué hacer.', 'warn');
+      else if (now.sick && !prev.sick) DX.ui.toast('🤧 Vinny se enfermó. Metelo en la cama bien tapadito y tratalo bien unos minutos para que se cure (si no, le sube la fiebre 🌡).', 'warn');
+      else if (!now.sick && prev.sick && !now.dead) DX.ui.toast('💚 ¡Vinny se curó!', 'ok');
     }
     prev = now;
   }

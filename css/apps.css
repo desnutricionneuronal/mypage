@@ -765,7 +765,7 @@ button.as-kw { cursor: pointer; } button.as-kw:hover, .as-kw.on { background: #4
 .as-file-ic { width: 26px; height: 26px; flex: 0 0 auto; display: grid; place-items: center; font-size: 18px; } .as-file-ic svg { width: 100%; height: 100%; }
 .as-file .as-res-t b { font-size: 12.5px; } .as-file .as-res-t small { font-size: 11px; }
 .as-files-foot { gap: 6px; flex-wrap: wrap; }
-/* ---- Cuidados de BunnyBuddy: bañar, dormir, pelotita ---- */
+/* ---- Cuidados de Vinny: bañar, dormir, pelotita ---- */
 .as-care { position: absolute; top: var(--as-head-h, 61px); left: 0; right: 0; bottom: 0; z-index: 26; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; background: rgba(250,253,244,.98); }
 .as-care[hidden] { display: none; }
 .app-assist.care-open .as-care-btn { background: var(--as-mint2); border-color: #b9d99a; }
@@ -923,12 +923,12 @@ button.as-kw { cursor: pointer; } button.as-kw:hover, .as-kw.on { background: #4
 .as-choose-act { gap: 8px; align-items: flex-start; margin-top: 3px; flex-wrap: wrap; }
 .att-pg { color: var(--muted); font-weight: 400; }
 
-/* BunnyBuddy: volver a analizar */
+/* Vinny: volver a analizar */
 .as-reread { margin: 6px 0 8px; display: flex; flex-direction: column; gap: 4px; }
 .as-reread.row, .as-reread > .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .as-reread .small { opacity: .85; }
 
-/* BunnyBuddy: título automático, consignas sin número y lista */
+/* Vinny: título automático, consignas sin número y lista */
 .as-auto { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; margin-left: 4px; border-radius: 10px; background: #fff4c9; color: #8a6a00; border: 1px solid #f0d77a; vertical-align: middle; }
 .as-sum li.as-sub { margin-left: 18px; list-style: circle; }
 .as-sum li.as-extra { font-style: italic; opacity: .9; }
@@ -936,7 +936,7 @@ button.as-kw { cursor: pointer; } button.as-kw:hover, .as-kw.on { background: #4
 .as-listbox { margin-top: 6px; border: 1px solid #cfe5b8; border-radius: 10px; background: rgba(255,255,255,.75); padding: 6px 8px; }
 .as-listtext { white-space: pre-wrap; font: 12.5px/1.5 "Segoe UI", system-ui, sans-serif; margin: 6px 0 0; max-height: 320px; overflow: auto; user-select: text; }
 
-/* BunnyBuddy: corregir y aprender */
+/* Vinny: corregir y aprender */
 .as-teach-h { margin: 12px 0 4px; font-size: 13px; color: #3f7a26; }
 .as-teach-list { max-height: 300px; overflow: auto; border: 1px solid #d7ebc4; border-radius: 10px; background: rgba(255,255,255,.7); }
 .as-teach-row { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-bottom: 1px solid #edf5e4; }
@@ -1071,13 +1071,13 @@ button.as-kw { cursor: pointer; } button.as-kw:hover, .as-kw.on { background: #4
 .t-card.t-textdrop::after { content: '☑ Soltá para agregarlo como consigna'; position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); padding: 4px 12px; border-radius: 999px; background: #8fd05c; color: #fff; font-weight: 800; font-size: 12px; white-space: nowrap; pointer-events: none; z-index: 5; }
 .t-card { position: relative; }
 
-/* BunnyBuddy: fechas de entrega de varios pendientes */
+/* Vinny: fechas de entrega de varios pendientes */
 .as-dues { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 .as-dues.row { flex-direction: row; flex-wrap: wrap; align-items: center; }
 .as-due-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
 .as-due-row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* BunnyBuddy: días de clase de cada materia (horario) */
+/* Vinny: días de clase de cada materia (horario) */
 .as-sched { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
 .as-sched-row { --fc: #9cda5d; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, var(--fc) 10%, #fff); border: 1.5px solid color-mix(in srgb, var(--fc) 45%, #e6e0d0); display: flex; flex-direction: column; gap: 6px; }
 .as-sched-row.off { opacity: .5; }
@@ -1124,7 +1124,7 @@ button.as-kw { cursor: pointer; } button.as-kw:hover, .as-kw.on { background: #4
 .c-draghint { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--cc, #f29bb8) 20%, #fff); border: 1.5px solid color-mix(in srgb, var(--cc, #f29bb8) 60%, #fff); color: #4a4a5a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46%; }
 .c-draghint[hidden] { display: none; }
 
-/* BunnyBuddy: plan de estudio y fin de año */
+/* Vinny: plan de estudio y fin de año */
 .as-plan { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; text-align: left; font: inherit; cursor: pointer; border: 0; border-left: 4px solid var(--c, #cfdcbc); background: color-mix(in srgb, var(--c, #cfdcbc) 12%, #fff); border-radius: 10px; padding: 6px 10px; margin: 3px 0; color: #3f3a4f; }
 .as-plan:hover { background: color-mix(in srgb, var(--c, #cfdcbc) 22%, #fff); }
 .as-plan small { color: #7a7390; }
@@ -1259,7 +1259,7 @@ button.f-subj:hover { background: color-mix(in srgb, var(--fc, #b9b2a6) 30%, #ff
 .br-yt-btns { justify-content: center; flex-wrap: wrap; }
 .br-yt-why { max-width: 520px; color: #7a7088; }
 
-/* ===== Avatar redondo de BunnyBuddy (su imagen con auriculares, en un círculo de vidrio Aero) ===== */
+/* ===== Avatar redondo de Vinny (su imagen con auriculares, en un círculo de vidrio Aero) ===== */
 .as-bunny, .br-blocked-ic { background: var(--dx-bunny-ic) 50% 6% / auto 165% no-repeat, radial-gradient(circle at 50% 20%, #ffffff 0, #f1fbe6 55%, #dff3cb 100%); box-shadow: inset 0 1px 0 #fff, 0 0 0 2px #fff, 0 0 0 3.5px #bfe3a0, 0 3px 8px rgba(98,124,69,.25); }
 /* Avatares del chat: cuadrados con bordes redondeados, como el ícono (solo la burbuja flotante es redonda) */
 .as-bunny, .br-blocked-ic { border-radius: 28%; }
@@ -1281,10 +1281,10 @@ button.f-subj:hover { background: color-mix(in srgb, var(--fc, #b9b2a6) 30%, #ff
 .btn.yellow { color: #573a00; border-color: #a77408; background: linear-gradient(180deg, #fff0bd 0%, #ffd665 44%, #f5c13a 50%, #ffdd73 76%, #fffbe0 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4), inset 0 -4px 7px rgba(255,251,224,.85), 0 2px 3px rgba(110,70,0,.28), 0 4px 10px rgba(200,150,20,.18); }
 .btn.danger, .btn.t-newtask { color: #651530; border-color: #a8324f; background: linear-gradient(180deg, #ffd0dc 0%, #f59ab2 44%, #e9789a 50%, #f6a7bd 76%, #fff0f4 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4), inset 0 -4px 7px rgba(255,240,244,.85), 0 2px 3px rgba(110,20,50,.28), 0 4px 10px rgba(200,80,120,.16); }
 .btn:disabled { filter: saturate(.4); }
-/* Avatar de BunnyBuddy: cielo Frutiger Aero con lomita verde */
+/* Avatar de Vinny: cielo Frutiger Aero con lomita verde */
 .as-bunny, .br-blocked-ic { background: var(--dx-bunny-ic) 50% 6% / auto 165% no-repeat, radial-gradient(circle at 26% 22%, rgba(255,255,255,.9) 0 9%, transparent 10%), radial-gradient(ellipse 90% 40% at 50% 112%, #8fdc6a 0 60%, transparent 61%), linear-gradient(180deg, #f2fcff 0%, #a9e2fa 50%, #3ea6e2 100%); }
 
-/* ===== BunnyBuddy: el conejito entero como botón y el chat como globo de diálogo ===== */
+/* ===== Vinny: el conejito entero como botón y el chat como globo de diálogo ===== */
 .dx-fab { width: 88px; height: 108px; border-radius: 0; opacity: 1; }
 .dx-fab .dx-fab-ic { filter: drop-shadow(0 6px 10px rgba(40,120,60,.35)); }
 .dx-fab .dx-fab-img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
@@ -1307,14 +1307,14 @@ button.f-subj:hover { background: color-mix(in srgb, var(--fc, #b9b2a6) 30%, #ff
 .dx-pocket-tail[data-side=top]::after { inset: 5px 4px -1px 4px; }
 .dx-pocket-tail[data-side=bottom], .dx-pocket-tail[data-side=bottom]::after { clip-path: polygon(0 0, 50% 100%, 100% 0); }
 .dx-pocket-tail[data-side=bottom]::after { inset: -1px 4px 5px 4px; }
-/* BunnyBuddy: comentarios sueltos en un globito chiquito al lado de su cabeza */
+/* Vinny: comentarios sueltos en un globito chiquito al lado de su cabeza */
 .dx-fab-say { position: fixed; z-index: 55003; max-width: 210px; padding: 7px 11px; border-radius: 14px; border: 2px solid #6fd27e; background: #fbfff7; color: #3f6a35; font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.35; text-align: left; cursor: pointer; box-shadow: 0 6px 16px rgba(40,110,60,.22); opacity: 0; transform: translateY(6px) scale(.92); transition: opacity .2s, transform .25s cubic-bezier(.3,1.5,.5,1); }
 .dx-fab-say.on { opacity: 1; transform: none; }
 .dx-fab-say[hidden] { display: none; }
 .dx-fab-say::after { content: ''; position: absolute; bottom: -9px; width: 14px; height: 9px; background: #6fd27e; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .dx-fab-say[data-side=right]::after { right: 18px; } .dx-fab-say[data-side=left]::after { left: 18px; }
 .dx-fab-say:hover { background: #f0fbe6; }
-/* BunnyBuddy cambia de pose (parado con auriculares / sentado leyendo) */
+/* Vinny cambia de pose (parado con auriculares / sentado leyendo) */
 .dx-fab .dx-fab-img { transition: opacity .16s, transform .16s; }
 .dx-fab.pose-swap .dx-fab-img { opacity: 0; transform: scale(.9) translateY(4px); }
 
@@ -1580,9 +1580,9 @@ body.bunny-care-open .dx-fab, body.bunny-care-open .dx-pocket, body.bunny-care-o
 .as-slot-img { width: 26px; height: 26px; object-fit: contain; display: block; }
 .as-slot[data-wear] .as-slot-ic { font-size: 24px; }
 
-/* Frecuencia de comentarios de BunnyBuddy (en la cabecera del chat) */
+/* Frecuencia de comentarios de Vinny (en la cabecera del chat) */
 .as-chat-freq { width: auto; flex: 0 0 auto; padding: 3px 6px; font-size: 12px; height: auto; }
-/* ---- BunnyBuddy en ventana chica: la cabecera baja los botones a otra fila (en vez de taparse),
+/* ---- Vinny en ventana chica: la cabecera baja los botones a otra fila (en vez de taparse),
    y Cuidados se compacta para que la bandeja de objetos siempre se vea ---- */
 .as-head { flex-wrap: wrap; row-gap: 6px; }
 .as-head > .btn, .as-head > select, .as-head > .dx-carrot-btn { flex: 0 0 auto; }
@@ -1625,7 +1625,7 @@ body.bunny-care-open .dx-fab, body.bunny-care-open .dx-pocket, body.bunny-care-o
 .app-assist.h440 .as-slot-l { display: none; }   /* bajita: solo los dibujitos (el nombre queda en el tooltip) */
 .app-assist.h440 .as-slot { min-width: 40px; padding: 4px; }
 
-/* Corregir a BunnyBuddy buscando respuestas: cada renglón con su color */
+/* Corregir a Vinny buscando respuestas: cada renglón con su color */
 .as-qa-teach { max-height: 340px; overflow-y: auto; border: 1px solid #e3efd6; border-radius: 10px; background: #fff; }
 .as-qa-row { flex-wrap: wrap; font-size: 12.5px; }
 .as-qa-row .as-teach-t { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
@@ -1643,13 +1643,13 @@ body.bunny-care-open .dx-fab, body.bunny-care-open .dx-pocket, body.bunny-care-o
 .t-pomo:hover { filter: brightness(1.04); box-shadow: 0 2px 6px rgba(232,150,60,.25); }
 .t-pomo.on { background: linear-gradient(180deg, #e9f8dc, #cdeeb2); border-color: #9bd07a; color: #3f7a2a; }
 
-/* BunnyBuddy: «¿con cuál empiezo, X o Y?» */
+/* Vinny: «¿con cuál empiezo, X o Y?» */
 .as-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 6px 0; }
 .as-cmp { padding: 8px 10px; border-radius: 12px; border: 1px solid #e2ecd6; background: #fbfdf7; }
 .as-cmp.win { border-color: #9bd07a; background: #eef9e3; box-shadow: 0 2px 8px rgba(110,170,70,.15); }
 .as-cmp .as-sum { margin: 4px 0 0; }
 
-/* Pomodoro en la burbujita de BunnyBuddy (al lado del conejito flotante) */
+/* Pomodoro en la burbujita de Vinny (al lado del conejito flotante) */
 .dx-pomo-bub { position: fixed; z-index: 9990; min-width: 150px; max-width: 210px; padding: 7px 9px 8px; border-radius: 16px; border: 1.5px solid #b9e095; background: linear-gradient(180deg, rgba(255,255,255,.97), rgba(236,249,224,.97)); box-shadow: 0 6px 18px rgba(74,120,40,.22); font-size: 12px; color: #2f5a22; display: flex; flex-direction: column; align-items: stretch; gap: 3px; backdrop-filter: blur(4px); }
 .dx-pomo-bub[hidden] { display: none; }
 .dx-pomo-bub::after { content: ''; position: absolute; top: 50%; width: 10px; height: 10px; background: inherit; border: inherit; transform: translateY(-50%) rotate(45deg); }
@@ -1692,7 +1692,7 @@ body.bunny-care-open .dx-fab, body.bunny-care-open .dx-pocket, body.bunny-care-o
 /* Foto del chat chico = la del chat grande (marco retro) */
 .dx-pocket-ic.as-bunny { width: 32px; height: 32px; margin: 1px 2px 1px 1px; }
 
-/* Menú ⋯ de BunnyBuddy */
+/* Menú ⋯ de Vinny */
 .as-head > .as-more { flex: 0 0 auto; font-size: 18px; line-height: 1; padding: 2px 10px 6px; font-weight: 900; }
 .dx-pocket-h .dx-pocket-more { font-size: 16px; font-weight: 900; line-height: 1; padding-bottom: 4px; }
 
@@ -1893,7 +1893,7 @@ body.bunny-dead .as-bunny::after { content: ''; position: absolute; right: -5px;
 .as-shop-ic img { width: 1.15em; height: 1.15em; vertical-align: middle; }
 .as-tool-img { width: 56px; height: 56px; display: block; pointer-events: none; }
 
-/* 🦝 Suplente de BunnyBuddy (ventana grande, cuando se murió) */
+/* 🦝 Suplente de Vinny (ventana grande, cuando se murió) */
 .as-msg-ava.as-sub { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 19px; line-height: 1; background: linear-gradient(180deg, #e9e4da, #cfc6b5); border: 1px solid #b3a892; filter: none !important; }
 .as-msg-ava.as-sub::after { content: none !important; }
 .as-bubble.sub { background: linear-gradient(180deg, #f6f3ec, #ece6da) !important; border-color: #d4cab5 !important; color: #4d4537; }
@@ -1917,7 +1917,7 @@ body.bunny-dead .as-bunny::after { content: ''; position: absolute; right: -5px;
 img.dx-corpse { filter: grayscale(.85) brightness(.85) !important; }
 .dx-fab img.dx-corpse { rotate: 90deg; transform-origin: 50% 80%; }
 
-/* 🔴 Eric, el suplente: un BunnyBuddy rojo (sin blanco y negro ni moño) */
+/* 🔴 Eric, el suplente: un Vinny rojo (sin blanco y negro ni moño) */
 .as-msg-ava.as-bunny.as-sub, body.bunny-dead .as-msg-ava.as-bunny.as-sub { filter: hue-rotate(-115deg) saturate(1.6) brightness(.95) !important; background-color: transparent; border: 0; }
 body.bunny-dead .as-msg-ava.as-bunny.as-sub::after { content: none !important; }
 /* 🛏 Acolchado colgando / tirado en el piso */
@@ -2062,7 +2062,7 @@ body.bunny-dead .as-msg-ava.as-bunny.as-sub::after { content: none !important; }
 .dx-pomo-bub.dragging { cursor: grabbing; opacity: .9; }
 .dx-pomo-bub[data-free] { z-index: 9000; }
 
-/* 🛏 frazada de los pets (como el acolchado de BunnyBuddy) */
+/* 🛏 frazada de los pets (como el acolchado de Vinny) */
 .as-pquilt { position: absolute; bottom: 0; display: none; pointer-events: auto; cursor: grab; z-index: 1; }
 .as-friend.quilted .as-pquilt { display: block; }
 .as-pquilt .as-quilt-cloth { left: 20%; top: 47%; bottom: -17%; }
@@ -2077,7 +2077,7 @@ body.bunny-dead .as-msg-ava.as-bunny.as-sub::after { content: none !important; }
 .dx-imp-ord { display: flex; flex-direction: column; gap: 4px; }
 .dx-imp-ord label { cursor: pointer; }
 .dx-imp-prev { max-height: 180px; overflow: auto; white-space: pre-wrap; font: 12px/1.45 inherit; margin: 0; padding: 8px 10px; border-radius: 8px; background: rgba(0,0,0,.05); }
-/* ---------- Pomodoro: burbujita CHIQUITA colgando abajo de BunnyBuddy ----------
+/* ---------- Pomodoro: burbujita CHIQUITA colgando abajo de Vinny ----------
    [🍅] 24:13 [⏸][☕][⏹][×]  y abajo el pendiente en letra chica. Arrastrarla mueve al conejito. */
 .dx-pomo-bub:not(#_) { min-width: 0; max-width: 190px; width: max-content; padding: 3px 5px 3px 7px; border-radius: 999px; gap: 0; font-size: 11px; box-shadow: 0 3px 10px rgba(74,120,40,.2); }
 .dx-pomo-bub:not(#_):has(.dx-pomo-task:not(:empty)) { border-radius: 12px; }
@@ -2368,7 +2368,7 @@ body.bunny-dead .as-msg-ava.as-bunny.as-sub::after { content: none !important; }
 .dx-widget .wg-gr-p em[data-v=none]:not(#_):not(#_) { background: rgba(255,255,255,.65); border: 1px solid rgba(194,90,133,.35); }
 .dx-widget .wg-x:not(#_):not(#_):not(#_) { background: linear-gradient(180deg, #fff, #ffe2ee); border: 1px solid #c25a85; color: #8a2c55; }
 /* ---------- Widgets v5: RETRO (barra de ventana Y2K con rayitas, pantallita punteada, sombra dura tipo sticker)
-   + BunnyBuddy asomándose + tirador para cambiar el tamaño (escala todo, así se sigue leyendo) ---------- */
+   + Vinny asomándose + tirador para cambiar el tamaño (escala todo, así se sigue leyendo) ---------- */
 .dx-widget:not(#_):not(#_):not(#_):not(#_) { overflow: visible; border-radius: 18px; font-family: 'Trebuchet MS', Verdana, var(--font, sans-serif);
   transform: scale(var(--wz, 1)); transform-origin: 0 0; padding-bottom: 1px;
   box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6), inset 0 -8px 14px rgba(255,240,246,.8), 5px 5px 0 rgba(194,90,133,.38), 0 8px 18px rgba(120,30,70,.18); }
@@ -2406,7 +2406,7 @@ body.bunny-dead .as-msg-ava.as-bunny.as-sub::after { content: none !important; }
 .dx-widget .wg-gr:not(#_):not(#_) { font-size: 13px; }
 .dx-widget .wg-next-k:not(#_):not(#_):not(#_) { font-size: 11px; }
 .dx-widget .wg-kicker:not(#_):not(#_):not(#_) { font-size: 16px; font-family: 'Trebuchet MS', Verdana, sans-serif; }
-/* BunnyBuddy, la mascota, asomándose arriba del widget */
+/* Vinny, la mascota, asomándose arriba del widget */
 .wg-bunny { position: absolute; top: -36px; right: 40px; width: 44px; height: auto; z-index: 0; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); animation: wg-peek 3.2s ease-in-out infinite; }
 .dx-widget[data-w=grades] .wg-bunny { right: auto; left: 70px; animation-delay: -1.6s; }
 @keyframes wg-peek { 0%, 100% { transform: translateY(4px); } 50% { transform: translateY(0) rotate(-3deg); } }
@@ -2439,7 +2439,7 @@ body.bunny-dead .as-msg-ava.as-bunny.as-sub::after { content: none !important; }
 .wg-pin:hover { filter: brightness(1.06); }.dx-widget.wg-inline .wg-head:not(#_):not(#_):not(#_):not(#_):not(#_) { letter-spacing: .5px; gap: 5px; padding-left: 7px; }
 .dx-widget.wg-inline .wg-spark:not(#_):not(#_):not(#_) { display: none; }
 .dx-widget.wg-inline .wg-dots i { width: 8px; height: 8px; }
-/* ---------- Widgets v6: VIDRIO AQUA como el chat chiquito de BunnyBuddy (translúcido, con blur) + todo glossy tipo botón ---------- */
+/* ---------- Widgets v6: VIDRIO AQUA como el chat chiquito de Vinny (translúcido, con blur) + todo glossy tipo botón ---------- */
 .dx-widget:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { overflow: visible; border-radius: 22px; border: 2px solid rgba(96,206,236,.95); color: #0b4560; padding-bottom: 0;
   background: linear-gradient(180deg, rgba(236,252,255,.5) 0%, rgba(200,240,252,.34) 55%, rgba(170,230,248,.4) 100%);
   backdrop-filter: blur(16px) saturate(1.45); -webkit-backdrop-filter: blur(16px) saturate(1.45);
@@ -2507,7 +2507,7 @@ body.bunny-dead .as-msg-ava.as-bunny.as-sub::after { content: none !important; }
 .dx-widget .wg-pill:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { isolation: isolate; }
 .dx-widget .wg-pill:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)::before { z-index: -1; }.dx-widget .wg-gr-n[data-fid]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { cursor: pointer; border-radius: 6px; padding: 0 3px; margin-left: -3px; transition: background .12s; }
 .dx-widget .wg-gr-n[data-fid]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):hover { background: rgba(255,255,255,.7); text-decoration: underline; text-underline-offset: 2px; }
-/* ---------- Widgets v7: sin BunnyBuddy; Pendientes ROSITA CLARO y Materias VERDECITO (mismo vidrio glossy) ---------- */
+/* ---------- Widgets v7: sin Vinny; Pendientes ROSITA CLARO y Materias VERDECITO (mismo vidrio glossy) ---------- */
 .wg-bunny { display: none !important; }
 /* Pendientes: rosita */
 .dx-widget[data-w=tasks]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { border-color: rgba(246,150,190,.95); color: #6a1f42;

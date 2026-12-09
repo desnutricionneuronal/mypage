@@ -289,7 +289,7 @@
           if (!U.isISODate(dt.value)) { dt.focus(); return false; }
           const saved = await D.saveEvent({ ...e, title: ttl.value, date: dt.value, color, description: desc.value.trim(), taskIds: [...chosen] });
           st.day = dt.value; st.month = dt.value.slice(0, 7);
-          // Fecha nueva: BunnyBuddy pregunta si es un pendiente (y si sí, pide las consignas)
+          // Fecha nueva: Vinny pregunta si es un pendiente (y si sí, pide las consignas)
           if (!id && !chosen.size && saved && saved.id && DX.assistantOfferTask) setTimeout(() => DX.assistantOfferTask(saved.id), 350);
           UI.toast(linked ? 'Evento y tarea actualizados.' : 'Evento guardado.', 'ok');
         } });

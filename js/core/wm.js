@@ -434,9 +434,13 @@
       h('button.sm-link', { type: 'button', on: { click: () => { toggleMenu(false); WM.wallpaperDialog(); } } }, '🖼  Fondo de escritorio'),
       (els.fitLink = h('button.sm-link', { type: 'button', title: 'Las aplicaciones reorganizan su contenido para aprovechar el área de cada ventana', on: { click: () => { toggleMenu(false); WM.setFit(!WM.fit); } } }, '⤢  Ajustar al espacio')),
       (els.fsLink = h('button.sm-link', { type: 'button', on: { click: () => { toggleMenu(false); WM.toggleFullscreen(); } } }, '⛶  Pantalla completa')),
+      DX.profile && DX.profile.passDialog ? h('button.sm-link', { type: 'button', on: { click: () => { toggleMenu(false); DX.profile.passDialog(); } } }, '🔒  Contraseña') : null,
+      DX.profile && DX.profile.newProfile ? h('button.sm-link', { type: 'button', on: { click: () => { toggleMenu(false); DX.profile.newProfile(); } } }, '👤  Nuevo perfil') : null,
+      DX.profile && DX.profile.manyProfiles && DX.profile.manyProfiles() ? h('button.sm-link', { type: 'button', on: { click: () => { toggleMenu(false); DX.profile.switchProfile(); } } }, '👥  Cambiar de perfil') : null,
       DX.backup ? h('button.sm-link', { type: 'button', on: { click: () => { toggleMenu(false); DX.backup.dialog(); } } }, '💾  Copia de seguridad') : null,
-      DX.gsync ? h('button.sm-link', { type: 'button', on: { click: () => { toggleMenu(false); DX.gsync.dialog(); } } }, '☁  Sincronizar con Drive') : null,
-      h('div.sm-storage', { id: 'sm-storage' }));
+      DX.gsync ? h('button.sm-link', { type: 'button', on: { click: () => { toggleMenu(false); DX.gsync.filesDialog(); } } }, '📂  Mis archivos en la nube') : null,
+      h('div.sm-storage', { id: 'sm-storage' }),
+      DX.gsync ? h('button.sm-power', { type: 'button', title: 'Cerrar sesión y volver a la pantalla de inicio', on: { click: () => { toggleMenu(false); DX.gsync.signOut(); } } }, h('span.sm-power-ic', '⏻'), h('span', 'Apagar')) : null);
     els.menu.append(list, side);
     const toggleMenu = on => {
       const show = on ?? els.menu.hidden;

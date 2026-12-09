@@ -381,7 +381,7 @@
 .nb-sheet-b > .nb-sheet-img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .nb-sheet .nb-partner { width: 100%; height: 100%; }
 
-/* ===== Pomodoro con BunnyBuddy ===== */
+/* ===== Pomodoro con Vinny ===== */
 .pomo { --pc: #72c04c; }
 .pomo-main { background: linear-gradient(180deg, #f6fdee, #fff 55%); border-color: #d6efc2; }
 .pomo-tab { border-color: #dcefcc; color: #4d7a3a; }
@@ -450,7 +450,7 @@
 .st-banner:hover .st-banner-tools, .st-banner:focus-within .st-banner-tools { opacity: 1; }
 @media (hover: none) { .st-banner-tools { opacity: 1; } }
 .st-banner-add { display: flex; justify-content: flex-end; margin: -2px 0 10px; }
-/* ===== Mascota del Pomodoro: imagen de BunnyBuddy leyendo ===== */
+/* ===== Mascota del Pomodoro: imagen de Vinny leyendo ===== */
 .pomo-bunny { position: relative; }
 .pomo-bunny:has(.pbb-img) { width: 144px; height: 176px; }
 .pomo-bunny .pbb-img { width: auto; height: 100%; margin: 0 auto; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(47,107,31,.18)); user-select: none; -webkit-user-drag: none; }

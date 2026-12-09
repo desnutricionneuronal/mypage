@@ -36,7 +36,7 @@
     if (document.visibilityState === 'hidden') return;
     const c = read();
     let items = 0, tasks = 0;
-    const taskIds = new Set();   // trabajos donde se terminó algo (para que BunnyBuddy comente por materia)
+    const taskIds = new Set();   // trabajos donde se terminó algo (para que Vinny comente por materia)
     for (const [k, done] of now) {
       if (!done || before.get(k) || c.got[k]) continue;
       if (!before.has(k)) { c.got[k] = 1; continue; }   // algo nuevo que ya llegó terminado: no cuenta
@@ -74,7 +74,7 @@
     init() { prev = snapshot(); checkStudy(); S.on(ch => { if (ch.has('tasks')) check(); if (ch.has('pomodoro')) checkStudy(); }); },
     count: () => read().n,
     fed: () => read().fed,
-    /** Gasta una zanahoria (darle de comer a BunnyBuddy). Devuelve false si no hay. */
+    /** Gasta una zanahoria (darle de comer a Vinny). Devuelve false si no hay. */
     async spend() {
       const c = read(); if (c.n <= 0) return false;
       c.n -= 1; c.fed = (c.fed || 0) + 1;
@@ -91,8 +91,8 @@
     lolli: { price: 5, emoji: '🍭', name: 'Paletita', desc: '¡Mmmm! Nunca es mal momento para una cosita dulce.' },
     mallet: { price: 25, emoji: '🔨', name: 'Mazo', desc: '¡Perfecto para arreglar viejos muebles!' },
     saw: { price: 60, emoji: '🔪', img: () => DX.macheteImg || DX.sawImg, name: 'Machete', desc: 'Ideal para abrirse paso en la selva… Aunque aquí no hay ninguna selva. Ni plantas. Hmm.' },
-    flash: { price: 15, emoji: '🔦', name: 'Linterna', desc: 'Siempre es bueno tener una de estas. ¿Quizás puedas hacer un fuerte de almohadas y contar historias bajo las sábanas con BunnyBuddy?' },
-    pills: { price: 12, emoji: '💊', name: 'Pastillas', desc: 'Remedio para cuando un pet (o BunnyBuddy) se enferma: se le va el moquito y la fiebre. Una pastilla por paciente.' },
+    flash: { price: 15, emoji: '🔦', name: 'Linterna', desc: 'Siempre es bueno tener una de estas. ¿Quizás puedas hacer un fuerte de almohadas y contar historias bajo las sábanas con Vinny?' },
+    pills: { price: 12, emoji: '💊', name: 'Pastillas', desc: 'Remedio para cuando un pet (o Vinny) se enferma: se le va el moquito y la fiebre. Una pastilla por paciente.' },
     potion: { price: 80, emoji: '🧪', name: 'Químicos sospechosos', desc: '¿¡Qué hace esto en una tienda de conveniencia?!' },
     fence: { price: 30, emoji: '🚧', name: 'Corralito', desc: 'Ideal para que los más chiquitos no se escapen… o para separar a alguien que se está portando muy, muy mal.' },
     newpet: { price: 20, emoji: '📦', name: 'Newpet', desc: 'Hace ruiditos… y se mueve sola. ¿Qué habrá adentro?' },

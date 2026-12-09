@@ -1,5 +1,5 @@
 /* =====================================================================
-   Vestimenta de BunnyBuddy: 🧢 gorro de hélice, 🎩 galera, 🎀 moño, 🧐 monóculo, 🕶️ lentes de sol, 😃 epic face, 👀 healing eyes, 🍼 binky, 🥸 bigote, 🩰 tutú y 🍭 chupetín.
+   Vestimenta de Vinny: 🧢 gorro de hélice, 🎩 galera, 🎀 moño, 🧐 monóculo, 🕶️ lentes de sol, 😃 epic face, 👀 healing eyes, 🍼 binky, 🥸 bigote, 🩰 tutú y 🍭 chupetín.
    Las prendas SE ACUMULAN: podés ponerle varias a la vez (una encima de la otra).
    Se eligen en «Cuidados» (casillero 👕 Vestimenta de la bandeja) y se ven ahí y en el
    mini asistente (el conejito flotante, que es el botón del chat).

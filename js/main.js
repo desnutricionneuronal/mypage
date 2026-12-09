@@ -21,7 +21,7 @@
   DX.stickies.init();
   if (DX.widgets) DX.widgets.init();   // widgets del escritorio: tareas pendientes, materias aprobadas
   if (DX.carrots) DX.carrots.init();   // zanahorias por consignas y trabajos terminados
-  if (DX.bunnyNeeds) DX.bunnyNeeds.init();   // limpieza, energía y diversión de BunnyBuddy
+  if (DX.bunnyNeeds) DX.bunnyNeeds.init();   // limpieza, energía y diversión de Vinny
   if (DX.taskAlerts) setTimeout(() => DX.taskAlerts(), 900);   // aviso: entregas con menos de 4 días
   document.documentElement.classList.add('dx-ready');
 })();

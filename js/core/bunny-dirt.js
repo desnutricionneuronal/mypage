@@ -1,5 +1,5 @@
 /* =====================================================================
-   Suciedad de BunnyBuddy: cuando la Limpieza está baja se le ven manchas marrones
+   Suciedad de Vinny: cuando la Limpieza está baja se le ven manchas marrones
    en el cuerpo, le vuelan partículas de polvo alrededor y, si está muy sucio, huele feo
    (rayitas de olor que suben). Cuanto más sucio, más se nota. Al bañarlo se va.
    Se ve en «Cuidados» y en el mini asistente (el conejito flotante del chat).

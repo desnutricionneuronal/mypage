@@ -202,7 +202,7 @@ html.dx-phone .app-files.drive .f-side .side-link.on:not(#_) { background: linea
 html.dx-phone .app-browser .br-bar:not(#_) { flex-wrap: wrap; row-gap: 6px; }
 html.dx-phone .app-browser .br-addr:not(#_) { flex: 1 1 calc(100% - 110px); min-width: 0; }
 html.dx-phone .app-browser .br-bar > .btn:not(#_) { flex: 1 1 auto; justify-content: center; }
-/* BunnyBuddy: que el botón ⋯ de arriba no quede cortado */
+/* Vinny: que el botón ⋯ de arriba no quede cortado */
 html.dx-phone .app-assistant .as-head:not(#_) { flex-wrap: wrap; row-gap: 6px; }
 /* ---------- Ícono apretado: se agranda, tiembla y muestra la ✕ ---------- */
 html.dx-phone .desk-icon-img { position: relative; }
@@ -213,6 +213,11 @@ html.dx-phone .desk-icon.ph-jiggle .desk-icon-img { animation: phJig .26s ease-i
   background: radial-gradient(circle at 40% 30%, #ffc2d1 0, #f06b8e 45%, #d23e66 100%); border: 2px solid #fff; box-shadow: 0 2px 5px rgba(120,0,40,.35); animation: none; }
 /* Más aplicaciones: 📌 en las que ya están en el inicio */
 .ph-app-icw { position: relative; display: block; }
-.ph-pin { position: absolute; right: -6px; top: -6px; font-size: 15px; font-style: normal; filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
+
 .ph-app-tile.off-home .ph-app-ic { opacity: .85; }
 @media (prefers-reduced-motion: reduce) { html.dx-phone .desk-icon.ph-jiggle .desk-icon-img { animation: none; transform: scale(1.1); } }
+/* Ícono apretado: botón «Desanclar del inicio» debajo */
+.ph-unpin { position: fixed; z-index: 2147482900; white-space: nowrap; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  font: 700 13px 'Trebuchet MS', Verdana, sans-serif; color: #b02a52; text-shadow: none;
+  background: linear-gradient(180deg, #fff, #ffeef3 50%, #ffdbe5 51%, #fff3f6); border: 1px solid #f0a5bb; box-shadow: 0 4px 12px rgba(120,0,40,.25), inset 0 1px 0 #fff; animation: phUnpinIn .18s ease; }
+@keyframes phUnpinIn { from { opacity: 0; } }

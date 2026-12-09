@@ -286,7 +286,7 @@
           h('span.grow'),
           ...Object.entries(g.dl).map(([k, u]) => h('button.btn.sm', { type: 'button', title: `Descargar como ${k} (con tu sesión de Google)`, on: { click: () => download(u) } }, `⬇ ${k}`)),
           g.type === 'doc' ? h('button.btn.sm.primary', { type: 'button', title: 'Pasar el texto a DictadoXD', on: { click: () => toDictado(g) } }, '🔊 A DictadoXD') : null,
-          g.type === 'doc' || g.type === 'drive' ? h('button.btn.sm.blue', { type: 'button', title: 'Armar pendientes con este documento', on: { click: () => DX.wm.open('assistant', { text: t.url }) } }, 'A BunnyBuddy') : null);
+          g.type === 'doc' || g.type === 'drive' ? h('button.btn.sm.blue', { type: 'button', title: 'Armar pendientes con este documento', on: { click: () => DX.wm.open('assistant', { text: t.url }) } }, 'A Vinny') : null);
       }
       function download(url) { window.open(url, '_blank', 'noopener'); }
       function toDictado(g) {

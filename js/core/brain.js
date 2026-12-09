@@ -371,7 +371,7 @@
     const f = fold(raw).replace(/[!¡?¿.,]+/g, ' ').trim();
     if (/^(?:muchas\s+)?gracias|^(?:mil\s+)?gracias|^genial gracias|^te pasaste|^sos (?:una )?genia?l?/.test(f)) return pickOne(['¡De nada! ✿ Cualquier cosa, acá estoy.', '¡Un placer! Si necesitás algo más, escribime.', '¡Para eso estoy! 🌿']);
     if (/^(?:como (?:estas|andas|va|te va)|que tal|todo bien)\b/.test(f)) return pickOne(['¡Muy bien, gracias! Lista para ayudarte a estudiar. ¿Qué necesitás?', 'Todo tranqui por acá ✿ ¿En qué te ayudo?']);
-    if (/^(?:quien sos|que sos|sos (?:una )?(?:ia|robot|humana?|persona)|como te llamas)\b/.test(f)) return 'Soy BunnyBuddy, tu asistente de estudio: un programa que vive en este escritorio. No soy una IA conectada a internet, pero sé leer y analizar textos, organizar tus pendientes y buscar en Wikipedia con /rwiki. Escribí /ayuda para ver todo lo que puedo hacer.';
+    if (/^(?:quien sos|que sos|sos (?:una )?(?:ia|robot|humana?|persona)|como te llamas)\b/.test(f)) return 'Soy Vinny, tu asistente de estudio: un programa que vive en este escritorio. No soy una IA conectada a internet, pero sé leer y analizar textos, organizar tus pendientes y buscar en Wikipedia con /rwiki. Escribí /ayuda para ver todo lo que puedo hacer.';
     if (/^(?:buen(?:os)? (?:dia|dias|tardes|noches))\b/.test(f)) return pickOne(['¡Buenas! ✿ ¿Qué estudiamos hoy?', '¡Hola, hola! ¿En qué te ayudo?']);
     if (/^(?:chau|adios|nos vemos|hasta luego|bye)\b/.test(f)) return pickOne(['¡Chau! Mucha suerte con lo que tengas que hacer 🍀', '¡Nos vemos! Todo queda guardado.']);
     if (/^(?:ja){2,}|^jsjs|^lol\b|^xd\b/.test(f)) return pickOne(['Jaja ✿', '😄']);

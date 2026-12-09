@@ -1,6 +1,6 @@
 /* =====================================================================
-   Mascotas de Cuidados: BunnyBuddy (el original, siempre se llama «Bunnybud» por defecto)
-   y los «newpet» que comprás en la 🛒 Tienda (versiones de BunnyBuddy de otro color).
+   Mascotas de Cuidados: Vinny (el original, se llama «Vinny» por defecto)
+   y los «newpet» que comprás en la 🛒 Tienda (versiones de Vinny de otro color).
    - ❤️ Vida: cada mascota tiene su barra con su nombre (tocá el nombre para cambiarlo).
      Los golpes, el mazo y la motosierra la bajan; se recupera sola. Si llega a 0, se muere (🪦).
    - Entre ellos: se acarician, comparten juguetes, se pelean por la comida o los juguetes,
@@ -8,7 +8,7 @@
      y pueden tener bebés (minipet).
    - Si se quieren y lastimás a uno, el otro intenta salvarlo de vos. Si matás a uno, el otro
      queda triste. Si no se quieren tanto, el que mira te tiene miedo y te hace más caso.
-   Datos: settings.bunnyPet = { name } (BunnyBuddy) y settings.bunnyShop.friends / .rel.
+   Datos: settings.bunnyPet = { name } (Vinny) y settings.bunnyShop.friends / .rel.
    ===================================================================== */
 (function () {
   'use strict';
@@ -25,7 +25,7 @@
   /* ---------- datos ---------- */
   const inv = () => (DX.coins ? DX.coins.inv() : { friends: [], rel: {} });
   const setInv = p => (DX.coins ? DX.coins.setInv(p) : Promise.resolve());
-  const mainName = () => (S.setting(PET, null) || {}).name || 'Bunnybud';
+  const mainName = () => (S.setting(PET, null) || {}).name || 'Vinny';
   /** Los amigos, con la vida que recuperaron desde la última vez. */
   function friends(from) {
     return ((from || inv()).friends || []).map(f => {
@@ -42,7 +42,7 @@
   function saveFriend(id, patch) {
     return setInv(cur => ({ friends: friends(cur).map(f => (f.id === id ? Object.assign(f, patch, { t: Date.now() }) : Object.assign(f, { t: Date.now() }))) }));
   }
-  /** 🍼 Cuánto creció (0 = bebé … 1 = del tamaño de BunnyBuddy). */
+  /** 🍼 Cuánto creció (0 = bebé … 1 = del tamaño de Vinny). */
   const gOf = f => (f.grow != null ? f.grow : (f.mini ? 0 : 1));
   /** Etapa: bebé (habla como chiquito) → niño → adolescente → adulto */
   const stageOf = f => { const g = gOf(f); return g < 0.3 ? 'bebé' : g < 0.65 ? 'niño' : g < 1 ? 'adolescente' : 'adulto'; };
@@ -115,7 +115,7 @@
     const box = h('div.as-needs.as-pet-needs', { hidden: true }, h('div.as-pet-needs-h', title, close), barsBox, st);
     function paint() {
       if (SEL == null) { box.hidden = true; if (mainEl) mainEl.hidden = true; return; }
-      if (SEL === 'main') {   // BunnyBuddy: sus barras de siempre + etapa y estado
+      if (SEL === 'main') {   // Vinny: sus barras de siempre + etapa y estado
         const v = DX.bunnyNeeds.get(), pet = S.setting(PET, null) || {};
         box.hidden = false; barsBox.hidden = true; if (mainEl) mainEl.hidden = !!v.dead;
         title.textContent = `${v.dead ? '🪦' : '📊'} ${mainName()} · adulto`;
@@ -237,7 +237,7 @@
         A.img.alt = f.name;
         A.el.classList.toggle('mini', gOf(f) < 1); A.el.classList.toggle('deformed', f.defect === 'deformed'); A.el.classList.toggle('preg', !!f.preg && !f.dead);
         if (DX.bunnyWear && !A.wearL) A.wearL = DX.bunnyWear.attach(A.img, { outfit: () => (A.f && !A.f.dead && !A.f.boxed ? (performance.now() < (A.binkyUntil || 0) ? [...(A.f.wear || []).filter(k => k !== 'binky'), 'binky'] : A.f.wear || []) : []), noFilter: true });
-        if (DX.bunnyHealth && !A.healthL) A.healthL = DX.bunnyHealth.attach(A.img, { state: () => ({ sick: !!(A.f && A.f.sick && !A.f.dead && !A.f.boxed), fever: (A.f && A.f.fever) || 0, sleeping: !!A.bed }) });   // 🤧 igual que BunnyBuddy: moquito, fiebre en la frente, estornudos
+        if (DX.bunnyHealth && !A.healthL) A.healthL = DX.bunnyHealth.attach(A.img, { state: () => ({ sick: !!(A.f && A.f.sick && !A.f.dead && !A.f.boxed), fever: (A.f && A.f.fever) || 0, sleeping: !!A.bed }) });   // 🤧 igual que Vinny: moquito, fiebre en la frente, estornudos
         A.img.dxFriendEat = () => feedFriendFn(A, 'carrot');
         { const u = `url("${A.img.src}")`; if (A.blood.dxSrc !== u) { A.blood.dxSrc = u; A.blood.style.webkitMaskImage = u; A.blood.style.maskImage = u; } }
         A.blood.style.opacity = f.dead || f.boxed ? '0' : (Math.min(1, (f.blood || 0) / 60) * 0.9).toFixed(2); A.el.classList.toggle('dead', !!f.dead);
@@ -252,14 +252,14 @@
     }
     function layout() {
       for (const A of actors.values()) {
-        A.h = bunH() * (0.45 + 0.55 * Math.min(1, gOf(A.f)));   // bebé chiquito … adulto del tamaño de BunnyBuddy
+        A.h = bunH() * (0.45 + 0.55 * Math.min(1, gOf(A.f)));   // bebé chiquito … adulto del tamaño de Vinny
         A.img.style.height = `${A.h}px`;
         A.blood.style.height = `${A.h}px`; A.blood.style.width = `${A.img.offsetWidth || A.h * 0.8}px`;
         A.box.style.width = A.box.style.height = `${Math.round(A.h * 0.62)}px`;
       }
     }
     const alive = () => [...actors.values()].filter(A => !A.f.dead && !A.f.boxed);
-    /** Posición de cualquier mascota (BunnyBuddy = 'main'). */
+    /** Posición de cualquier mascota (Vinny = 'main'). */
     const posOf = id => (id === 'main' ? api.mainX() : actors.has(id) ? actors.get(id).x : null);
     const awake = id => (id === 'main' ? api.mainAlive() && api.mainAwake() : actors.has(id) && !actors.get(id).f.dead && !actors.get(id).f.boxed);
 
@@ -336,7 +336,7 @@
         else if (now < (A.mating || 0)) { A.target = A.x; speed = 0; }
         // 📖 leyendo: se queda quieto
         else if (now < (A.read || 0)) { A.target = A.x; speed = 0; }
-        // 🛏 le sacaste la frazada: la va a buscar (igual que BunnyBuddy), la lleva a la cama y se vuelve a acostar
+        // 🛏 le sacaste la frazada: la va a buscar (igual que Vinny), la lleva a la cama y se vuelve a acostar
         else if (A.qWant && !jailed) { const q = quiltStep(A, now, half, w); if (q != null) speed = q; }
         // 🎾🧸 va a buscar la pelota (y la patea) o el peluche que quedó en el piso
         else if (A.fetch && now < A.fetch.until && !jailed) {
@@ -400,7 +400,7 @@
     /* ---------- vida social ---------- */
     function pickPartner(A) {
       const opts = alive().filter(B => B !== A).map(B => B.id);
-      if (api.mainAlive()) opts.push('main', 'main');   // un poco más seguido con BunnyBuddy
+      if (api.mainAlive()) opts.push('main', 'main');   // un poco más seguido con Vinny
       return opts.length ? opts[Math.floor(Math.random() * opts.length)] : null;
     }
     function social(now) {
@@ -449,7 +449,7 @@
       if (aff < 35 && !obey && Math.random() < 0.35) { goTo(A, p, () => fight(A, p, ['¡Correte!', '¡Ese lugar es mío!', 'hmph!'][Math.floor(Math.random() * 3)])); return; }
       goTo(A, p, () => hug(A, p, 4));
     }
-    /* ---------- 🧸 el peluche entre pets (y BunnyBuddy): se lo pasan si se quieren, si no… se pelean o se lo roban ---------- */
+    /* ---------- 🧸 el peluche entre pets (y Vinny): se lo pasan si se quieren, si no… se pelean o se lo roban ---------- */
     const teddyOf = id => (id === 'main' ? !!(api.mainHasTeddy && api.mainHasTeddy()) : !!(api.teddyHolder && api.teddyHolder() === id));
     function sayAny(id, t, ms) { if (id === 'main') { if (api.sayMain) api.sayMain(t); } else { const A = actors.get(id); if (A) say(A, t, ms || 1900); } }
     function funAny(id, d) { if (id === 'main') api.bumpMain('fun', d); else funBump(actors.get(id), d); }
@@ -634,7 +634,7 @@
       return false;
     }
     const adult = id => (id === 'main' ? true : !!actors.get(id) && gOf(actors.get(id).f) >= 1);
-    /** 🤰 ¿Está embarazado? (BunnyBuddy nunca: si el pet se cruza con él, el que queda embarazado es el pet) */
+    /** 🤰 ¿Está embarazado? (Vinny nunca: si el pet se cruza con él, el que queda embarazado es el pet) */
     const pregOf = id => (id === 'main' ? null : (actors.get(id) && actors.get(id).f.preg) || null);
     /** 💕 Mating: dura 5 segundos y NO nace el bebé enseguida: uno de los dos (cualquiera) queda embarazado.
         forced = los pusiste a dormir juntos en la cama. Entre familia: con asco, y el bebé puede nacer mal.
@@ -777,7 +777,7 @@
         }
       }
       if (victim !== 'main' && api.mainAlive()) {
-        if (by === 'main') { /* lo mató BunnyBuddy: no llora ni se asusta */ }
+        if (by === 'main') { /* lo mató Vinny: no llora ni se asusta */ }
         else if (known('main', victim) && rel('main', victim) >= 40 && tx != null) (api.mournMain || api.sadMain)(tx); else if (by) api.scaredMain(12000); else (api.traumaMain || api.scaredMain)(35000);
       }
     }
@@ -962,7 +962,7 @@
       say(A, ['¡una linterna! 🔦', '¡gracias! 🔦✨', 'ya no tengo miedo 😊'][Math.floor(Math.random() * 3)], 1600); funBump(A, 5);
       fx(A.x, floor() - A.jump - A.h * 0.8, '💗');
     }
-    const now0 = () => performance.now();    /** 🪮 Peinarlo (igual que a BunnyBuddy): le gusta, se pone más limpito y te quiere más. Devuelve 'no' si no se deja. */
+    const now0 = () => performance.now();    /** 🪮 Peinarlo (igual que a Vinny): le gusta, se pone más limpito y te quiere más. Devuelve 'no' si no se deja. */
     function comb(A) {
       if (!A || A.f.dead || A.f.boxed || A.held || A.flung) return null;
       const now = performance.now();
@@ -982,7 +982,7 @@
       if (!A.bed) { A.goal = null; A.target = A.x; A.until = now + 1200; }   // se queda quieto mientras lo peinás
       return 'ok';
     }
-    /** 🍼 Binky (igual que a BunnyBuddy): deja de llorar, se le pasa el susto y se pone contento (lo usa un ratito). */
+    /** 🍼 Binky (igual que a Vinny): deja de llorar, se le pasa el susto y se pone contento (lo usa un ratito). */
     function giveBinky(A) {
       if (!A || A.f.dead || A.f.boxed) return false;
       const now = performance.now();
@@ -1035,7 +1035,7 @@
       loveNap();
       for (const f of friends()) {
         const A = actors.get(f.id); if (!A || A.f.dead || A.f.boxed) continue;        A.f.hp = f.hp; A.f.sick = f.sick; A.f.wet = f.wet; A.f.fun = f.fun; A.f.food = f.food; A.f.clean = f.clean;
-        if (f.sick) {   // 🌡 fiebre (igual que BunnyBuddy): sube si no lo acostás, baja en la cama; 75° = se desmaya, 100° = se muere
+        if (f.sick) {   // 🌡 fiebre (igual que Vinny): sube si no lo acostás, baja en la cama; 75° = se desmaya, 100° = se muere
           const fv0 = A.f.fever != null ? A.f.fever : (f.fever || 0);
           A.f.fever = Math.max(0, Math.min(100, fv0 + (A.bed ? -6 : f.wet ? 2 : 1)));
           if (Math.round(A.f.fever) !== Math.round(f.fever || 0)) saveFriend(A.id, { fever: A.f.fever });
@@ -1045,7 +1045,7 @@
         live.set(A.id, Object.assign(live.get(A.id) || {}, { fever: A.f.fever || 0 }));
         live.set(A.id, Object.assign(live.get(A.id) || {}, { fun: f.fun }));
         if (f.hp <= 0.5) { hurtFriend(A, 100, null, { ic: '💀', noWitness: true, cause: f.sick ? `🤒 ${A.f.name} se murió de la enfermedad…` : null }); continue; }
-        if (api.lightsOff && api.lightsOff() && !A.bed && !A.f.cannibal) {   // 🌑 a oscuras y sin linterna: le da miedo (igual que a BunnyBuddy)
+        if (api.lightsOff && api.lightsOff() && !A.bed && !A.f.cannibal) {   // 🌑 a oscuras y sin linterna: le da miedo (igual que a Vinny)
           if (api.petHasLight && api.petHasLight(A.id)) { A.dark = 0; }
           else if (Math.random() < (A.dark ? 0.25 : 0.7)) {
             A.dark = performance.now() + 6000; A.scared = Math.max(A.scared || 0, performance.now() + 3000); funBump(A, -2);
@@ -1117,11 +1117,11 @@
       saveFriend(A.id, { trust: clamp((A.f.trust || 50) - 4) });
       witness(A.id);
     }
-    /* ---------- 🛏 Camas: la de BunnyBuddy y las camas para pets (una para cada uno) ---------- */
+    /* ---------- 🛏 Camas: la de Vinny y las camas para pets (una para cada uno) ---------- */
     const PB_KEY = 'bunnyPetBeds';
     const pbList = () => { try { return S.setting(PB_KEY, null) || []; } catch (e) { return []; } };
     const pbEls = new Map(), pbQ = new Map();
-    const pbW = () => bunH() * 1.55;   // igual de grande que la de BunnyBuddy
+    const pbW = () => bunH() * 1.55;   // igual de grande que la de Vinny
     const pbX = b => Math.max(pbW() / 2 + 4, Math.min(W() - pbW() / 2 - 4, b.f * W()));
     function paintPetBeds() {
       const list = pbList(), ids = new Set(list.map(b => b.id));
@@ -1139,7 +1139,7 @@
         qo.hidden = !b.noQ; qo.style.left = `${(pbX(b) - pbW() * 0.62).toFixed(1)}px`; qo.style.width = `${(pbW() * 0.3).toFixed(1)}px`;      }
     }
     const savePB = list => S.setSetting(PB_KEY, list);
-    /** 🛏 ¿La cama tiene su frazada puesta? (la de BunnyBuddy usa su propio acolchado) */
+    /** 🛏 ¿La cama tiene su frazada puesta? (la de Vinny usa su propio acolchado) */
     const quiltOn = key => key === 'main' ? true : !(pbList().find(b => b.id === key) || {}).noQ;
     /** Le sacaste la frazada (dormido o despierto): se queja y tiembla de frío. La frazada queda arrugada al pie de la cama. */
     async function takeQuilt(A) {
@@ -1304,7 +1304,7 @@
       A.disgT = now + 60000;      A.sad = Math.max(A.sad || 0, now + rnd(45000, 70000)); setMark(A, '🤢', 4000); A.markAuto = false; funBump(A, -15);
       setTimeout(() => say(A, ['🤢 …', '🤮 puaj', '🤢 no me hables'][Math.floor(Math.random() * 3)], 2200), 900);
     }
-    /** 🛏 Soltaste a BunnyBuddy en la cama de un pet (o al pet encima de BunnyBuddy acostado): si hay alguien… ¡cría! Devuelve true si había alguien. */
+    /** 🛏 Soltaste a Vinny en la cama de un pet (o al pet encima de Vinny acostado): si hay alguien… ¡cría! Devuelve true si había alguien. */
     function mainJoinBed(key) {
       const B = [...actors.values()].find(X => X.bed && X.bed.key === key && !X.f.dead && !X.f.boxed);
       if (!B) return false;
@@ -1331,9 +1331,9 @@
         setTimeout(() => say(B, ['¡sí! 💕', 'vamos 😊', '💕'][Math.floor(Math.random() * 3)], 1600), 900);
         return;
       }
-    }    /** 🛏 BunnyBuddy se acuesta en la cama de un pet: las camas son iguales, así que intercambian lugar
+    }    /** 🛏 Vinny se acuesta en la cama de un pet: las camas son iguales, así que intercambian lugar
         (la suya queda donde estaba esa y la del pet donde estaba la suya). El pet que estaba acostado sigue ahí, con él.
-        Devuelve la posición (fracción del ancho) donde va a dormir BunnyBuddy. */
+        Devuelve la posición (fracción del ancho) donde va a dormir Vinny. */
     function swapToMain(key, mainF) {
       const b = pbList().find(x => x.id === key); if (!b) return null;
       const f = pbX(b) / W();
@@ -1342,7 +1342,7 @@
       for (const X of actors.values()) if (X.bed && X.bed.key === key) { X.bed.key = 'main'; X.bed.off = bw * 0.18; X.bed.until = Math.max(X.bed.until, performance.now() + 30000); }
       setTimeout(paintPetBeds, 0);
       return f;
-    }    /** BunnyBuddy se acostó: si ya había un pet en su cama… */
+    }    /** Vinny se acostó: si ya había un pet en su cama… */
     function mainWentToBed() {
       const B = [...actors.values()].find(X => X.bed && X.bed.key === 'main' && !X.f.dead);
       if (!B) return;
@@ -1405,7 +1405,7 @@
       A.img.addEventListener('pointermove', e => {
         if (A.f.dead || A.held || e.buttons || api.handBusy()) return;
         const now = performance.now();
-        // ✋ Igual que con BunnyBuddy: es caricia recién cuando movés el cursor de un lado al otro (3 vaivenes en ~1 s).
+        // ✋ Igual que con Vinny: es caricia recién cuando movés el cursor de un lado al otro (3 vaivenes en ~1 s).
         // Pasar por encima sin querer no cuenta.
         if (A.pLastX != null) { const dx = e.clientX - A.pLastX; if (Math.abs(dx) >= 2) { const d = Math.sign(dx); if (A.pDir && d !== A.pDir) (A.pFlips = A.pFlips || []).push(now); A.pDir = d; } }
         A.pLastX = e.clientX;
@@ -1437,7 +1437,7 @@
       }
       return null;
     }
-    /** Le diste de comer a BunnyBuddy: los que no lo quieren tanto se pelean por la comida. */
+    /** Le diste de comer a Vinny: los que no lo quieren tanto se pelean por la comida. */
     function onFeed() {
       const now = performance.now();
       for (const A of alive()) {

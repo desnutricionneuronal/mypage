@@ -36,7 +36,7 @@
     return parts;
   }
   DX.taskKinds = { list: KINDS, of: kindOf, summary: kindSummary };
-  /* ---- Prioridad (t.priority): la elegís vos; BunnyBuddy la usa para aconsejar ---- */
+  /* ---- Prioridad (t.priority): la elegís vos; Vinny la usa para aconsejar ---- */
   const PRIOS = [
     { id: 'alta', label: 'Alta', ic: '🔥', c: '#e0709a' },
     { id: 'normal', label: 'Normal', ic: '🌿', c: '#7cbf6a' },
@@ -877,7 +877,7 @@
             on: { click: () => { change({ kind: k.id }); paintKind(); } } }, `${k.ic} ${k.label}`)));
         }
         paintKind();
-        /* --- Prioridad (la usa BunnyBuddy para aconsejar qué hacer primero) --- */
+        /* --- Prioridad (la usa Vinny para aconsejar qué hacer primero) --- */
         const prioRow = h('div.t-kinds.t-prios', { role: 'radiogroup', 'aria-label': 'Prioridad' });
         function paintPrio() {
           U.clear(prioRow);
@@ -1286,7 +1286,7 @@
           if (ch.has('folders')) paintSubj();
           if (ch.has('tags')) paintTags();
           if (ch.has('tasks') && !dirty) { const cur = S.get('tasks', id); if (cur && cur.done !== t.done) { t.done = cur.done; paintDone(); paintDue(); } }
-          if (ch.has('tasks')) {   // la entrega se movió desde otra app (Calendario, BunnyBuddy…) → el contador se actualiza al instante
+          if (ch.has('tasks')) {   // la entrega se movió desde otra app (Calendario, Vinny…) → el contador se actualiza al instante
             const cur = S.get('tasks', id);
             if (cur && dueSig(cur) !== lastDue) { lastDue = dueSig(cur); Object.assign(t, { startDate: cur.startDate, duration: cur.duration, unit: cur.unit, dueDate: cur.dueDate }); mMonth = (D.computeDue(t) || U.today()).slice(0, 7); paintDue(); }
           }

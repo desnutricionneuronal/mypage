@@ -45,7 +45,7 @@
     }
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    const a = h('a', { href: url, download: `Copia DictadoXD-Escritorio ${stamp()}.json` });
+    const a = h('a', { href: url, download: `Copia bunnyOS ${stamp()}.json` });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     const n = Object.values(data.stores).reduce((x, arr) => x + arr.length, 0);
@@ -55,7 +55,7 @@
 
   /** Suma una copia a este dispositivo (no borra nada). Devuelve un resumen. */
   async function importData(data) {
-    if (!data || data.format !== FORMAT || !data.stores) throw new Error('Ese archivo no es una copia de seguridad de DictadoXD-Escritorio.');
+    if (!data || data.format !== FORMAT || !data.stores) throw new Error('Ese archivo no es una copia de seguridad de bunnyOS.');
     const put = [];
     let n = 0;
     for (const s of STORES) for (const rec of data.stores[s] || []) {

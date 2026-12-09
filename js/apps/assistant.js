@@ -53,7 +53,7 @@
     return { LEVELS, get, level, set };
   })();
 
-  /* Sonidito cuando BunnyBuddy dice algo (globito o mensaje en el chat). Se puede apagar o cambiar
+  /* Sonidito cuando Vinny dice algo (globito o mensaje en el chat). Se puede apagar o cambiar
      por un mp3 propio, como un ringtone (settings.bunnySoundOn / settings.bunnySoundFile = {name, url}). */
   DX.bunnySound = (() => {
     const MAX_BYTES = 3 * 1024 * 1024, MAX_PLAY_MS = 4000;
@@ -312,7 +312,7 @@
     return { play, pick, on, file, sfx, loop, async setOn(v) { await S.setSetting('bunnySoundOn', !!v); if (!v) Object.keys(loops).forEach(k => loop(k, false)); }, async reset() { await S.setSetting('bunnySoundFile', null); play(true); } };
   })();
 
-  /* Menú «⋯» de BunnyBuddy (en el chat grande y en el chiquito): vaciar chat, mostrar el pet,
+  /* Menú «⋯» de Vinny (en el chat grande y en el chiquito): vaciar chat, mostrar el pet,
      cada cuánto habla y el sonidito. */
   DX.bunnyMenu = (anchor, clearChat) => {
     const r = anchor.getBoundingClientRect(), F = DX.assistChatFreq, SN = DX.bunnySound;
@@ -367,7 +367,7 @@
               return h('button.as-wear-opt' + (on ? '.on' : ''), { type: 'button', title: it.label, on: { click: async () => { await W8.toggle(it.id); render(); } } },
                 src ? h('img.as-wear-thumb', { src, alt: '' }) : h('span', it.ic), ` ${it.label}`);
             })),
-        h('p.dx-ms-tip', '🥕 Para darle de comer, arrastrá una zanahoria hasta BunnyBuddy.'));
+        h('p.dx-ms-tip', '🥕 Para darle de comer, arrastrá una zanahoria hasta Vinny.'));
     };
     const outside = e => { if (!pop.contains(e.target) && !anchor.contains(e.target)) close(); };
     const key = e => { if (e.key === 'Escape') close(); };
@@ -381,13 +381,13 @@
     pop.style.left = `${x}px`; pop.style.top = `${y}px`;
     setTimeout(() => { document.addEventListener('pointerdown', outside, true); document.addEventListener('keydown', key, true); }, 0);
   };
-  /* 🐰 Cuidados se puede desactivar: sin Cuidados, BunnyBuddy no tiene necesidades (no se ensucia, no se cansa,
+  /* 🐰 Cuidados se puede desactivar: sin Cuidados, Vinny no tiene necesidades (no se ensucia, no se cansa,
      no se aburre ni le da hambre). Solo se lo acaricia y se le da de comer. */
   DX.bunnyCareOn = () => S.setting('bunnyCareOn', true) !== false;
   DX.setBunnyCare = async on => {
     if (DX.bunnyNeeds && DX.bunnyNeeds.freeze) await DX.bunnyNeeds.freeze(!on);
     await S.setSetting('bunnyCareOn', !!on);
-    UI.toast(on ? '🐰 Cuidados activado: BunnyBuddy vuelve a tener necesidades.' : '🐰 Cuidados desactivado: BunnyBuddy ya no tiene necesidades. Podés acariciarlo y darle de comer.', 'ok');
+    UI.toast(on ? '🐰 Cuidados activado: Vinny vuelve a tener necesidades.' : '🐰 Cuidados desactivado: Vinny ya no tiene necesidades. Podés acariciarlo y darle de comer.', 'ok');
   };
 
   /* ---------------- Carga de librerías (una sola vez, compartida con DictadoXD) ---------------- */
@@ -546,7 +546,7 @@
     return { marks, items, qs, imps, ok: n >= 2 || (marks > 0 && n + imps >= 1) || (n >= 1 && imps >= 1), any: n + imps + marks > 0 };
   }
   /**
-   * Lo que BunnyBuddy aprendió de las correcciones (se guarda en la configuración y vale para todos los PDF):
+   * Lo que Vinny aprendió de las correcciones (se guarda en la configuración y vale para todos los PDF):
    *  yes: renglones que SÍ son títulos de actividad · no: renglones que NO lo son · ignore: renglones que no son preguntas
    *  qk: qué marcadores empiezan una pregunta (1) 1. 1- / a) a. / viñetas / renglones con ¿…?)
    * Un título con número («Eje 2: La ciudad») se aprende como patrón («eje N» → vale para Eje 1, Eje 3…); sin número, el texto exacto.
@@ -1578,8 +1578,13 @@
     { names: ['quehago', 'quehacer', 'siguiente', 'ahora'], desc: '¿Qué pendiente hago ahora? Te aconsejo y te explico por qué' },
     { names: ['plan', 'plandeestudio', 'organizar'], arg: '[horas por día]', desc: 'Plan de estudio: cómo repartir los próximos pendientes día por día', ex: '/plan 3' },
     { names: ['vacaciones', 'happynewyear', 'vacations', 'nuevoano'], desc: 'Borra lo del año (materias, horarios, pendientes…) menos lo marcado «respaldo»' },
+    { names: ['renamepet', 'nenamepet', 'renombrar'], arg: '[nombre nuevo]', desc: 'Le cambiás el nombre a tu asistente (el que aparece en el chat)', ex: '/renamepet Copito' },
     { names: ['limpiar'], desc: 'Borra la conversación (no borra nada de lo creado)' },
   ];
+  /** Nombre del asistente en el chat (grande y chico). Se cambia con /renamepet. */
+  const asName = () => (String(DX.store.setting('assistantName', '') || '').trim() || 'BunnyBuddy');
+  DX.assistantName = asName;
+  DX.store.on(ch => { if (ch.has('settings:assistantName')) document.querySelectorAll('.as-name').forEach(el => { el.textContent = asName(); }); });
   const findCommand = name => { const n = fold(name); return COMMANDS.find(c => c.names.includes(n)) || null; };
 
   /* ---------- Horario de clases: «Lunes: • Sociología (3 horas)…» o «Matemática: lunes y miércoles» → días por materia ---------- */
@@ -1766,7 +1771,7 @@
       const ava = h('span.as-ava.as-bunny', { title: 'Soltá una zanahoria acá para darle de comer' });
       let appCarrot = null;
       if (!pocket) {
-        appCarrot = h('button.dx-carrot-btn', { type: 'button', title: 'Clic: comprar comida y vestimenta · Arrastrá una zanahoria hasta BunnyBuddy para darle de comer', on: { click: e => DX.carrotShop(e.currentTarget, e) } });
+        appCarrot = h('button.dx-carrot-btn', { type: 'button', title: 'Clic: comprar comida y vestimenta · Arrastrá una zanahoria hasta Vinny para darle de comer', on: { click: e => DX.carrotShop(e.currentTarget, e) } });
         appCarrot.addEventListener('pointerdown', e => { if (DX.assistFab && DX.assistFab.carrotDrag) DX.assistFab.carrotDrag(e, appCarrot, [ava, care && !care.el.hidden ? care.bun : null]); });
         const paintAppCarrot = () => { const n = DX.carrots ? DX.carrots.count() : 0; appCarrot.textContent = `🥕 ${n}`; appCarrot.classList.toggle('empty', !n); };
         paintAppCarrot();
@@ -1774,7 +1779,7 @@
         if (ctx.onClose && typeof offCarrots === 'function') ctx.onClose(offCarrots);
       }
       const head = h('div.as-head', ava,
-        h('div.as-head-t', h('b', 'BunnyBuddy'), h('small', 'Tu asistente de estudio · Pedime cosas con tus palabras, o soltá acá un PDF, un Word o un Google Doc')),
+        h('div.as-head-t', h('b.as-name', asName()), h('small', 'Tu asistente de estudio · Pedime cosas con tus palabras, o soltá acá un PDF, un Word o un Google Doc')),
         h('span.grow'), appCarrot,
         pocket || !DX.bunnyCarePanel ? null : h('button.btn.sm.as-care-btn', { type: 'button', hidden: !DX.bunnyCareOn(), title: 'Bañarlo, llevarlo a dormir o jugar con la pelotita', on: { click: () => toggleCare() } }, '🐰 Cuidados'),
         h('button.btn.sm.as-files-btn', { type: 'button', title: 'Buscar en Spacebook y el Explorador, y arrastrar archivos al chat', on: { click: () => toggleFiles() } }, '🗂 Mis archivos'),
@@ -1962,14 +1967,14 @@
       }
 
       /* ---------- Mensajes ---------- */
-      // 🔴 Eric, el suplente (un BunnyBuddy rojo) (cuando BunnyBuddy se murió, en la ventana grande)
+      // 🔴 Eric, el suplente (un Vinny rojo) (cuando Vinny se murió, en la ventana grande)
       const SUB_OPEN = [
-        '*suspiro* ¿Qué querés?', 'Ajá. Sí. Ya va.', 'No me pagan lo suficiente para esto, pero bueno:', 'Estoy cubriendo el turno de BunnyBuddy. Tomá:',
+        '*suspiro* ¿Qué querés?', 'Ajá. Sí. Ya va.', 'No me pagan lo suficiente para esto, pero bueno:', `Estoy cubriendo el turno de ${asName()}. Tomá:`,
         '*bosteza* …perdón, tercer turno seguido. Acá está:', 'Mirá, yo solo soy el suplente. Esto es lo que hay:', 'Ugh. Otra vez vos. Bueno:',
         'Me pagan en zanahorias vencidas, ¿sabías? En fin:', 'Dame un segundo que termino el café… listo:', 'No es mi trabajo, pero me obligaron. Ahí va:',
       ];
       const SUB_CLOSE = [
-        '¿Algo más? Mi turno termina en 5 minutos.', 'No me pidas horas extra.', 'Si buscás a BunnyBuddy… está en la lápida, no te puedo ayudar con eso.',
+        '¿Algo más? Mi turno termina en 5 minutos.', 'No me pidas horas extra.', `Si buscás a ${asName()}… está en la lápida, no te puedo ayudar con eso.`,
         '*vuelve a mirar el celular*', 'Ojalá alguien compre unos químicos raros y vuelva el titular, porque yo ya no doy más.', 'Esto lo hacía mejor el otro, ya sé. No me lo digas.',
         '*se estira* ¿Ya me puedo ir?', 'Anotá que hice todo bien, así me suben el sueldo. (No me lo van a subir.)',
       ];
@@ -2092,7 +2097,7 @@
       }
       function greet() {
         if (pocket) return bot(h('p', 'Hola. ¿Qué necesitás? Pedime algo rápido: «agendá…», «¿qué tengo esta semana?», «resumí el pdf de…».'), h('p.small', 'Escribí /menu para ver los comandos o soltá un archivo acá.'));
-        bot(h('p', 'Hola, soy BunnyBuddy, tu asistente de estudio. Puedo:'),
+        bot(h('p', `Hola, soy ${asName()}, tu asistente de estudio. Puedo:`),
           h('ul.as-sum',
             h('li', h('b', 'Armar tus pendientes desde un PDF'), ' con todos los trabajos de una materia: lo divido, cuento las preguntas y saco las consignas. También leo Word, Google Docs y texto pegado.'),
             h('li', h('b', 'Agendar en el Calendario: '), h('i', '«agendá el parcial de historia el viernes a las 10»')),
@@ -2112,7 +2117,7 @@
         if (text == null) { input.value = ''; autosize(); remember(raw); }
         cmdPop.hidden = true;
         me(raw.length > 400 ? `${raw.slice(0, 400)}… (${U.plural(raw.length, 'carácter', 'caracteres')})` : raw);
-        // Si BunnyBuddy está esperando una respuesta (p. ej. las consignas de un pendiente), va ahí
+        // Si Vinny está esperando una respuesta (p. ej. las consignas de un pendiente), va ahí
         if (waitAnswer && !/^\s*\/[\wáéíóúñ]/i.test(raw)) { const fn = waitAnswer; waitAnswer = null; try { fn(raw); } catch (err) { console.error(err); bot(h('p.as-err', `⚠ Algo salió mal: ${err.message}`)); } return; }
         try { handle(raw); } catch (err) { console.error(err); bot(h('p.as-err', `⚠ Algo salió mal: ${err.message}`)); }
       }
@@ -3351,6 +3356,15 @@
       }
       let lastDoc = null;   // último texto analizado o artículo leído: {title, text, sents, url, noteId}
       function setDoc(title, text, extra = {}) { lastDoc = { title, text, sents: B.sentences(text), ...extra }; return lastDoc; }
+      /** /renamepet [nombre]: cambia el nombre del asistente (el que sale en el chat grande y en el chico). */
+      async function renameAssistant(arg) {
+        let n = (arg || '').replace(/^["«“]|["»”]$/g, '').trim();
+        if (!n) n = (await UI.prompt({ title: 'Nombre del asistente', icon: '✏', label: '¿Cómo querés que se llame tu asistente?', value: asName(), placeholder: 'BunnyBuddy', okLabel: 'Cambiar' })) || '';
+        n = n.slice(0, 24).trim();
+        if (!n) return;
+        await S.setSetting('assistantName', n);
+        bot(h('p.small', `✏ Listo: tu asistente ahora se llama «${n}».`));
+      }
       function command(raw) {
         const m = raw.trim().match(/^\/([\wáéíóúñ]+)\s*([\s\S]*)$/i);
         const name = m ? m[1] : ''; const arg = m ? m[2].trim() : '';
@@ -3365,6 +3379,7 @@
         const needB = () => { if (!B) { bot(h('p.as-err', 'No se cargó el motor de análisis (brain.js).')); return true; } return false; };
         switch (c.names[0]) {
           case 'menu': return showMenu();
+          case 'renamepet': return renameAssistant(arg);
           case 'help': return showHelpChat();
           case 'reanalizar':
             if (lastFlow) { bot(h('p', `🔄 Vuelvo a leer «${lastFlow.name}» buscando los bloques de actividades y preguntas.`)); return lastFlow.reanalyze(); }
@@ -3424,7 +3439,7 @@
           ['🧑‍🍳', 'Lavaste platos en una cantina'], ['💻', 'Le arreglaste la compu a tu abuela'], ['🎸', 'Tocaste la guitarra en el subte'],
           ['🌱', 'Regaste las plantas del vecino'], ['📦', 'Acomodaste cajas en un depósito'], ['🍦', 'Vendiste helados en la plaza'],
           ['🧮', 'Le explicaste matemática a tu primo'], ['🎨', 'Pintaste un mural'], ['🚗', 'Lavaste autos en la estación de servicio'],
-          ['🐰', 'Cuidaste conejos ajenos (BunnyBuddy se puso celoso)'], ['🛒', 'Repusiste góndolas en el súper'], ['🎮', 'Testeaste un videojuego lleno de bugs'],
+          ['🐰', 'Cuidaste conejos ajenos (Vinny se puso celoso)'], ['🛒', 'Repusiste góndolas en el súper'], ['🎮', 'Testeaste un videojuego lleno de bugs'],
         ];
         const [ic, job] = JOBS[Math.floor(Math.random() * JOBS.length)];
         await DX.coins.add(pay);
@@ -4031,10 +4046,10 @@
               blocks.length ? h('button.btn.sm.primary', { type: 'button', on: { click: async () => { try { await navigator.clipboard.writeText(pre.textContent); UI.toast('📋 Copiado.', 'ok'); } catch (e) { UI.toast('No pude copiar: seleccioná el texto y copialo a mano.', 'error'); } } } }, '📋 Copiar') : null,
               modeBtn('answers', '✅ Solo respuestas'), modeBtn('questions', '❓ Solo preguntas'), modeBtn('both', '❓✅ Las dos'),
               units[0] && units[0].from ? pageBtn(units[0].from, `📄 Ver en el PDF (pág. ${units[0].from})`) : null,
-              h('button.btn.sm.yellow', { type: 'button', title: 'Marcale qué renglones son preguntas y cuáles respuestas: lo aprende para los próximos textos y PDF', on: { click: () => teachQA() } }, '🧑‍🏫 Corregir a BunnyBuddy')));
+              h('button.btn.sm.yellow', { type: 'button', title: 'Marcale qué renglones son preguntas y cuáles respuestas: lo aprende para los próximos textos y PDF', on: { click: () => teachQA() } }, `🧑‍🏫 Corregir a ${asName()}`)));
         }
         /**
-         * «🧑‍🏫 Corregir a BunnyBuddy» buscando respuestas: cada renglón de la actividad con lo que creí que era
+         * «🧑‍🏫 Corregir a Vinny» buscando respuestas: cada renglón de la actividad con lo que creí que era
          * (pregunta, respuesta, título del apartado de respuestas u otra cosa). Lo que cambies lo aprendo para siempre:
          * el renglón exacto y, si se repite, cómo empieza («→», «Sol:», «Rta.») para reconocerlo en otros documentos.
          */
@@ -4090,7 +4105,7 @@
             UI.toast(`🧠 Aprendí ${U.plural(ch.length, 'corrección', 'correcciones')}. Lo voy a usar también con los próximos textos y PDF.`, 'ok');
             showExtract(mode, true);
           }
-          inner(h('p.as-doc', `🧑‍🏫 Corregir a BunnyBuddy · ${st.name}`),
+          inner(h('p.as-doc', `🧑‍🏫 Corregir a ${asName()} · ${st.name}`),
             h('p.small', 'Así leí cada renglón. Tocá el botón correcto en los que me equivoqué: ❓ pregunta, ✅ respuesta, 📌 el título que anuncia las respuestas (tipo «Respuestas:», «Soluciones») o ✖ otra cosa. Lo aprendo y lo uso con todos los textos y PDF que me pases.'),
             h('div.as-teach-list', secs),
             h('details.as-det', h('summary', '🧠 Lo que ya aprendí sobre respuestas'), learnedBox),
@@ -4148,7 +4163,7 @@
           }
           showReading(pick, opts);
         }
-        /** «🧑‍🏫 Corregir a BunnyBuddy»: marcás qué es título y qué no, qué cuenta como pregunta y qué ignorar. Lo aprende para siempre. */
+        /** «🧑‍🏫 Corregir a Vinny»: marcás qué es título y qué no, qué cuenta como pregunta y qué ignorar. Lo aprende para siempre. */
         function teach() {
           if (!st.lines.length) { UI.toast('Este documento no tiene texto para corregir.', 'error'); return; }
           const L = JSON.parse(JSON.stringify(learned()));
@@ -4218,7 +4233,7 @@
             showReading(pick, opts.filter(o => o.key !== 'auto'));
             UI.toast(n ? `🧠 Aprendí ${U.plural(n, 'cosa nueva', 'cosas nuevas')}. Lo voy a usar también con los próximos PDF.` : 'Lo volví a leer.', 'ok');
           }
-          inner(h('p.as-doc', `🧑‍🏫 Corregir a BunnyBuddy · ${st.name}`),
+          inner(h('p.as-doc', `🧑‍🏫 Corregir a ${asName()} · ${st.name}`),
             h('p.small', 'Mostrame en qué me equivoqué. Lo que me enseñes lo guardo y lo uso con todos los PDF que me pases.'),
             h('h4.as-teach-h', '1. ¿Cuáles son los títulos de las actividades?'),
             h('p.small', 'Los verdes son los que uso ahora. Tocá «✔ Es título» en los que me faltaron y «✖ No es título» en los que tomé mal (encabezados, subtítulos, nombre de la escuela…).'),
@@ -4246,7 +4261,7 @@
         }        /** Botones para volver a leerlo (sin límite) y para corregirme. */
         function altBar() {
           if (!st.lines.length) return null;
-          const teachBtn = h('button.btn.sm', { type: 'button', title: 'Enseñale qué es un título y qué es una pregunta: lo recuerda para los próximos PDF', on: { click: () => teach() } }, '🧑‍🏫 Corregir a BunnyBuddy');
+          const teachBtn = h('button.btn.sm', { type: 'button', title: 'Enseñale qué es un título y qué es una pregunta: lo recuerda para los próximos PDF', on: { click: () => teach() } }, `🧑‍🏫 Corregir a ${asName()}`);
           const n = learnCount();
           if (!st.alt) return h('div.as-reread', h('div.row', h('button.btn.sm.yellow', { type: 'button', title: 'Si los trabajos quedaron mal separados: lo vuelvo a leer de otra forma (podés tocarlo las veces que quieras)', on: { click: () => reanalyze() } }, '🔄 Volver a analizar por las actividades'), teachBtn, h('span.small', '¿Lo separé mal?')),
             n ? h('p.small', `🧠 Estoy usando ${U.plural(n, 'cosa que me enseñaste', 'cosas que me enseñaste')}.`) : null, corpusNote());
@@ -4254,7 +4269,7 @@
             h('p.small', `🔄 Lectura n.º ${st.tries}: ${st.alt.label} → ${U.plural(st.secs.length, 'trabajo', 'trabajos')}.`),
             h('div.row', h('button.btn.sm.yellow', { type: 'button', title: 'Pruebo la próxima forma de leerlo (sin límite de intentos)', on: { click: () => reanalyze() } }, '🔄 Probar otra forma'), teachBtn),
             st.alt.others.length ? h('div.row', h('span.small', 'O elegí:'), ...st.alt.others.map(a => h('button.btn.sm', { type: 'button', on: { click: () => reanalyze(a.key) } }, `${a.label} (${a.r.secs.length})`))) : null,
-            st.tries >= 2 ? h('p.small', '¿Ninguna sale bien? Tocá «🧑‍🏫 Corregir a BunnyBuddy» y mostrame qué es un título y qué es una pregunta: lo aprendo para la próxima.') : null, corpusNote());
+            st.tries >= 2 ? h('p.small', `¿Ninguna sale bien? Tocá «🧑‍🏫 Corregir a ${asName()}» y mostrame qué es un título y qué es una pregunta: lo aprendo para la próxima.`) : null, corpusNote());
         }
         function renderChoose() {
           st.qaMode = null;
@@ -4445,7 +4460,7 @@
               step(`Creando «${s.title}»…`, 0.35 + 0.6 * (i / sel.length));
               const t = D.newTask();
               t.title = s.title.trim() || `Trabajo ${i + 1}`;
-              t.description = [s.autoTitle ? 'ℹ Título generado automáticamente por BunnyBuddy (el documento no tenía un título para esta actividad).' : null, s.intro, isPdf ? `📄 Páginas ${s.from}–${s.to} de «${st.name}».` : `📄 De «${st.name}».`].filter(Boolean).join('\n\n');
+              t.description = [s.autoTitle ? 'ℹ Título generado automáticamente por Vinny (el documento no tenía un título para esta actividad).' : null, s.intro, isPdf ? `📄 Páginas ${s.from}–${s.to} de «${st.name}».` : `📄 De «${st.name}».`].filter(Boolean).join('\n\n');
               t.tagIds = cat ? C.withCategory([], cat.id) : [];
               t.questions = s.questions === '' || s.questions == null ? '' : String(Math.max(0, Math.round(Number(s.questions) || 0)));
               t.lists = s.items.length ? [{ id: U.uid('lst'), title: 'Consignas', items: s.items.map(text => ({ id: U.uid('itm'), text, done: false })) }] : [];
@@ -4585,7 +4600,7 @@
       };
   }
   DX.apps.register({
-    id: 'assistant', title: 'BunnyBuddy', icon: DX.appIcons.assistant, accent: '#7cc35a', description: 'Pendientes desde PDF, eventos, archivos y resúmenes',
+    id: 'assistant', title: 'Asistente', icon: DX.appIcons.assistant, accent: '#7cc35a', description: 'Pendientes desde PDF, eventos, archivos y resúmenes',
     size: { w: 900, h: 680 }, minSize: { w: 360, h: 360 },
     create(ctx) { return mountAssistant(ctx); },
   });
@@ -4602,25 +4617,25 @@
     let curX = 0, curY = 0;
     const fx = () => curX, fy = () => curY;   // posición destino (no la de la animación en curso)
     function build() {
-      fab = h('button.dx-fab', { type: 'button', title: 'BunnyBuddy · tocame para un chat rápido, o arrastrame para moverme', 'aria-label': 'Abrir BunnyBuddy' }, h('span.dx-fab-ic', DX.bunnyHeadsetImg ? h('img.dx-fab-img', { src: DX.bunnyIdleImg || DX.bunnyHeadsetImg, alt: '', draggable: 'false' }) : h('span', { html: DX.appIcons.assistantBubble })));
+      fab = h('button.dx-fab', { type: 'button', title: 'Vinny · tocame para un chat rápido, o arrastrame para moverme', 'aria-label': 'Abrir Vinny' }, h('span.dx-fab-ic', DX.bunnyHeadsetImg ? h('img.dx-fab-img', { src: DX.bunnyIdleImg || DX.bunnyHeadsetImg, alt: '', draggable: 'false' }) : h('span', { html: DX.appIcons.assistantBubble })));
       if (DX.bunnyWear) DX.bunnyWear.attach(fab.querySelector('img.dx-fab-img'));   // moñito / gorro elegido en Cuidados
       if (DX.bunnyDirt) DX.bunnyDirt.attach(fab.querySelector('img.dx-fab-img'));   // sucio: manchas, polvo y olor
       if (DX.bunnyHealth) DX.bunnyHealth.attach(fab.querySelector('img.dx-fab-img'));   // mojado, moquito… o la lápida
-      // Cola del globito: el chat sale de BunnyBuddy como si hablara
+      // Cola del globito: el chat sale de Vinny como si hablara
       tail = h('div.dx-pocket-tail', { hidden: true, 'aria-hidden': 'true' });
-      pane = h('div.dx-pocket', { hidden: true, role: 'dialog', 'aria-label': 'BunnyBuddy (chat rápido)' });
+      pane = h('div.dx-pocket', { hidden: true, role: 'dialog', 'aria-label': 'Chat rápido del asistente' });
       grip = h('div.dx-pocket-grip', { title: 'Arrastrá para cambiar el tamaño' });
-      carrotBtn = h('button.dx-carrot-btn', { type: 'button', title: 'Clic: comprar comida y vestimenta · Arrastrá una zanahoria hasta BunnyBuddy para darle de comer', on: { click: e => DX.carrotShop(e.currentTarget, e) } });
+      carrotBtn = h('button.dx-carrot-btn', { type: 'button', title: 'Clic: comprar comida y vestimenta · Arrastrá una zanahoria hasta Vinny para darle de comer', on: { click: e => DX.carrotShop(e.currentTarget, e) } });
       carrotBtn.addEventListener('pointerdown', carrotDrag);
-      const bar = h('div.dx-pocket-h', h('span.dx-pocket-ic.as-bunny'), h('b', 'BunnyBuddy'), carrotBtn, h('span.grow'),
+      const bar = h('div.dx-pocket-h', h('span.dx-pocket-ic.as-bunny'), h('b.as-name', asName()), carrotBtn, h('span.grow'),
         h('button.ibtn.sm.dx-pocket-more', { type: 'button', title: 'Más opciones: vaciar chat, mostrar el pet, cada cuánto habla, sonidito', 'aria-label': 'Más opciones', on: { click: e => DX.bunnyMenu(e.currentTarget, () => api && api.clearChat()) } }, '⋯'),
         h('button.ibtn.sm', { type: 'button', title: 'Tamaño normal', on: { click: () => { S.setSetting(SIZE_KEY, null); placePane(); } } }, '↺'),
-        h('button.ibtn.sm', { type: 'button', title: 'Abrir BunnyBuddy en grande', on: { click: () => { close(); DX.wm.open('assistant', {}); } } }, '⤢'),
+        h('button.ibtn.sm', { type: 'button', title: 'Abrir Vinny en grande', on: { click: () => { close(); DX.wm.open('assistant', {}); } } }, '⤢'),
         h('button.ibtn.sm', { type: 'button', title: 'Cerrar (Esc)', on: { click: () => close() } }, '×'));
       const body = h('div.dx-pocket-b');
       pane.append(bar, body, grip);
       // Arrastrar la burbuja del chat (desde su barra de arriba) mueve al conejito y al chat juntos
-      bar.title = 'Arrastrá para mover a BunnyBuddy y su chat';
+      bar.title = 'Arrastrá para mover a Vinny y su chat';
       bar.addEventListener('pointerdown', e => {
         if (e.button !== 0 || e.target.closest('button, input, a')) return;
         e.preventDefault();
@@ -4877,7 +4892,7 @@
       window.addEventListener('resize', () => { place(fx(), fy()); snap(); if (!pane.hidden) placePane(); });
       pocketBody = body;
       api = mountAssistant({ body, params: {} }, { pocket: true });
-      // Zanahorias: contador en el chat y en el conejito; cuando ganás, BunnyBuddy festeja
+      // Zanahorias: contador en el chat y en el conejito; cuando ganás, Vinny festeja
       paintCarrots();
       S.on(ch => { if (ch.has('settings:carrots')) paintCarrots(); });
       // Durmiendo (desde Cuidados): Zzz, más oscurito y callado hasta que se despierta
@@ -4963,7 +4978,7 @@
       grip.className = `dx-pocket-grip ${corner}`; pane.dataset.grip = corner;
       placeTail(x, y, W, H, bx, by, bw, bh);
     }
-    /** La cola del globito apunta a la cabeza de BunnyBuddy desde el lado del chat que lo mira. */
+    /** La cola del globito apunta a la cabeza de Vinny desde el lado del chat que lo mira. */
     function placeTail(x, y, W, H, bx, by, bw, bh) {
       if (!tail) return;
       const hx = bx + bw / 2, hy = by + bh * 0.32, L = 24, B = 30;
@@ -4976,7 +4991,7 @@
       tail.dataset.side = side;
       Object.assign(tail.style, { left: `${Math.round(s.left)}px`, top: `${Math.round(s.top)}px`, width: `${s.width}px`, height: `${s.height}px` });
     }
-    /* ---- Personalidad de BunnyBuddy: lo que dice en su globito ----
+    /* ---- Personalidad de Vinny: lo que dice en su globito ----
        Es un compañero de escritorio, no un chatbot: habla poco, con voseo, sin emojis, con humor
        (a veces irónico o de internet) y muchas veces elige no decir nada. Reglas:
        - comentarios ocasionales con intervalos variables y una pausa mínima entre globitos;
@@ -5099,7 +5114,7 @@
       return [...document.querySelectorAll('.t-editor')].some(el => el.isConnected && el.getClientRects().length && !el.closest('[hidden]'));
     }
     function hasPending() { try { return S.all('tasks').some(t => !t.done); } catch (e) { return false; } }
-    /* ---- Poses: a veces BunnyBuddy se sienta a leer un libro mientras no lo usás ----
+    /* ---- Poses: a veces Vinny se sienta a leer un libro mientras no lo usás ----
        Cuando abrís el chat (o lo arrastrás) se vuelve a parar con los auriculares para atenderte. */
     const asleep = () => !!(DX.bunnyNeeds && DX.bunnyNeeds.get().sleeping);
     // (deadNow está declarado más arriba)
@@ -5122,7 +5137,7 @@
     let pose = DX.bunnyIdleImg ? 'idle' : 'headset', poseTimer = 0, carrotBtn = null, badge = null, eatTimer = 0;
     function paintCarrots() {
       const n = DX.carrots ? DX.carrots.count() : 0;
-      if (carrotBtn) { carrotBtn.textContent = `🥕 ${n}`; carrotBtn.classList.toggle('empty', !n); carrotBtn.title = n ? 'Clic: comprar comida y vestimenta · Arrastrá una zanahoria hasta BunnyBuddy para darle de comer' : 'No tenés zanahorias: hacé clic para comprar con monedas 🪙'; }
+      if (carrotBtn) { carrotBtn.textContent = `🥕 ${n}`; carrotBtn.classList.toggle('empty', !n); carrotBtn.title = n ? 'Clic: comprar comida y vestimenta · Arrastrá una zanahoria hasta Vinny para darle de comer' : 'No tenés zanahorias: hacé clic para comprar con monedas 🪙'; }
       if (badge) { badge.textContent = n ? `🥕${n > 99 ? '99+' : n}` : ''; badge.hidden = !n; }
     }
     /** Corazoncito que sube desde donde lo acariciás. */
@@ -5168,8 +5183,8 @@
         }
       } catch (err) { /* sin audio: no pasa nada */ }
     }
-    /** Agarrar una zanahoria del botón 🥕 del chat y soltarla sobre BunnyBuddy para dársela. */
-    /** src: botón de donde sale la zanahoria (el del chat rápido o el de la app BunnyBuddy).
+    /** Agarrar una zanahoria del botón 🥕 del chat y soltarla sobre Vinny para dársela. */
+    /** src: botón de donde sale la zanahoria (el del chat rápido o el de la app Vinny).
         alt: otro lugar donde soltarla (la carita de la app), por si el conejito flotante está oculto. */
     function carrotDrag(e, src, alt) {
       src = src || carrotBtn;
@@ -5243,7 +5258,7 @@
       };
       window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
     }
-    /** Darle de comer: gasta una zanahoria y BunnyBuddy se la come (imagen comiendo unos segundos). */
+    /** Darle de comer: gasta una zanahoria y Vinny se la come (imagen comiendo unos segundos). */
     async function feed(atEl) {
       if (!fab) build();
       if (!DX.carrots || !(await DX.carrots.spend())) return false;
@@ -5313,7 +5328,7 @@
     /** Muestra un globito chiquito al lado de la cabeza del conejito por unos segundos. */
     function say(text, ms = 7000) {
       if (!sayEl) {
-        sayEl = h('button.dx-fab-say', { type: 'button', title: 'Tocá para hablar con BunnyBuddy', on: { click: () => { hideSay(); open(); } } });
+        sayEl = h('button.dx-fab-say', { type: 'button', title: 'Tocá para hablar con Vinny', on: { click: () => { hideSay(); open(); } } });
         document.body.append(sayEl);
       }
       reveal();
@@ -5349,7 +5364,7 @@
       if (fab) fab.hidden = !on;
       if (!on) close();
     }
-    /* ---------- Pomodoro en la burbujita: BunnyBuddy lleva la cuenta ----------
+    /* ---------- Pomodoro en la burbujita: Vinny lleva la cuenta ----------
        Mientras corre el Pomodoro, al lado del conejito aparece una burbujita con el tiempo y los botones
        (pausa / descanso / terminar). Cada 20 min de estudio comenta cómo venís: «¡Ya van 40 minutos! Terminaste 3 consignas». */
     let pomoEl = null, pomoHidden = false, pomoSess = null, pomoLastPhase = null, pomoIdleAt = 0;
@@ -5360,7 +5375,7 @@
     function pomoBuild() {
       const b = (cls, title, fn, txt) => h(`button.dx-pomo-b${cls}`, { type: 'button', title, on: { click: e => { e.stopPropagation(); fn(); } } }, txt);
       // Chiquita: [🍅] 24:13 [⏸][☕][⏹][×] y abajo, en letra chica, el pendiente
-      pomoEl = h('div.dx-pomo-bub', { hidden: true, role: 'timer', 'aria-live': 'off', title: 'Pomodoro · arrastrala para mover a BunnyBuddy' },
+      pomoEl = h('div.dx-pomo-bub', { hidden: true, role: 'timer', 'aria-live': 'off', title: 'Pomodoro · arrastrala para mover a Vinny' },
         h('div.dx-pomo-top',
           h('span.dx-pomo-ph'),
           h('b.dx-pomo-time', { title: 'Abrir el Pomodoro', on: { click: () => { if (performance.now() - (pomoEl.dxJustDragged || 0) < 300) return; if (DX.study) DX.study.open('pomodoro'); } } }),
@@ -5396,7 +5411,7 @@
     }    /** ✋ La burbujita se puede arrastrar a cualquier lado (aunque el asistente no esté a la vista). Doble clic: vuelve al lado del conejito. */
     function pomoDrag(e) {
       if (e.button !== 0 || e.target.closest('button')) return;
-      if (fabShown()) {   // ✋ arrastrar la burbujita mueve a BunnyBuddy (y ella va colgada abajo)
+      if (fabShown()) {   // ✋ arrastrar la burbujita mueve a Vinny (y ella va colgada abajo)
         e.preventDefault();
         const sx = e.clientX, sy = e.clientY, ox = fx(), oy = fy(); let mv = false;
         const move = ev => {
@@ -5490,8 +5505,8 @@
     })();
     return { pomoPaint, pomoPlace, get pomoSession() { return pomoSess; }, get pocketBody() { return pocketBody; }, sync, open, close, toggle, reveal, hide: hideNow, say, chatter, setPose, feed, actCute, carrotDrag, annoy: ms => { upsetUntil = Math.max(upsetUntil, Date.now() + ms); }, calm: () => { upsetUntil = 0; }, get api() { return api; }, get el() { return fab; }, get pane() { return pane; } };
   })();
-  /** Otra app anotó una fecha (evento) en el Calendario: BunnyBuddy pregunta si es un pendiente.
-      Usa el chat rápido del conejito si está activo; si no, abre BunnyBuddy. */
+  /** Otra app anotó una fecha (evento) en el Calendario: Vinny pregunta si es un pendiente.
+      Usa el chat rápido del conejito si está activo; si no, abre Vinny. */
   DX.assistantOfferTask = evId => {
     const fab = DX.assistFab;
     if (S.setting('assistFab', true) && fab) { fab.open(); if (fab.api) fab.api.offerTaskFor(evId); return; }

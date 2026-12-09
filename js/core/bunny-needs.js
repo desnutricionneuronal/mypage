@@ -1,7 +1,7 @@
 /* =====================================================================
-   Necesidades de BunnyBuddy (la mascota): limpieza, energía, diversión y hambre.
+   Necesidades de Vinny (la mascota): limpieza, energía, diversión y hambre.
    Van bajando solas con el tiempo y las subís desde el apartado «Cuidados»
-   de la app BunnyBuddy: bañándolo, llevándolo a dormir o jugando con la pelotita.
+   de la app Vinny: bañándolo, llevándolo a dormir o jugando con la pelotita.
    - Limpieza: baja ~10 por hora.
    - Diversión: baja ~8 por hora.
    - Hambre (panza llena): baja ~6 por hora; cada zanahoria que le das suma 25.
@@ -141,9 +141,9 @@
       if (v.sick) return DX.bunnyNeeds.abuse(Math.min(2, d / 6));
       return false;
     },
-    /** BunnyBuddy nuevo (newpet que reemplaza al que se murió): empieza de cero. */
+    /** Vinny nuevo (newpet que reemplaza al que se murió): empieza de cero. */
     revive: () => S.setSetting(KEY, { clean: 90, energy: 90, fun: 80, food: 80, love: 50, hurt: 0, hp: 100, t: Date.now(), sleeping: false }),
-    /** 🧪 Poción: revive al MISMO BunnyBuddy (con lo que tenía, pero sano y con vida). */
+    /** 🧪 Poción: revive al MISMO Vinny (con lo que tenía, pero sano y con vida). */
     async potion() {
       const r = raw(); if (!r.dead) return false;
       if (r.gone) return false;   // no hay cuerpo: no se puede revivir

@@ -1,4 +1,4 @@
-/* Cama de BunnyBuddy (verde, su color favorito), dibujada acá mismo (SVG): marco de madera,
+/* Cama de Vinny (verde, su color favorito), dibujada acá mismo (SVG): marco de madera,
    colchón con sábana verde y una almohada, SIN frazadas (lo tapa su propia mantita).
    Se ve en «Cuidados», en el conejito flotante cuando duerme y en el botón «Cama».
    La cabecera está a la izquierda del dibujo (en el escenario se da vuelta para que apoye la cabeza en la almohada).

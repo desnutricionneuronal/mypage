@@ -12,7 +12,9 @@
   const DX = window.DX;
   // Base de datos de la versión con My Spacebook. La versión anterior usaba 'DictadoXD-Escritorio':
   // la primera vez se copian (solo lectura) sus datos; esa base vieja nunca se modifica.
-  const DB_NAME = 'DictadoXD-Escritorio-MyDrive';
+  // 👥 Cada perfil tiene su propia base (el principal usa la de siempre)
+  const PROFILE = (DX.profiles && DX.profiles.current) || '';
+  const DB_NAME = PROFILE ? `DictadoXD-Escritorio-MyDrive-${PROFILE}` : 'DictadoXD-Escritorio-MyDrive';
   const ORIGINAL_DB = 'DictadoXD-Escritorio';
   const DB_VERSION = 2;   // v2: + 'goals' (metas)
   const BASE_STORES = ['folders', 'files', 'blobs', 'notes', 'tags', 'tasks', 'events', 'settings'];
@@ -118,14 +120,14 @@
       // Primera vez en esta copia: traer los datos de la original
       const flag = await reqP(db.transaction('settings', 'readonly').objectStore('settings').get('_myDriveImport'));
       if (!flag) {
-        S.imported = await importOriginal();
+        S.imported = PROFILE ? 0 : await importOriginal();
         await reqP(db.transaction('settings', 'readwrite').objectStore('settings').put({ key: '_myDriveImport', value: { at: Date.now(), count: S.imported } }));
       } else {
         // Al pasar My Spacebook a ser la versión principal (2026-12-07): una sola vez, traer lo que se haya
         // agregado o cambiado en la versión anterior mientras se probaba esta.
         const done = await reqP(db.transaction('settings', 'readonly').objectStore('settings').get('_promoteSync'));
         if (!done) {
-          S.caughtUp = await importOriginal((flag.value && flag.value.at) || Date.now());
+          S.caughtUp = PROFILE ? 0 : await importOriginal((flag.value && flag.value.at) || Date.now());
           await reqP(db.transaction('settings', 'readwrite').objectStore('settings').put({ key: '_promoteSync', value: { at: Date.now(), count: S.caughtUp } }));
         }
       }
@@ -135,7 +137,7 @@
       try { if (navigator.storage && navigator.storage.persist) S.persisted = await navigator.storage.persist(); } catch (e) { /* opcional */ }
       // Otras pestañas abiertas del mismo escritorio: recargar lo que cambió.
       if ('BroadcastChannel' in window) {
-        channel = new BroadcastChannel('dxd-store-mydrive');
+        channel = new BroadcastChannel(`dxd-store-mydrive${PROFILE ? `-${PROFILE}` : ''}`);
         channel.onmessage = async ev => { const names = ev.data && ev.data.stores; if (Array.isArray(names)) { await reload(names); emit([...names, ...(ev.data.keys || [])]); } };
       }
     },
