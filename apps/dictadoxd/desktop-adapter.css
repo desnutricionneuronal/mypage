@@ -1,0 +1,324 @@
+/* =====================================================================
+   Adaptador de DictadoXD para el escritorio.
+   Se carga DESPUÉS de dictadoxd.css (los estilos originales) dentro del
+   shadow root. Solo ajusta el encaje dentro de la ventana: no cambia
+   colores, botones ni el diseño de los paneles.
+   ===================================================================== */
+:host { display: block; position: absolute; inset: 0; }
+
+/* Contenedor de la ventana: las container queries (dxw) reemplazan a las
+   media queries originales, así la app reacciona al tamaño de SU ventana. */
+.dx-root {
+  position: absolute; inset: 0; overflow: hidden;
+  container-name: dxw; container-type: size;
+  contain: layout paint;            /* los elementos "fixed" quedan dentro de la ventana */
+}
+.dx-body {
+  position: absolute !important; inset: 0 !important;
+  overflow: auto !important; overscroll-behavior: contain;
+  margin: 0 !important; padding-top: 0 !important; padding-left: 0 !important; padding-right: 0 !important;
+  background-attachment: scroll !important;
+  scrollbar-width: none;
+}
+/* Scrollbars invisibles, desplazamiento intacto */
+.dx-body, .dx-body * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+.dx-body::-webkit-scrollbar, .dx-body *::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+
+/* Sin márgenes sobrantes: la barra superior queda pegada al borde de la ventana */
+main {
+  width: 100% !important; max-width: none !important;
+  margin: 0 !important; border: 0 !important; border-radius: 0 !important;
+  min-height: 100% !important; box-shadow: none !important;
+}
+/* Barra verde estilo navegador: bordes redondeados arriba, puntitos de colores a la
+   izquierda, la dirección en el medio y un avatar decorativo a la derecha.
+   Los − □ × de la tira siguen ocultos: la ventana real ya tiene esos botones. */
+main > .browser-strip {
+  border-radius: 12px 12px 0 0 !important; border: 1px solid #9dbb73 !important; border-bottom-color: #8fb66a !important;
+  height: 50px !important; min-height: 50px !important; padding: 6px 12px !important; gap: 12px !important;
+}
+main > .browser-strip .window-controls { display: none !important; }
+main > .browser-strip .window-dots { display: flex !important; order: -1 !important; gap: 7px !important; flex: 0 0 auto !important; }
+main > .browser-strip .window-dots i {
+  width: 13px !important; height: 13px !important; border-radius: 50% !important;
+  border: 2px solid #fff !important; box-shadow: 0 1px 2px #526c3840, inset 0 1px 1px #ffffffcc !important;
+}
+main > .browser-strip .window-dots i:nth-child(1) { background: #f9c6d6 !important; }   /* rosa clarito */
+main > .browser-strip .window-dots i:nth-child(2) { background: #fde9a0 !important; }   /* amarillo clarito */
+main > .browser-strip .window-dots i:nth-child(3) { background: #bfe6f5 !important; }   /* celeste clarito */
+main > .browser-strip::before { order: 0 !important; height: 32px !important; border-color: #c4d8ad !important; }
+main > .browser-strip::after {
+  content: '' !important; order: 1 !important; flex: 0 0 auto !important; width: 30px !important; height: 30px !important; border-radius: 50% !important;
+  border: 2px solid #fff !important; box-shadow: 0 1px 3px #526c3840 !important; display: block !important; position: static !important;
+  background: #fbfff7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='9' r='4' fill='%234fb7a8'/%3E%3Cpath d='M4.5 20c1-4 4-6 7.5-6s6.5 2 7.5 6' fill='%234fb7a8'/%3E%3C/svg%3E") center / 20px no-repeat !important;
+}
+main > .workspace, main > p.small { padding-left: 14px !important; padding-right: 14px !important; }
+@container dxw (min-width: 681px) { .dx-body { padding-bottom: 0 !important; } }
+
+/* ---------- «Ajustar al espacio» ----------
+   Adaptación real (no escala): el papel del teleprompter y las columnas
+   ocupan el alto disponible de la ventana, y el encabezado se compacta
+   cuando la ventana es baja. */
+.dx-root.fit main {
+  height: auto !important;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto !important;
+  align-content: stretch !important;
+}
+.dx-root.fit main > .workspace { align-self: stretch !important; }
+@container dxw (min-width: 761px) {
+  .dx-root.fit .workspace > .left-stack,
+  .dx-root.fit .workspace > .right-stack { height: 100% !important; }
+  .dx-root.fit .workspace > .left-stack > .player-panel { display: flex !important; flex-direction: column !important; height: 100% !important; }
+  .dx-root.fit .player-panel > .current {
+    height: auto !important; min-height: 200px !important;
+    flex: 1 1 0 !important;
+  }
+}
+@container dxw (max-height: 820px) {
+  .dx-root.fit .header-rabbits { height: 84px !important; margin-bottom: 6px !important; }
+  .dx-root.fit main > header { padding-top: 10px !important; padding-bottom: 10px !important; }
+  .dx-root.fit main > .star-divider { margin-top: 5px !important; margin-bottom: 5px !important; }
+}
+@container dxw (max-height: 640px) {
+  .dx-root.fit .header-rabbits { height: 52px !important; }
+  .dx-root.fit header h1 { margin: 2px 0 !important; font-size: 1.6rem !important; }
+  .dx-root.fit .header-ornament { display: none !important; }
+}
+@container dxw (max-width: 760px) {
+  .dx-root.fit main > .workspace { padding-left: 8px !important; padding-right: 8px !important; }
+  /* En tamaño chico los controles del reproductor quedan fijos abajo. Están dentro de
+     .workspace (z-index 2) y el texto que viene después tenía el mismo nivel, así que se
+     dibujaba ENCIMA de los botones. Subimos el nivel del área de trabajo. */
+  main > .workspace { z-index: 6 !important; }
+}
+
+/* ---------- Ventana grande / maximizada ----------
+   Antes el papel del teleprompter medía fijo 660px: la columna izquierda quedaba
+   mucho más alta que «Configuración» y sobraba un hueco grande debajo de
+   «Aplicar cambios». Ahora el papel se estira lo justo para que las dos columnas
+   terminen a la misma altura (mínimo 380px), sin espacio vacío en ninguna. */
+/* ---------- Teleprompter: el texto nunca se sale del papel ----------
+   Antes #fullText tenía alto fijo y un texto largo se dibujaba por fuera del
+   papel. Ahora el texto se desplaza DENTRO del papel (y la app lo va llevando
+   a la palabra que se está leyendo). */
+.player-panel > .current { display: flex !important; flex-direction: column !important; overflow: hidden !important; }
+.player-panel > .current > .hint { flex: 0 0 auto !important; }
+.player-panel > .current > #fullText {
+  flex: 1 1 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important;
+  overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior: contain;
+  scrollbar-width: none !important; padding-right: 4px !important;
+}
+.player-panel > .current > #fullText::-webkit-scrollbar { display: none !important; width: 0 !important; }
+
+@container dxw (min-width: 761px) {
+  .player-panel > .current {
+    height: auto !important; min-height: 380px !important;
+    flex: 1 1 0 !important;   /* base 0: un texto largo no estira la columna */
+  }
+  .workspace > .right-stack > .settings-panel { display: flex !important; flex-direction: column !important; }
+  .settings-panel > .row:has(#applyChanges) { margin-top: auto !important; padding-top: 14px !important; }
+}
+
+/* ---------- Ventana chica (hasta 760px de ancho) ----------
+   Prioridad: botones, velocidad, pausa, teleprompter y contador.
+   El encabezado decorativo se reduce a una línea y la barra de reproducción
+   (fija abajo) se compacta: progreso, dos deslizadores y tres botones. */
+.mobile-rate-control { display: none; }
+@container dxw (max-width: 760px) {
+  main > .browser-strip { height: 40px !important; min-height: 40px !important; padding: 4px 10px !important; }
+  main > .browser-strip::before { height: 26px !important; }
+  main > .browser-strip::after { width: 24px !important; height: 24px !important; background-size: 16px !important; }
+  main > header { padding: 6px 10px 4px !important; min-height: 0 !important; }
+  main > header .header-rabbits, main > header .header-ornament, main > header > p, main > .star-divider { display: none !important; }
+  main > header h1 { margin: 0 !important; font-size: 1.35rem !important; line-height: 1.2 !important; }
+  .player-panel { padding-top: 8px !important; }
+  .player-panel > h2, .player-panel .shortcut-note, .player-panel .progress-wrap { display: none !important; }
+  .player-panel > .row:has(#status) { margin-top: 0 !important; }
+  #remainingTimeDisplay { margin: 4px 0 6px !important; padding: 6px 10px !important; font-size: 13px !important; }
+  /* El teleprompter ocupa lo que queda visible de la ventana */
+  .player-panel > .current {
+    height: max(170px, calc(100cqh - 330px)) !important; min-height: 170px !important;
+    flex: 0 0 auto !important; overflow-y: auto !important; margin-top: 6px !important;
+  }
+  .dx-body { padding-bottom: 132px !important; }
+  /* Barra de reproducción compacta (también entre 681 y 760px) */
+  .player-panel .controls {
+    position: fixed !important; left: 8px !important; right: 8px !important; bottom: 8px !important; z-index: 9999 !important;
+    display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 6px 8px !important; padding: 8px 10px !important;
+    border: 2px solid #a8d987 !important; border-radius: 18px !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.97), rgba(239,255,220,.96) 48%, rgba(255,239,248,.96)) !important;
+    box-shadow: 0 5px 22px rgba(73,125,54,.22), inset 0 1px 0 rgba(255,255,255,.98) !important;
+  }
+  .player-panel .controls button {
+    grid-column: span 2 !important; min-width: 0 !important;
+    min-height: 40px !important; height: 40px !important; padding: 4px 4px !important;
+    border-radius: 14px !important; font-size: clamp(12px, 3.4cqw, 15px) !important; font-weight: 800 !important;
+    line-height: 1.1 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+  }
+  .player-panel .controls #play { min-height: 40px !important; }
+  .player-panel .mobile-playback-progress { display: block !important; grid-column: 1 / -1 !important; height: 7px !important; margin: 0 2px !important; overflow: hidden; border-radius: 99px; background: rgba(160,205,130,.28); border: 1px solid rgba(110,170,85,.48); }
+  #mobileProgressFill { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#a8ed72,#d4f66e 48%,#ffb9d7 100%); transition: width .18s ease; }
+  .player-panel .mobile-gap-control, .player-panel .mobile-rate-control {
+    display: flex !important; grid-column: span 3 !important; align-items: center !important; gap: 6px !important;
+    padding: 0 2px !important; color: #568b45 !important; font-size: 11.5px !important; font-weight: 800 !important; min-width: 0 !important;
+  }
+  .player-panel .mobile-gap-control label, .player-panel .mobile-rate-control label { white-space: nowrap !important; }
+  .player-panel .mobile-gap-control strong, .player-panel .mobile-rate-control strong { color: #d66f9d !important; }
+  #mobileGap, #mobileRate { flex: 1 1 auto !important; min-width: 40px !important; width: auto !important; margin: 0 !important; height: 22px !important; accent-color: #8ed35e; }
+}
+/* Muy angosta: cada deslizador en su propia fila */
+@container dxw (max-width: 400px) {
+  .player-panel .mobile-gap-control, .player-panel .mobile-rate-control { grid-column: 1 / -1 !important; }
+  .dx-body { padding-bottom: 160px !important; }
+  .player-panel > .current { height: max(160px, calc(100cqh - 380px)) !important; min-height: 160px !important; }
+}
+
+/* ---------- 🎧 Audiolibro ----------
+   Selector «Dictado / Audiolibro» arriba de la columna izquierda (una sola pastilla
+   con dos mitades). En modo audiolibro se esconde el reproductor palabra a palabra
+   y los ajustes que solo usa el dictado (pausas, velocidad del dictado). */
+.dx-modes {
+  display: grid !important; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 !important;
+  border: 2px solid #cfe3b4; border-radius: 18px; background: #fbfff4;
+  box-shadow: inset 0 1px 0 #fff, 0 3px 0 #dcebc8;
+}
+.dx-root .dx-modes button:not(#_) {
+  all: unset !important; box-sizing: border-box !important; display: flex !important; align-items: center !important; justify-content: center !important; gap: 10px !important;
+  min-height: 52px !important; padding: 6px 12px !important; border-radius: 14px !important; cursor: pointer !important; color: #8a8f7c !important; text-align: left !important;
+  transition: background .15s, color .15s, box-shadow .15s !important;
+}
+.dx-modes button > b { font-size: 22px; line-height: 1; filter: grayscale(.5); opacity: .8; }
+.dx-modes button > span { display: flex; flex-direction: column; font: 800 15px/1.15 'Trebuchet MS', Verdana, sans-serif; }
+.dx-root .dx-modes button small:not(#_) { font-size: 11.5px !important; font-weight: 700 !important; opacity: .75 !important; }
+.dx-root .dx-modes button:hover:not(#_) { background: #f1f8e6 !important; color: #6b8a4f !important; }
+.dx-root .dx-modes button.on:not(#_) { background: linear-gradient(180deg, #f3ffe4, #d5f2b2) !important; color: #437a24 !important; box-shadow: inset 0 1px 0 #fff, 0 2px 0 #a9d27e !important; }
+.dx-modes button.on > b { filter: none; opacity: 1; }
+.dx-root .dx-modes button:focus-visible:not(#_) { outline: 2px solid #8ccf5c !important; outline-offset: 1px !important; }
+
+.dx-root.ab-mode .player-panel, .dx-root.ab-mode .text-panel { display: none !important; }
+.dx-root:not(.ab-mode) .ab-panel { display: none !important; }
+.dx-root.ab-mode .settings-panel .row:has(.setting),
+.dx-root.ab-mode .settings-panel .row:has(#applyChanges) { display: none !important; }
+.dx-root.ab-mode .dx-body { padding-bottom: 14px !important; }
+
+.ab-panel { display: flex !important; flex-direction: column; gap: 14px; }
+.ab-panel > h2 { margin-bottom: 0 !important; }
+.ab-panel button { font-family: inherit; }
+
+/* Mis libros */
+.ab-lib { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border: 2px dashed #ead6cf; border-radius: 14px; background: #fffdf8; }
+.ab-lib-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ab-lib-h > span { font-weight: 800; color: #7d6a6f; font-size: 14px; }
+.dx-root .ab-add:not(#_) {
+  all: unset !important; box-sizing: border-box !important; margin-left: auto !important; padding: 7px 14px !important; border-radius: 999px !important; cursor: pointer !important;
+  background: linear-gradient(180deg, #ffffff, #dff5ff) !important; border: 2px solid #a9d9e8 !important; color: #3f8399 !important; font: 800 13px/1.1 inherit !important;
+  box-shadow: 0 2px 0 #a9d3df !important;
+}
+.dx-root .ab-add:hover:not(#_) { background: #fff !important; }
+.ab-shelf { display: flex; flex-wrap: wrap; gap: 8px; }
+.ab-shelf:empty { display: none; }
+.ab-empty { color: #a8969b; font-size: 13px; }
+.ab-book {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 5px 4px 5px 10px; cursor: pointer;
+  border: 2px solid #eadbd5; border-radius: 12px; background: #fff; color: #7d6a6f; font-size: 13px; font-weight: 700;
+  box-shadow: 0 2px 0 #efe2dd; transition: background .12s, border-color .12s;
+}
+.ab-book:hover { background: #fffbea; }
+.ab-book.on { border-color: #a5d779; background: #f3fde6; color: #477d27; box-shadow: 0 2px 0 #c4e3a6; }
+.ab-bn { min-width: 0; max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ab-bp { padding: 1px 7px; border-radius: 99px; background: #f6eee9; font-size: 11px; color: #a18c92; }
+.ab-book.on .ab-bp { background: #dcf3c6; color: #4f8a2c; }
+.dx-root .ab-bx:not(#_) { all: unset !important; width: 22px !important; height: 22px !important; display: grid !important; place-items: center !important; border-radius: 50% !important; color: #c7a3ae !important; font-size: 16px !important; cursor: pointer !important; }
+.dx-root .ab-bx:hover:not(#_) { background: #fde4ec !important; color: #c0577b !important; }
+.dx-root .ab-link:not(#_) { all: unset !important; align-self: flex-start !important; cursor: pointer !important; color: #b07f90 !important; font-size: 12.5px !important; font-weight: 700 !important; text-decoration: underline dotted !important; text-underline-offset: 3px !important; }
+.dx-root .ab-link:hover:not(#_) { color: #c0577b !important; }
+
+/* Reproductor */
+.dx-root .ab-player:not(#_) { display: flex !important; flex-direction: column !important; gap: 10px !important; padding: 14px 16px 12px !important; border-radius: 16px !important; background: linear-gradient(180deg, #f8fff0, #eef9e2) !important; border: 2px solid #d3eabb !important; }
+.ab-now { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.ab-now b { color: #5b6e4b; font-size: 16.5px; overflow-wrap: anywhere; }
+.ab-now span { color: #8fa07f; font-size: 12.5px; font-weight: 700; }
+.ab-prog { height: 10px; overflow: hidden; cursor: pointer; border-radius: 99px; background: #fff; border: 1.5px solid #cfe5b8; }
+#abBar { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #a8ed72, #d4f66e 55%, #ffb9d7); transition: width .3s; }
+.ab-controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.ab-mid { display: flex; align-items: center; gap: 12px; }
+.dx-root .ab-ctl:not(#_), .dx-root .ab-play:not(#_) { all: unset !important; box-sizing: border-box !important; display: grid !important; place-items: center !important; cursor: pointer !important; transition: transform .12s, background .12s !important; }
+.dx-root .ab-ctl:not(#_) { width: 42px !important; height: 42px !important; border-radius: 50% !important; background: #fff !important; border: 2px solid #cfe5b8 !important; color: #6f9a4c !important; font-size: 15px !important; box-shadow: 0 2px 0 #cfe5b8 !important; }
+.dx-root .ab-ctl:hover:not(:disabled):not(#_) { transform: translateY(-1px) !important; background: #f6fdee !important; }
+.dx-root .ab-play:not(#_) {
+  display: flex !important; gap: 8px !important; min-width: 150px !important; height: 50px !important; padding: 0 22px !important; border-radius: 999px !important;
+  background: linear-gradient(180deg, #b7f08a, #84d455) !important; border: 2px solid #6fbf43 !important; color: #fff !important;
+  font: 800 16px/1 'Trebuchet MS', Verdana, sans-serif !important; text-shadow: 0 1px 1px #4b8f2a !important; box-shadow: inset 0 2px 0 #e3ffcc, 0 3px 0 #5fa83a, 0 6px 14px #7cc95055 !important;
+}
+.ab-play b { font-size: 15px; }
+.dx-root .ab-play:hover:not(:disabled):not(#_) { transform: translateY(-1px) !important; }
+.dx-root .ab-play.on:not(#_) { background: linear-gradient(180deg, #ffd0e2, #f5a3c3) !important; border-color: #e48aae !important; text-shadow: 0 1px 1px #b45f84 !important; box-shadow: inset 0 2px 0 #ffe9f2, 0 3px 0 #d47ea2, 0 6px 14px #f0a0c055 !important; }
+.dx-root .ab-ctl:disabled:not(#_), .dx-root .ab-play:disabled:not(#_) { opacity: .45 !important; cursor: default !important; }
+.ab-rate { justify-self: end; display: inline-flex !important; align-items: center; gap: 6px; margin: 0 !important; color: #7f9670; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.dx-root .ab-rate select:not(#_) { width: auto !important; min-width: 150px !important; margin: 0 !important; padding: 4px 8px !important; }
+
+/* Hoja con el texto */
+.ab-paper { margin-top: 0 !important; height: clamp(240px, 50cqh, 640px); overflow-y: auto !important; overscroll-behavior: contain; }
+.dx-root.fit .ab-panel { flex: 1 1 auto; min-height: 0; }
+.dx-root.fit .ab-paper { flex: 1 1 0; height: auto; min-height: 220px; }
+.ab-text { font-size: clamp(1rem, 2.2cqw, 1.18rem); color: #7c6a70; }
+/* Hoja blanca rayada (sin puntitos): los renglones van alineados con el texto */
+.dx-root .ab-paper:not(#_) { background: #fff !important; background-image: none !important; }
+.ab-text {
+  line-height: 1.9em;
+  background-image: linear-gradient(to bottom, transparent calc(1.9em - 1px), #e3e9f3 calc(1.9em - 1px));
+  background-size: 100% 1.9em; background-repeat: repeat-y;
+  min-height: calc(1.9em * 8);
+}
+.ab-text p { margin: 0; text-indent: 1.4em; }
+.ab-text p.ab-empty-t { text-indent: 0; }
+.ab-empty-t { color: #b5a3a8; font-style: italic; }
+/* Subrayado amarillo tipo resaltador: lo leído queda marcado y la palabra que suena se destaca */
+.ab-s { cursor: pointer; border-radius: 4px; transition: background-color .2s; }
+.ab-s:hover { background-color: #fffbe6; }
+.ab-s.read, .ab-s .w.read {
+  color: #5e4b2c;
+  background-image: linear-gradient(transparent 58%, #fff07c 58%, #ffe55c 92%, transparent 92%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.ab-s .w { border-radius: 3px; transition: color .15s; }
+.ab-s .w.now { color: #8a5a00; background-image: linear-gradient(transparent 50%, #ffd83d 50%, #ffcf1f 94%, transparent 94%); font-weight: 700; }
+
+@container dxw (max-width: 560px) {
+.dx-root .dx-modes button:not(#_) { min-height: 46px !important; gap: 6px !important; padding: 6px 8px !important; }
+.dx-root .dx-modes button small:not(#_) { display: none !important; }
+  .ab-controls { grid-template-columns: 1fr; justify-items: center; }
+  .ab-controls > span:first-child { display: none; }
+  .ab-rate { justify-self: center; }
+.dx-root .ab-play:not(#_) { min-width: 130px !important; }
+.dx-root .ab-add:not(#_) { margin-left: 0 !important; }
+}
+/* Audiolibro: editar el texto acá mismo (como en el reproductor) */
+.dx-root .ab-hint:not(#_) { display: flex !important; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 2; background: #fff; padding-bottom: 6px; }
+.ab-hint > span { flex: 1; min-width: 0; }
+.dx-root .ab-editbtn:not(#_) { flex: none; margin: 0 !important; min-height: 30px; padding: 5px 12px !important; border-radius: 999px !important; border: 1.5px solid #ecc3d4 !important; background: linear-gradient(180deg, #fffafd 0%, #fbe8f0 52%, #f1d3e0 100%) !important; color: #9a5376 !important; font: 800 12px inherit !important; letter-spacing: 0 !important; text-transform: none !important; cursor: pointer; box-shadow: 0 2px 0 #e3b4c8 !important; }
+.dx-root .ab-editbtn:hover:not(#_) { transform: translateY(-1px); }
+.ab-paper.editing { display: flex !important; flex-direction: column !important; }
+.dx-root .ab-editor:not(#_) { flex: 1 1 auto; width: 100% !important; min-height: 220px; box-sizing: border-box; margin: 0 !important; padding: 4px 6px !important; border: 0 !important; outline: none; resize: none; background: #fff !important; color: #5e4b4f !important; font: inherit; font-size: clamp(1rem, 2.2cqw, 1.18rem) !important; line-height: 1.9em !important; background-image: linear-gradient(to bottom, transparent calc(1.9em - 1px), #e3e9f3 calc(1.9em - 1px)) !important; background-size: 100% 1.9em !important; background-attachment: local !important; box-shadow: none !important; }
+.ab-paper.editing .ab-editor { height: 100%; }
+
+/* ---------- Columna izquierda: pestañas «Dictado / Audiolibro» + reproductor ----------
+   El reproductor medía el 100% de la columna Y ADEMÁS arriba están las pestañas: se salía por abajo
+   ~80px y los botones «Editar texto / Reiniciar» quedaban debajo del texto del pie. Ahora la columna
+   es una pila: las pestañas arriba y el reproductor ocupa SOLO lo que queda. */
+.dx-root .workspace > .left-stack:not(#_) { display: flex !important; flex-direction: column !important; min-height: 0 !important; }
+.dx-root .workspace > .left-stack > .player-panel:not(#_) { height: auto !important; flex: 1 1 auto !important; min-height: 0 !important; }
+.dx-root .workspace > .left-stack > .dx-modes:not(#_) { flex: 0 0 auto !important; }
+/* «📋 Importar de Pendientes» en la fila de «Editar texto / Reiniciar»: mismo tamaño, letra y color que sus vecinos */
+.player-panel .action-buttons-row > .dx-imp-btn:not(#_),
+.dictadox-import-area > .dx-imp-btn:not(#_) { background: linear-gradient(180deg,#fffafd 0%,#fbe8f0 52%,#f1d3e0 100%) !important; }
+.player-panel .action-buttons-row > .dx-imp-btn:not(#_) {
+  display: flex !important; flex: 1 1 0 !important; width: 0 !important; min-width: 0 !important;
+  min-height: 38px !important; height: 38px !important; align-items: center !important; justify-content: center !important;
+  box-sizing: border-box !important; margin: 0 !important; padding: 6px 8px !important;
+  white-space: nowrap !important; font-size: 11px !important; line-height: 1.15 !important;
+}
+@container dxw (max-width: 760px) {
+  .player-panel .action-buttons-row > .dx-imp-btn:not(#_) { height: auto !important; padding: 6px 5px !important; font-size: 10px !important; white-space: normal !important; }
+}

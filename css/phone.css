@@ -1,0 +1,218 @@
+/* =====================================================================
+   📱 Modo celular (html.dx-phone): celular táctil retro, estilo Frutiger Aero, en colores claros.
+   Lo activa js/core/phone.js en pantallas chicas o táctiles. En la compu no aplica nada.
+   Textos y botones grandes para usar con los dedos.
+   ===================================================================== */
+html.dx-phone { --ph-nav: calc(48px + env(safe-area-inset-bottom, 0px)); --ph-zoom: 1.15; -webkit-text-size-adjust: 100%;
+  --ph-glass: linear-gradient(180deg, rgba(255,255,255,.9), rgba(240,249,255,.82) 48%, rgba(222,241,255,.8) 52%, rgba(244,251,255,.9));
+  --ph-btn: linear-gradient(180deg, #ffffff 0%, #eef7ff 46%, #d8ecfb 54%, #f2f9ff 100%);
+  --ph-ink: #1d3c5c; }
+html.dx-phone body { -webkit-tap-highlight-color: transparent; }
+html.dx-phone input, html.dx-phone textarea, html.dx-phone select { font-size: max(16px, 1em); }   /* sin zoom raro al tocar un campo */
+
+/* ---------- Sin barra de tareas ni botón verde: abajo va la barra Atrás · Inicio · Apps ---------- */
+html.dx-phone #taskbar, html.dx-phone #start-menu { display: none !important; }
+#ph-nav { display: none; }
+html.dx-phone #ph-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50000; height: var(--ph-nav); display: flex; justify-content: space-around; padding: 0 18px env(safe-area-inset-bottom, 0px);
+  background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.08) 50%, rgba(255,255,255,.14));
+  border-top: 1px solid rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); }
+/* Con una app al frente la barra toma el tono claro de la app */
+html.dx-phone.ph-app #ph-nav { background: linear-gradient(180deg, rgba(232,245,255,.92), rgba(214,236,252,.9)); border-top-color: rgba(120,180,225,.45); }
+.ph-nav-btn { position: relative; flex: 0 0 76px; display: grid; place-items: center; margin: 4px 0; padding: 0; cursor: pointer;
+  border: 0; border-radius: 20px; background: transparent; touch-action: manipulation; }
+.ph-nav-btn:active { background: rgba(255,255,255,.4); }
+.ph-nav-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ph-nav-ic { width: 24px; height: 24px; }
+.ph-nav-ic svg { width: 100%; height: 100%; display: block; fill: rgba(255,255,255,.55); stroke: #fff; stroke-width: 2.2; stroke-linejoin: round; filter: drop-shadow(0 1px 1.5px rgba(0,40,90,.55)); }
+html.dx-phone.ph-app .ph-nav-ic svg { fill: rgba(255,255,255,.7); stroke: #2f86cf; filter: drop-shadow(0 1px 0 #fff); }
+
+/* ---------- Inicio: widgets arriba y los íconos en grilla (se desliza hacia abajo) ---------- */
+html.dx-phone #desktop { bottom: var(--ph-nav); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+html.dx-phone #wallpaper { position: fixed; inset: 0; }
+html.dx-phone #sticky-layer { position: relative; inset: auto; order: 1; flex: none; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: calc(14px + env(safe-area-inset-top, 0px)) 10px 2px; }
+html.dx-phone #sticky-layer:empty { padding: 0; }
+html.dx-phone #desktop-icons { position: relative; inset: auto; order: 2; flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ph-gap, 16px) 0; padding: var(--ph-gap, 16px) 4px 12px; }
+html.dx-phone .desk-icon, html.dx-phone .ph-more { position: static !important; width: auto; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; gap: 5px; touch-action: manipulation; border: 0; background: none !important; color: #fff; cursor: pointer; }
+html.dx-phone .desk-icon-img { width: var(--ph-ico, 62px); height: var(--ph-ico, 62px); transition: transform .12s; }
+html.dx-phone .desk-icon:active .desk-icon-img, html.dx-phone .ph-more:active .desk-icon-img { transform: scale(.88); filter: brightness(.92) drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+html.dx-phone .desk-icon-label { font-size: 13.5px; line-height: 1.15; overflow-wrap: normal; letter-spacing: -.2px; max-width: none; }
+html.dx-phone .desk-icon, html.dx-phone .ph-more { min-width: 0; }
+.ph-more { display: none; }
+html.dx-phone .ph-more .desk-icon-img svg { width: 100%; height: 100%; display: block; }
+/* Widgets: uno debajo del otro, al ancho de la pantalla (sin arrastrar ni cambiar tamaño) */
+html.dx-phone .xw { position: relative !important; left: auto !important; top: auto !important; --wz: 1; transform: none !important; width: min(100%, 400px) !important; touch-action: pan-y; cursor: default; }
+html.dx-phone .xw .wg-grip { display: none; }
+
+/* ---------- Apps a pantalla completa ---------- */
+html.dx-phone #window-layer { position: fixed; inset: 0; }
+/* La app ocupa toda la pantalla, también detrás de la barra de abajo (sin huecos donde se vea el fondo) */
+html.dx-phone .win { padding-bottom: var(--ph-nav) !important; box-sizing: border-box; }
+html.dx-phone .win-frame { background: #eef7fd; }
+html.dx-phone.ph-app #wallpaper, html.dx-phone.ph-app #desktop-icons, html.dx-phone.ph-app #sticky-layer, html.dx-phone.ph-app #sticky-top-layer { visibility: hidden; }
+html.dx-phone.ph-app body { background: #eef7fd; }
+html.dx-phone .win-opening { animation: phAppOpen .22s cubic-bezier(.2,.9,.25,1); }
+@keyframes phAppOpen { from { opacity: .4; transform: translateY(18px); } }
+html.dx-phone .win { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0; border: 0; box-shadow: none; background: #eef7fd; }
+html.dx-phone .win .rz { display: none; }
+html.dx-phone .win-frame { padding: 0; }
+html.dx-phone .win-body { border-radius: 0; box-shadow: none; }
+/* Todo el contenido de las apps un poco más grande (Configuración › Tamaño del texto) */
+html.dx-phone .win-body > * { zoom: var(--ph-zoom); }
+/* Botones con texto: alto y letra mínimos para tocarlos con el dedo (los cuadraditos vacíos, como casillas, quedan igual) */
+html.dx-phone .win-body button:not(:empty):not(.ph-switch):not(.ph-seg button) { min-height: 32px; font-size: max(13px, 1em); }
+html.dx-phone .win-body input:not([type=checkbox]):not([type=radio]):not([type=range]), html.dx-phone .win-body select { min-height: 34px; }
+html.dx-phone .win.minimized { transform: translateY(40px) scale(.94); }
+html.dx-phone .win:not(.active) .win-titlebar { opacity: 1; }
+/* Barra de arriba: azul brillante, «‹ Inicio» a la izquierda, el nombre al medio y ✕ para cerrar */
+html.dx-phone .win-titlebar { flex: 0 0 calc(58px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 8px 0; gap: 8px; touch-action: manipulation;
+  background: linear-gradient(180deg, #c6e9ff 0%, #78c4f6 48%, #4eaaee 52%, #8bd0fa 100%); border-bottom: 1px solid #3f8fcc; box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+html.dx-phone .win-icon { display: none; }
+html.dx-phone .win-title { text-align: center; color: #fff; font-size: 19px; text-shadow: 0 1px 2px rgba(20,80,140,.55); }
+html.dx-phone .wmin, html.dx-phone .wmax { display: none; }
+html.dx-phone .win-buttons { align-self: center; box-shadow: none; border-radius: 20px; overflow: visible; }
+html.dx-phone .ph-back, html.dx-phone .wbtn.wclose { flex: none; height: 42px; border-radius: 21px; border: 1px solid #7fb6dd; color: #1f5f99; cursor: pointer;
+  font: 700 16px 'Trebuchet MS', Verdana, sans-serif; text-shadow: 0 1px 0 #fff; background: var(--ph-btn); box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(20,80,140,.3); }
+html.dx-phone .ph-back { padding: 0 14px 0 12px; }
+html.dx-phone .wbtn.wclose { width: 46px; background: linear-gradient(180deg, #fff 0%, #ffeef3 46%, #ffd5e0 54%, #fff0f4 100%); border-color: #eaa0b6; }
+html.dx-phone .wbtn.wclose i::before, html.dx-phone .wbtn.wclose i::after { width: 16px; height: 3px; background: #d0577a; box-shadow: none; }
+html.dx-phone .ph-back:active, html.dx-phone .wbtn.wclose:active { filter: brightness(.93); }
+html:not(.dx-phone) .ph-back { display: none; }
+/* Con una app al frente, el conejito flotante se esconde (no tapa botones); en el inicio vuelve */
+html.dx-phone.ph-app .dx-fab, html.dx-phone.ph-sheet-open .dx-fab { opacity: 0; pointer-events: none; visibility: hidden; }
+
+/* ---------- Menús (mantener apretado / clic derecho): hoja clara desde abajo ---------- */
+html.dx-phone .ctx-menu { left: 8px !important; right: 8px !important; top: auto !important; bottom: calc(var(--ph-nav) + 8px) !important; width: auto !important; min-width: 0 !important;
+  max-height: 65dvh; overflow-y: auto; padding: 10px; border-radius: 24px; animation: phSheet .22s cubic-bezier(.2,.9,.2,1);
+  background: var(--ph-glass); border: 1px solid #fff; box-shadow: 0 0 0 1px rgba(80,140,190,.35), 0 -6px 30px rgba(20,70,120,.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+@keyframes phSheet { from { transform: translateY(40px); opacity: 0; } }
+@keyframes phSheetUp { from { transform: translateY(100%); } }
+html.dx-phone .ctx-item { width: 100%; min-height: 52px; margin-top: 8px; padding: 0 16px; gap: 12px; border-radius: 14px; border: 1px solid #a9d2ef; color: var(--ph-ink); font-size: 17px; font-weight: 700;
+  text-shadow: 0 1px 0 #fff; background: var(--ph-btn); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(40,100,160,.18); }
+html.dx-phone .ctx-item:first-child { margin-top: 0; }
+html.dx-phone .ctx-item:active { background: linear-gradient(180deg, #e3f4ff, #c3e5fb); }
+html.dx-phone .ctx-item.danger { color: #b8365c; border-color: #efb0c2; background: linear-gradient(180deg, #fff 0%, #fff0f4 46%, #ffdde6 54%, #fff3f6 100%); }
+html.dx-phone .ctx-item:disabled { opacity: .5; }
+html.dx-phone .ctx-ic { font-size: 19px; }
+html.dx-phone .ctx-menu hr { border: 0; height: 4px; margin: 2px 0; }
+
+/* ---------- Cuadros de diálogo: anchos y con botones grandes ---------- */
+html.dx-phone .dlg { width: calc(100vw - 20px) !important; max-height: calc(100dvh - var(--ph-nav) - 20px); }
+html.dx-phone .dlg-body { font-size: 16px; }
+html.dx-phone .dlg-actions button, html.dx-phone .dlg-actions .btn { min-height: 46px; padding: 0 18px; font-size: 16px; }
+html.dx-phone .dlg-x { min-width: 40px; min-height: 40px; font-size: 22px; }
+html.dx-phone .toast { font-size: 15px; }
+
+/* ---------- Hojas: «Apps abiertas» y «Más aplicaciones» ---------- */
+#ph-sheet-back { position: fixed; inset: 0 0 var(--ph-nav) 0; z-index: 49990; background: rgba(150,200,235,.25); }
+#ph-sheet { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); bottom: var(--ph-nav); z-index: 49991; display: flex; flex-direction: column; border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important;
+  border-radius: 24px; background: var(--ph-glass); border: 1px solid #fff; box-shadow: 0 0 0 1px rgba(80,140,190,.35), 0 -6px 30px rgba(20,70,120,.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); animation: phSheetUp .28s cubic-bezier(.2,.9,.2,1); color: var(--ph-ink); }
+.ph-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 6px 18px; font-size: 19px; text-shadow: 0 1px 0 #fff; }
+.ph-sheet-x { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #a9d2ef; background: var(--ph-btn); color: #2f6fa8; font-size: 18px; cursor: pointer; box-shadow: inset 0 1px 0 #fff; }
+.ph-sheet-body { overflow-y: auto; padding: 6px 12px 14px; }
+.ph-empty, .ph-hint { margin: 10px 6px; font-size: 16px; line-height: 1.4; color: #34597d; }
+.ph-hint { font-size: 14px; }
+.ph-open-list { display: flex; flex-direction: column; gap: 8px; }
+.ph-open-card { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 18px; background: rgba(255,255,255,.75); border: 1px solid #b9dcf3; box-shadow: inset 0 1px 0 #fff, 0 2px 6px rgba(40,100,160,.12); }
+.ph-open-go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 8px; border: 0; background: none; cursor: pointer; color: var(--ph-ink); font: 700 17px 'Trebuchet MS', Verdana, sans-serif; text-align: left; }
+.ph-open-go span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ph-open-ic { width: 44px; height: 44px; flex: none; } .ph-open-ic svg { width: 100%; height: 100%; display: block; }
+.ph-open-x { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #efb0c2; color: #c4486c; font-size: 18px; cursor: pointer;
+  background: linear-gradient(180deg, #fff 0%, #fff0f4 46%, #ffdde6 54%, #fff3f6 100%); box-shadow: inset 0 1px 0 #fff; }
+.ph-app-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 0; padding: 6px 0; }
+.ph-app-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 2px; border: 0; background: none; cursor: pointer; color: var(--ph-ink); font: 700 13.5px 'Trebuchet MS', Verdana, sans-serif; text-align: center; }
+.ph-app-ic { width: 58px; height: 58px; filter: drop-shadow(0 3px 4px rgba(0,40,90,.25)); } .ph-app-ic svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- ⚙ Configuración ---------- */
+.ph-settings { height: 100%; overflow-y: auto; padding: 12px 12px 24px; box-sizing: border-box; color: var(--ph-ink, #1d3c5c); font-family: 'Trebuchet MS', Verdana, sans-serif;
+  background: linear-gradient(180deg, #e9f6ff, #f7fcff 40%, #eef9ef); }
+.ph-set-group h3 { margin: 14px 8px 6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #3d7fb8; }
+.ph-set-card { border-radius: 18px; background: rgba(255,255,255,.85); border: 1px solid #c3e1f5; box-shadow: inset 0 1px 0 #fff, 0 2px 8px rgba(40,100,160,.1); overflow: hidden; }
+.ph-set-row { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 12px; flex-wrap: wrap; }
+.ph-set-row + .ph-set-row { border-top: 1px solid #e0eef8; }
+.ph-set-ic { width: 34px; flex: none; text-align: center; font-size: 22px; }
+.ph-set-appic { display: block; width: 34px; height: 34px; } .ph-set-appic svg { width: 100%; height: 100%; display: block; }
+.ph-set-txt { flex: 1; min-width: 120px; display: flex; flex-direction: column; gap: 2px; }
+.ph-set-txt b { font-size: 16px; } .ph-set-txt small { font-size: 13px; color: #5a7a98; }
+.ph-switch { position: relative; flex: none; width: 60px; height: 34px; padding: 0; border-radius: 17px; cursor: pointer; border: 1px solid #a9c4d8;
+  background: linear-gradient(180deg, #e2ebf2, #f8fbfd); box-shadow: inset 0 2px 4px rgba(40,80,120,.2); transition: background .15s; }
+.ph-switch i { position: absolute; top: 2px; left: 2px; width: 28px; height: 28px; border-radius: 50%; background: var(--ph-btn, #fff); border: 1px solid #9dbad0; box-shadow: 0 2px 3px rgba(0,40,80,.25), inset 0 1px 0 #fff; transition: left .15s; }
+.ph-switch.on { background: linear-gradient(180deg, #bff09a, #7fd04e 50%, #a5e27a); border-color: #5fa83a; }
+.ph-switch.on i { left: 28px; }
+.ph-seg { display: flex; width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid #a9d2ef; }
+.ph-seg button { flex: 1; min-height: 42px; border: 0; background: var(--ph-btn, #fff); color: #2c5f8e; font: 700 14px 'Trebuchet MS', Verdana, sans-serif; cursor: pointer; }
+.ph-seg button + button { border-left: 1px solid #a9d2ef; }
+.ph-seg button.on { background: linear-gradient(180deg, #d9f3ff, #8fd0ff 50%, #6cbcf5); color: #fff; text-shadow: 0 1px 1px rgba(20,80,140,.5); }
+.ph-set-go { flex: none; min-height: 42px; padding: 0 16px; border-radius: 21px; border: 1px solid #a9d2ef; background: var(--ph-btn, #fff); color: #2c5f8e; font: 700 15px 'Trebuchet MS', Verdana, sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 #fff; }
+html.dx-phone .win[data-app="settings"] .win-body > * { zoom: 1; }
+
+/* Mantener apretado no selecciona texto de la interfaz (sí en campos y textos de las apps) */
+html.dx-phone #desktop, #ph-nav, html.dx-phone .win-titlebar, html.dx-phone .xw, html.dx-phone .ctx-menu, #ph-sheet { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* ---------- 🔒 Pantalla de bloqueo (clara) ---------- */
+#ph-lock { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; overflow: hidden; -webkit-user-select: none; user-select: none;
+  background: radial-gradient(120% 55% at 50% 118%, #a6ec8e 0 30%, transparent 31%), radial-gradient(140% 65% at 15% 122%, #7fd66a 0 34%, transparent 35%),
+    radial-gradient(60% 40% at 80% 8%, rgba(255,255,255,.9), transparent 70%), linear-gradient(180deg, #7cc8f5 0%, #a9dcfa 40%, #d3eeff 70%, #f2fbff 100%);
+  transition: transform .45s cubic-bezier(.4,0,.2,1); }
+#ph-lock.off { transform: translateY(-100%); }
+.ph-bubbles { position: absolute; inset: 0; pointer-events: none; }
+.ph-bubbles i { position: absolute; bottom: -30px; border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 16%, rgba(255,255,255,.12) 42%, rgba(140,210,255,.3) 75%, rgba(255,255,255,.7)); animation: phBub linear infinite; }
+@keyframes phBub { from { transform: translateY(0); opacity: 0; } 10% { opacity: .9; } to { transform: translate(30px, -110vh); opacity: 0; } }
+.ph-clock { position: relative; width: 100%; padding: calc(30px + env(safe-area-inset-top, 0px)) 0 18px; text-align: center; color: #1f5f99; text-shadow: 0 1px 0 #fff, 0 0 12px rgba(255,255,255,.9);
+  background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.35)); border-bottom: 1px solid #fff; box-shadow: 0 1px 0 rgba(80,140,190,.25); }
+.ph-clock b { display: block; font: 300 70px/1 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 1px; }
+.ph-clock span { font-size: 18px; font-weight: 700; }
+.ph-lock-cards { position: relative; width: calc(100% - 36px); max-width: 420px; margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.ph-lock-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; color: #1d2b3a;
+  background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.5)); border: 1px solid #fff; box-shadow: inset 0 1px 0 #fff, 0 6px 16px rgba(0,50,100,.14);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); }
+.ph-lock-ic { width: 44px; height: 44px; flex: none; } .ph-lock-ic svg { width: 100%; height: 100%; display: block; }
+.ph-lock-card b { display: block; font-size: 17px; } .ph-lock-card small { color: #2d4a66; font-size: 15px; }
+.ph-slider { position: absolute; left: 18px; right: 18px; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); max-width: 440px; margin: 0 auto; height: 70px; border-radius: 35px; padding: 7px;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.8)); border: 1px solid #fff; box-shadow: inset 0 2px 6px rgba(40,100,160,.25), 0 0 0 1px rgba(80,140,190,.3); }
+.ph-slider span { position: absolute; inset: 0; display: grid; place-items: center; padding-left: 64px; color: #2f6fa8; font-size: 18px; font-weight: 700; text-shadow: 0 1px 0 #fff; animation: phShimmer 2.2s ease-in-out infinite; pointer-events: none; }
+@keyframes phShimmer { 50% { opacity: .45; } }
+.ph-knob { position: relative; z-index: 1; width: 70px; height: 54px; border-radius: 27px; display: grid; place-items: center; font-size: 26px; color: #2c6b16; cursor: grab; touch-action: none; transition: transform .25s;
+  background: linear-gradient(180deg, #f2ffe6 0%, #bfef96 47%, #7fd04e 53%, #c6f4a3 100%); border: 1px solid #4a9a2a; box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(0,60,0,.25); }
+.ph-unlock-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; padding: 0; }
+.ph-unlock-sr:focus { position: absolute; left: 50%; bottom: 110px; width: auto; height: auto; clip: auto; transform: translateX(-50%); padding: 8px 14px; border-radius: 14px; background: #fff; }
+@media (prefers-reduced-motion: reduce) { .ph-bubbles i, .ph-slider span { animation: none; } }
+
+/* =================== Apps en el celular =================== */
+/* Pendientes: todas las materias a la vista (en varias líneas, sin flechas ni scroll de costado) y las acciones abajo */
+html.dx-phone .t-subjbar:not(#_) { flex-wrap: wrap; min-width: 0; max-width: 100%; box-sizing: border-box; }
+html.dx-phone .t-sb-scroll:not(#_) { flex: 1 1 100%; flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; padding: 0; }
+html.dx-phone .t-sb-arrow:not(#_) { display: none; }
+html.dx-phone .t-sb:not(#_) { min-height: 34px; }
+html.dx-phone .t-sb-actions:not(#_) { flex: 1 1 100%; flex-wrap: wrap; border-left: 0; padding: 6px 0 0; border-top: 1px solid #f0e2e8; }/* Explorador y Spacebook: botones en una fila que se desliza de costado y más lugar para los archivos */
+html.dx-phone .app-files .f-cmd:not(#_) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+html.dx-phone .app-files .f-cmd:not(#_) > * { flex: none; }
+html.dx-phone .app-files .f-cmd .grow:not(#_), html.dx-phone .app-files .f-cmd .dropmode:not(#_) { display: none; }
+html.dx-phone .app-files .f-top:not(#_) { flex-wrap: wrap; }
+html.dx-phone .app-files .f-top .search:not(#_) { flex: 1 1 100%; }
+html.dx-phone .app-files .f-split:not(#_) { grid-template-rows: auto minmax(0, 1fr); }
+html.dx-phone .app-files .f-side:not(#_) { max-height: 104px; overflow-y: auto; }/* Spacebook: el menú lateral pasa a ser una fila de pastillas que se desliza de costado */
+html.dx-phone .app-files.drive .f-side:not(#_) { max-height: none; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 6px 8px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+html.dx-phone .app-files.drive .st-side-group:not(#_) { display: contents; }
+html.dx-phone .app-files.drive .f-side .side-title:not(#_) { display: none; }
+html.dx-phone .app-files.drive .f-side .side-link:not(#_) { flex: none; width: auto; white-space: nowrap; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid #cfe3f2; background: #fff; }
+html.dx-phone .app-files.drive .f-side .side-link.on:not(#_) { background: linear-gradient(180deg, #e8f6ff, #bfe3fb); border-color: #8fc6ea; }html.dx-phone .app-files.drive .f-side .f-gradescard:not(#_) { display: none; }/* Navegador: la dirección ocupa su propia línea (ancha) y los botones van debajo */
+html.dx-phone .app-browser .br-bar:not(#_) { flex-wrap: wrap; row-gap: 6px; }
+html.dx-phone .app-browser .br-addr:not(#_) { flex: 1 1 calc(100% - 110px); min-width: 0; }
+html.dx-phone .app-browser .br-bar > .btn:not(#_) { flex: 1 1 auto; justify-content: center; }
+/* BunnyBuddy: que el botón ⋯ de arriba no quede cortado */
+html.dx-phone .app-assistant .as-head:not(#_) { flex-wrap: wrap; row-gap: 6px; }
+/* ---------- Ícono apretado: se agranda, tiembla y muestra la ✕ ---------- */
+html.dx-phone .desk-icon-img { position: relative; }
+html.dx-phone .desk-icon.ph-jiggle .desk-icon-img { animation: phJig .26s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+@keyframes phJig { from { transform: scale(1.1) rotate(-3deg); } to { transform: scale(1.1) rotate(3deg); } }
+.ph-x { position: absolute; top: -9px; left: -9px; z-index: 2; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; pointer-events: auto; cursor: pointer;
+  font: 700 14px/1 'Trebuchet MS', Verdana, sans-serif; color: #fff; text-shadow: 0 1px 1px rgba(120,0,40,.5);
+  background: radial-gradient(circle at 40% 30%, #ffc2d1 0, #f06b8e 45%, #d23e66 100%); border: 2px solid #fff; box-shadow: 0 2px 5px rgba(120,0,40,.35); animation: none; }
+/* Más aplicaciones: 📌 en las que ya están en el inicio */
+.ph-app-icw { position: relative; display: block; }
+.ph-pin { position: absolute; right: -6px; top: -6px; font-size: 15px; font-style: normal; filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
+.ph-app-tile.off-home .ph-app-ic { opacity: .85; }
+@media (prefers-reduced-motion: reduce) { html.dx-phone .desk-icon.ph-jiggle .desk-icon-img { animation: none; transform: scale(1.1); } }

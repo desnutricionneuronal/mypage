@@ -1,0 +1,1692 @@
+/* ===== bloque de estilo original #1  ===== */
+
+.dx-root{
+  color-scheme:light;
+  --ink:#806b65;--muted:#ad9294;--cream:#fff9e9;--paper:#fffdf5;
+  --pink:#f5cbd8;--pink-deep:#d99db2;--blue:#d7f0f4;--blue-deep:#9fcbd5;
+  --mint:#d9edc8;--yellow:#fff0b9;--brown:#9b7b70;--line:#d7b5ae;
+  --shadow:3px 4px 0 #b28e8830;
+}
+*{box-sizing:border-box}
+.dx-body{
+ margin:0;padding:30px 0 55px;color:var(--ink);
+ font:15px/1.5 'Trebuchet MS','Arial Rounded MT Bold',Verdana,sans-serif;
+ background-color:#dff3f5;
+ background-image:
+  radial-gradient(circle,#fff 1.6px,transparent 2px),
+  radial-gradient(circle,#f8dce5 1.5px,transparent 2px),
+  linear-gradient(180deg,#fff0f4 0 14%,#dff3f5 14% 86%,#fff0f4 86% 100%);
+ background-size:22px 22px,22px 22px,100% 100%;
+ background-position:0 0,11px 11px,0 0;background-attachment:fixed;
+}
+.dx-body:before{content:' ';position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,#fff7 0 4%,transparent 4% 96%,#fff7 96%)}
+main{
+ width:min(940px,calc(100% - 34px));margin:15px auto 30px;padding:18px 17px 14px;
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;
+ background:#dff3f5;border:4px solid var(--brown);border-radius:34px;
+ box-shadow:0 0 0 4px #fff9,0 0 0 8px #b9dfe3,0 12px 0 #9c7e7130,0 18px 35px #806c6630;
+}
+main:before{content:' ';position:absolute;left:0;right:0;top:0;height:66px;border-radius:27px 27px 0 0;
+ background:repeating-linear-gradient(90deg,#fffaf2 0 19px,#f7d9e2 19px 38px);
+ border-bottom:3px solid #d5aeb0;clip-path:polygon(0 0,100% 0,100% 78%,97% 100%,93% 78%,89% 100%,85% 78%,81% 100%,77% 78%,73% 100%,69% 78%,65% 100%,61% 78%,57% 100%,53% 78%,49% 100%,45% 78%,41% 100%,37% 78%,33% 100%,29% 78%,25% 100%,21% 78%,17% 100%,13% 78%,9% 100%,5% 78%,0 100%);pointer-events:none;z-index:0}
+main:after{content:'♡  ✧';position:absolute;right:22px;top:10px;color:#e6afbd;font-size:19px;letter-spacing:7px;z-index:1;pointer-events:none}
+.browser-strip{grid-column:1/-1;position:relative;z-index:2;margin:0 8px 12px;padding:8px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+ background:#fffaf0;border:2px solid #dfc7b7;border-radius:24px;box-shadow:inset 0 0 0 3px #fff,2px 3px 0 #b9978b35;color:#ba8997;font-size:12px;font-weight:bold;letter-spacing:.04em}
+header{grid-column:1/-1;margin:0 8px 2px;padding:17px 20px 16px;position:relative;text-align:center;overflow:hidden;
+ background:linear-gradient(120deg,#fff7d9 0%,#fff9ec 48%,#f9e8e9 100%);border:3px solid #cda99b;border-radius:17px;
+ box-shadow:inset 0 0 0 4px #fff,0 4px 0 #c9a89d55}
+header:before{content:'　♡　✧　　✧　♡　';display:block;color:#d9a0ad;font-size:18px;letter-spacing:6px;margin:0 0 5px;text-shadow:1px 1px #fff}
+header:after{content:'🐻　　୨୧　　🐰';position:absolute;right:12px;bottom:5px;font-size:22px;opacity:.8;transform:rotate(-5deg)}
+.eyebrow{display:inline-block;padding:4px 16px;border:2px solid #ead5c9;border-radius:22px;background:#fffdf5;color:#bd8998;font-size:.75rem;letter-spacing:.04em;box-shadow:inset 0 0 0 2px #fff}
+h1{font-family:'Trebuchet MS',Georgia,serif;font-size:clamp(1.8rem,4cqw,2.7rem);font-weight:500;line-height:1.1;margin:9px 0 7px;color:#b47e91;text-shadow:2px 2px #fff,3px 4px #f4d6df;letter-spacing:.01em}
+header p{margin:0 auto;max-width:650px;color:#9b817b;font-size:.92rem}
+.panel{min-width:0;position:relative;margin:0;padding:16px 15px 18px;background:#fffaf0;border:3px solid #cda99b;border-radius:15px;box-shadow:inset 0 0 0 3px #fff,0 4px 0 #c5a49a55}
+.panel:before{content:'🍀';position:absolute;right:10px;top:-14px;z-index:3;width:31px;height:31px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#effbe9;color:#4f9b59;font-size:20px;box-shadow:0 2px 0 #b6a08b}
+.panel:after{content:'♡';position:absolute;left:-10px;bottom:8px;font-size:24px;color:#e5afbd;text-shadow:1px 1px white;transform:rotate(-15deg);pointer-events:none}
+.panel:nth-of-type(2){grid-column:1;grid-row:3;background-color:#fff8ed;background-image:none}
+.panel:nth-of-type(2):before{content:'';background:#fff1f4}
+.panel:nth-of-type(3){grid-column:1/-1;grid-row:4;background-color:#f4f8e9;background-image:none}
+.panel:nth-of-type(3):before{content:'🎀';background:#fff1f4;color:#d88ca7}
+.panel:nth-of-type(4){grid-column:2;grid-row:3;background-color:#fffaf0;background-image:none}
+.panel:nth-of-type(4):before{content:'🐰';background:#fff1d5}
+.panel h2{display:block;width:fit-content;max-width:calc(100% - 38px);margin:0 0 13px;padding:5px 16px 6px;position:relative;
+ font-family:'Trebuchet MS',Georgia,serif;font-size:1.08rem;font-weight:600;color:#a77d7b;
+ background:repeating-linear-gradient(135deg,#fff 0 9px,#fce9ef 9px 18px);border:2px solid #dfb7c1;border-radius:5px;
+ box-shadow:inset 0 0 0 2px #fff,3px 3px 0 #d8b8b4}
+.panel h2:before{content:'✧ ';color:#58bfc9}
+textarea{width:100%;min-height:230px;resize:vertical;padding:13px 14px;color:var(--ink);font:15px/1.9 Georgia,serif;
+ background-color:#fffefa;background-image:repeating-linear-gradient(transparent 0 29px,#e8d9d5 30px,#e8d9d5 31px);
+ border:2px solid #d9b9b2;border-radius:8px;outline:none;box-shadow:inset 2px 2px 6px #b59a8c22}
+textarea:focus,select:focus,input:focus{border-color:#d69eaf;box-shadow:0 0 0 3px #f4dce4}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.small{font-size:.82rem;color:#ad8f8d}.count{font-variant-numeric:tabular-nums}
+button,select,input[type=range]{font:inherit}
+button{padding:9px 14px;border:1px solid #75cbd5;border-radius:12px;background:linear-gradient(180deg,#ffffff 0%,#e8fcff 38%,#b9f0f4 100%);color:#287d8b;cursor:pointer;font-weight:bold;box-shadow:inset 0 1px 0 #fff,0 3px 0 #79c5ce,0 6px 13px #62cbd044;transition:filter .12s,transform .12s,box-shadow .12s}
+button:hover:not(:disabled){filter:brightness(1.045) saturate(1.08);transform:translateY(-1px);box-shadow:inset 0 1px 0 #fff,0 4px 0 #79c5ce,0 8px 16px #62cbd066}
+button:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 2px 5px #68b9c855,0 1px 0 #79c5ce}
+button:disabled{opacity:.62;cursor:not-allowed;box-shadow:none}
+button.primary{background:linear-gradient(180deg,#ffffff 0%,#dcffff 34%,#83e4e8 100%);border-color:#45bdc9;color:#126f7d;box-shadow:inset 0 1px 0 #fff,0 3px 0 #45aeba,0 7px 16px #42c7d455}
+button.primary:hover:not(:disabled){background:linear-gradient(180deg,#ffffff 0%,#e8ffff 30%,#9af0ef 100%)}
+button.subtle{background:linear-gradient(180deg,#ffffff 0%,#f1fdff 42%,#d2f4f7 100%);border-color:#9bd9df;color:#438b96;box-shadow:inset 0 1px 0 #fff,0 3px 0 #a1d8dc,0 5px 11px #6ccbd033}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.controls button{min-height:47px;border-radius:14px}
+label{display:block;margin-bottom:7px;color:#a27d7d;font-size:.86rem;font-weight:bold}
+select{width:100%;padding:9px;background:#fffefa;color:var(--ink);border:2px solid #d9b9b2;border-radius:6px}
+.setting{flex:1 1 210px;min-width:190px}input[type=range]{width:100%;accent-color:#d99db2}
+.value{color:#bd8295;font-weight:bold;font-variant-numeric:tabular-nums}
+.progress-wrap{height:13px;margin:14px 0 8px;overflow:hidden;border:2px solid #d8b7b2;border-radius:8px;background:repeating-linear-gradient(90deg,#fce5ec 0 10px,#fff8e9 10px 20px)}
+#progress{height:100%;width:0;background:repeating-linear-gradient(90deg,#d995ac 0 9px,#f1bdcb 9px 18px);transition:width .12s}
+.current{min-height:105px;margin-top:14px;padding:15px;border:2px dashed #cda6ae;border-radius:9px;background-color:#fffdf5;background-image:radial-gradient(#e8cbd7 1px,transparent 1.5px),linear-gradient(transparent 96%,#eadfe0 97%);background-size:12px 12px,100% 31px;box-shadow:inset 0 0 0 3px #fff}
+.current .word{font-size:clamp(1.05rem,2.5cqw,1.3rem);font-weight:normal;line-height:2.05;overflow-wrap:anywhere;color:#806c72;white-space:pre-wrap}
+.current .hint{margin-bottom:8px;color:#bd8998;font-size:.72rem;font-weight:bold;letter-spacing:.08em}
+.word-token{display:inline;padding:1px 2px;border-radius:3px;transition:background-color .18s,color .18s;cursor:pointer}
+.word-token:hover{background:#fff0b9}
+.word-token.active{display:inline-block;background:#fff0b9;color:#98723c;font-weight:bold;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:#d0a34f;text-underline-offset:4px;animation:word-pop .32s ease-out}
+@keyframes word-pop{0%{transform:translateY(0)}45%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+@container dxw (prefers-reduced-motion:reduce){.word-token.active{animation:none}}
+.status{color:#a78b88;font-size:.88rem}
+.note{margin-top:14px;padding:10px 12px;border:2px dashed #d3b3aa;border-radius:8px;background:repeating-linear-gradient(135deg,#fff9e8 0 11px,#fff0f3 11px 22px);color:#987f79;font-size:.83rem}
+.config-intro{margin:-3px 0 13px;color:#ad9290;font-size:.88rem}
+.config-block{flex:1 1 240px;min-width:0;padding:13px;border:2px solid #d8c5b8;border-radius:11px;background:#fffefa;background-image:none;box-shadow:0 2px 5px #806c6612}
+.config-block:nth-child(2){background:#f1f7fb;background-image:none;border-color:#bfd4df}
+.config-block h3{margin:0 0 10px;padding-bottom:5px;border-bottom:1px dotted #d4b4b5;color:#b27f8c;font-family:'Trebuchet MS',Georgia,serif;font-size:.95rem}
+.voice-help{min-height:1.3em;margin-top:7px}
+.header-fruit{color:#d994a8}
+main>p.small{grid-column:1/-1;margin:0 8px;padding:9px;text-align:center;border-top:4px solid transparent;border-image:repeating-linear-gradient(135deg,#f2cbd8 0 10px,#fff0f4 10px 20px) 4;color:#a58a88}
+@container dxw (max-width:680px){.dx-body{padding-top:10px}main{width:calc(100% - 20px);margin:10px auto;padding:12px 10px;grid-template-columns:minmax(0,1fr);grid-auto-flow:row;gap:11px;border-radius:25px}main:before{height:55px}.browser-strip{margin:42px 2px 0;font-size:10px}header{padding:15px 12px}header:after{font-size:17px}.panel,.panel:nth-of-type(2),.panel:nth-of-type(3),.panel:nth-of-type(4){grid-column:1;grid-row:auto;padding:13px 12px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls button{padding:8px 6px}.config-block{padding:11px}.panel h2{font-size:1rem}}
+
+/* Corrección de distribución en PC */
+@container dxw (min-width:681px) {
+  main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-rows: auto;
+    align-items: start;
+  }
+  main > section.panel:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  main > section.panel:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+  }
+  main > section.panel:nth-of-type(3) {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  main > p.small {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+}
+@container dxw (max-width:680px) {
+  main > section.panel:nth-of-type(1),
+  main > section.panel:nth-of-type(2),
+  main > section.panel:nth-of-type(3) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+
+/* Estructura reorganizada: columna izquierda continua, sin filas compartidas */
+main {
+  display: flex !important;
+  flex-direction: column;
+  gap: 14px !important;
+}
+.browser-strip, header, main > p.small {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(300px, .82fr);
+  align-items: stretch;
+  gap: 14px;
+  min-width: 0;
+}
+.left-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  min-height: 100%;
+}
+.right-stack {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+.text-panel, .settings-panel, .player-panel {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+}
+.text-panel textarea {
+  min-height: 175px;
+}
+.player-panel {
+  flex: 1 0 auto;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+.player-panel .current {
+  flex: 1 0 auto;
+  min-height: 300px;
+}
+.player-panel .current .word {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 2;
+}
+.settings-panel {
+  align-self: stretch;
+  background-color:#f0fcff;
+  background-image:radial-gradient(#bdebf0 1px,transparent 1.5px);
+  background-size:13px 13px;
+}
+.settings-panel:before { content:'🍀'; background:#e3fbff; color:#4aaebb; }
+@container dxw (max-width: 760px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .left-stack { min-height: 0; }
+  .player-panel { min-height: 460px; }
+  .right-stack { display: block; }
+  .settings-panel { width: 100%; }
+}
+
+/* Decoración añadida con las imágenes que compartiste */
+.dx-body {
+  background-color:#fff8f5;
+  background-image:
+    linear-gradient(#fff8f5d9,#fff8f5d9),
+    url('img/dx-01.webp'),
+    url('img/dx-02.webp');
+  background-size: auto, 360px auto, 320px auto;
+  background-position:center, left top, right top;
+  background-repeat:repeat, repeat, repeat;
+  background-attachment:fixed;
+}
+main {
+  background-color:#e8f8fa;
+  background-image:linear-gradient(#e8f8fae8,#e8f8fae8),url('img/dx-01.webp');
+  background-size:auto, 260px auto;
+}
+header {
+  background-image:linear-gradient(90deg,#fff9f2e8,#fff0f5e8),url('img/dx-03.webp');
+  background-size:auto,cover;
+  background-position:center,center;
+  background-repeat:no-repeat;
+  padding-top:20px;
+}
+header:before { content:none !important; }
+header:after { content:none !important; }
+.header-rabbits {
+  display:block;
+  width:min(100%,520px);
+  height:76px;
+  object-fit:cover;
+  object-position:center;
+  margin:0 auto 8px;
+  border-radius:13px;
+  border:2px solid #f0c5d4;
+  box-shadow:0 3px 0 #fff,inset 0 0 0 2px #fff;
+}
+.header-fruit { display:none; }
+.panel {
+  background-image:linear-gradient(#fffaf0ed,#fffaf0ed),url('img/dx-01.webp');
+  background-size:auto,230px auto;
+}
+.settings-panel {
+  background-image:linear-gradient(#effcffde,#effcffde),url('img/dx-02.webp') !important;
+  background-size:auto,220px auto !important;
+}
+/* Estrella rosa suave en una esquina, como halo de fondo */
+main:after {
+  content:'';
+  position:absolute; right:-34px; top:-48px;
+  width:190px; height:190px;
+  background:url('img/dx-04.webp') center/contain no-repeat;
+  opacity:.26; z-index:0; pointer-events:none;
+}
+.browser-strip, header, .workspace, main > p.small { position:relative; z-index:1; }
+/* Tira compacta: decorativa, sin crear una separación grande */
+.star-divider {
+  width:min(100%,430px);
+  height:28px;
+  object-fit:contain;
+  display:block;
+  margin:-7px auto -7px;
+  opacity:.95;
+  position:relative;
+  z-index:2;
+}
+/* Stickers recortados, pequeños y fuera de los controles */
+.sticker {
+  position:absolute; z-index:4; pointer-events:none;
+  object-fit:contain; filter:drop-shadow(1px 2px 1px #9b7b7030);
+}
+.sticker-monkey { width:72px; right:-17px; top:75px; transform:rotate(8deg); }
+.sticker-bunny { width:88px; left:-22px; bottom:10px; transform:rotate(-7deg); }
+.sticker-momonga { width:68px; right:-15px; bottom:12px; transform:rotate(7deg); }
+.sticker-chiikawa { width:70px; right:-15px; top:68px; transform:rotate(7deg); }
+.sticker-clover { width:54px; left:-13px; top:72px; transform:rotate(-13deg); }
+.sticker-chat { width:66px; right:-14px; top:42%; opacity:.78; }
+.sticker-smile { width:60px; left:-14px; top:48%; opacity:.78; }
+.text-panel, .player-panel, .settings-panel { overflow:visible; }
+@container dxw (max-width:760px) {
+  main:after { width:125px; height:125px; right:-18px; top:-25px; }
+  .header-rabbits { height:64px; }
+  .sticker-monkey { width:54px; right:-8px; top:60px; }
+  .sticker-bunny { width:66px; left:-9px; bottom:8px; }
+  .sticker-momonga { width:54px; right:-8px; bottom:8px; }
+  .sticker-chiikawa { width:55px; right:-8px; top:55px; }
+  .sticker-clover { width:42px; left:-7px; top:55px; }
+  .sticker-chat { width:48px; right:-8px; }
+  .sticker-smile { width:45px; left:-8px; }
+  .star-divider { height:22px; margin:-6px auto; }
+}
+
+
+/* Ajustes solicitados: Frutiger Aero luminoso, sin gotas ni stickers sobre el contenido */
+.dx-body {
+  background-color:#eafaff;
+  background-image:
+    radial-gradient(ellipse at 8% 8%, #ffffff 0%, #ffffff00 34%),
+    radial-gradient(ellipse at 94% 14%, #c8f1f8aa 0%, #c8f1f800 38%),
+    url('img/dx-02.webp');
+  background-size:auto,auto,340px auto;
+  background-position:center,center,right top;
+  background-repeat:no-repeat,no-repeat,repeat;
+  background-attachment:fixed;
+}
+main {
+  background:linear-gradient(145deg,#ffffffef 0%,#eafaffeb 48%,#f5fff5ed 100%);
+  border:1px solid #c5e9ef;
+  box-shadow:0 18px 48px #5aafc42b,inset 0 1px 0 #ffffff;
+  position:relative;
+  overflow:visible;
+}
+header {
+  background:linear-gradient(135deg,#e7fbff 0%,#ffffff 48%,#e8f8ff 100%);
+  border:1px solid #bde5ee;
+  box-shadow:inset 0 2px 0 #ffffff,0 7px 18px #6dbacb22;
+  border-radius:18px;
+  padding:18px 20px 16px;
+}
+.header-rabbits {
+  width:100%;
+  height:132px;
+  object-fit:cover;
+  object-position:center 48%;
+  margin:0 auto 12px;
+  border-radius:12px;
+  border:0;
+  box-shadow:0 5px 14px #6caeb833;
+}
+h1 {
+  color:#397f91;
+  text-shadow:0 1px 0 #fff;
+}
+.panel {
+  background:linear-gradient(145deg,#ffffff 0%,#f1fcff 58%,#f7fff9 100%) !important;
+  border:1px solid #b9e2e9 !important;
+  border-radius:17px !important;
+  box-shadow:inset 0 2px 0 #ffffff,0 7px 18px #64aebe22 !important;
+  position:relative;
+  overflow:visible !important;
+}
+.panel:before {
+  content:'🍀' !important;
+  background:linear-gradient(145deg,#ffffff,#e6f8e5) !important;
+  border:1px solid #c6e9d1 !important;
+  box-shadow:0 3px 8px #4b9b6a22 !important;
+}
+.panel:after { content:none !important; }
+/* Decoración fuera de las zonas de lectura y controles. Cada sticker ocupa un borde distinto. */
+.sticker {
+  position:absolute;
+  z-index:5;
+  pointer-events:none;
+  object-fit:contain;
+  filter:drop-shadow(0 3px 4px #397f9130);
+}
+.text-panel .sticker-clover { width:43px; right:-15px; top:-23px; left:auto; bottom:auto; transform:rotate(10deg); }
+.text-panel .sticker-chat { width:52px; right:-17px; top:auto; bottom:-18px; left:auto; opacity:.95; }
+.player-panel .sticker-bunny { width:68px; left:-20px; top:-22px; right:auto; bottom:auto; transform:rotate(-6deg); }
+.player-panel .sticker-smile { width:48px; left:auto; right:-17px; top:auto; bottom:-16px; opacity:.9; }
+.settings-panel .sticker-monkey { width:57px; right:-18px; top:-20px; left:auto; bottom:auto; transform:rotate(5deg); }
+.settings-panel .sticker-momonga { width:53px; left:-18px; bottom:-17px; right:auto; top:auto; transform:rotate(-6deg); }
+.settings-panel .sticker-chiikawa { width:58px; right:-17px; bottom:-18px; left:auto; top:auto; transform:rotate(4deg); }
+.star-divider {
+  height:25px;
+  width:min(100%,390px);
+  margin:-5px auto -5px;
+  object-fit:contain;
+  position:relative;
+  z-index:2;
+}
+button, .button, input, textarea, select {
+  box-shadow:0 2px 0 #6faab533,inset 0 1px 0 #ffffff !important;
+}
+@container dxw (max-width:760px) {
+  .header-rabbits { height:110px; }
+  .text-panel .sticker-clover { width:34px; right:-8px; top:-17px; }
+  .text-panel .sticker-chat { width:42px; right:-8px; bottom:-12px; }
+  .player-panel .sticker-bunny { width:53px; left:-9px; top:-15px; }
+  .player-panel .sticker-smile { width:40px; right:-8px; bottom:-12px; }
+  .settings-panel .sticker-monkey { width:45px; right:-8px; top:-15px; }
+  .settings-panel .sticker-momonga { width:42px; left:-8px; bottom:-12px; }
+  .settings-panel .sticker-chiikawa { width:46px; right:-8px; bottom:-12px; }
+}
+
+
+/* Barra superior de ventana del navegador: se conserva el marco, sin el texto anterior */
+.browser-strip {
+  display:flex !important;
+  align-items:center;
+  justify-content:space-between;
+  min-height:34px;
+  margin:0 8px -2px !important;
+  padding:7px 14px !important;
+  background:linear-gradient(180deg,#ffffff 0%,#f4fbff 100%) !important;
+  border:1px solid #c9e4eb !important;
+  border-bottom:0 !important;
+  border-radius:15px 15px 0 0 !important;
+  box-shadow:inset 0 1px 0 #fff,0 2px 6px #6faeb522 !important;
+  color:#78a7b2 !important;
+}
+.window-dots { display:flex; gap:6px; align-items:center; }
+.window-dots i {
+  display:block; width:9px; height:9px; border-radius:50%;
+  background:linear-gradient(145deg,#ffffff,#d4f3f7);
+  border:1px solid #a9d8e2;
+  box-shadow:0 1px 2px #5b9aaa33;
+}
+.window-dots i:nth-child(2) { background:linear-gradient(145deg,#fff,#e5f6d9); border-color:#c4dfae; }
+.window-dots i:nth-child(3) { background:linear-gradient(145deg,#fff,#ffe8ef); border-color:#e9bdcc; }
+.window-controls { font:13px/1 sans-serif; letter-spacing:2px; color:#82aeb8; }
+header { border-radius:0 0 18px 18px !important; }
+@container dxw (max-width:760px) {
+  .browser-strip { margin:0 2px -2px !important; min-height:30px; }
+}
+
+
+/* Corrección puntual: Momonga opaco y stickers del reproductor separados */
+.settings-panel .sticker-momonga {
+  opacity: 1 !important;
+  background: #fff !important;
+  filter: none !important;
+}
+.player-panel .sticker-bunny {
+  width: 58px !important;
+  left: -25px !important;
+  bottom: 27px !important;
+  right: auto !important;
+  top: auto !important;
+  z-index: 2 !important;
+}
+.player-panel .sticker-smile {
+  width: 42px !important;
+  right: -20px !important;
+  bottom: -18px !important;
+  left: auto !important;
+  top: auto !important;
+  z-index: 2 !important;
+}
+@container dxw (max-width: 760px) {
+  .player-panel .sticker-bunny {
+    width: 48px !important;
+    left: -19px !important;
+    bottom: 25px !important;
+  }
+  .player-panel .sticker-smile {
+    width: 36px !important;
+    right: -15px !important;
+    bottom: -15px !important;
+  }
+}
+
+
+/* Stickers nuevos: colocados en los paneles sin mover los controles */
+.text-panel .sticker-chef { width:66px; right:-15px; bottom:8px; left:auto; top:auto; transform:rotate(5deg); }
+.player-panel .sticker-plush { width:68px; right:-16px; bottom:10px; left:auto; top:auto; transform:rotate(5deg); }
+.settings-panel .sticker-green { width:58px; left:-13px; bottom:10px; right:auto; top:auto; transform:rotate(-7deg); }
+@container dxw (max-width:760px) {
+  .text-panel .sticker-chef { width:48px; right:-8px; bottom:5px; }
+  .player-panel .sticker-plush { width:50px; right:-8px; bottom:7px; }
+  .settings-panel .sticker-green { width:44px; left:-8px; bottom:6px; }
+}
+
+
+/* Ajustes finales de distribución: barra de ventana arriba y stickers sin superposición */
+.dx-body { padding-top: 0 !important; }
+main {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+main:before, main:after { display:none !important; }
+main > .browser-strip {
+  order: -1 !important;
+  position: relative !important;
+  inset: auto !important;
+  z-index: 5 !important;
+  width: auto !important;
+  margin: 0 0 12px !important;
+  min-height: 38px !important;
+  border: 1px solid #bfe4eb !important;
+  border-bottom: 1px solid #bfe4eb !important;
+  border-radius: 25px 25px 12px 12px !important;
+  box-shadow: 0 2px 7px #8ecbd522 !important;
+}
+.sticker-tray {
+  position: relative !important;
+  display: flex !important;
+  flex-flow: row wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px 18px !important;
+  width: 100% !important;
+  margin: 16px auto 0 !important;
+  padding: 8px 4px 2px !important;
+  clear: both !important;
+  pointer-events: none !important;
+}
+.sticker-tray > img.sticker {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  flex: 0 1 auto !important;
+  object-fit: contain !important;
+  max-width: min(22cqw, 104px) !important;
+  max-height: 104px !important;
+  height: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  opacity: 1 !important;
+  z-index: auto !important;
+}
+.text-panel .sticker-tray > img:nth-child(1) { width: 58px !important; }
+.text-panel .sticker-tray > img:nth-child(2) { width: 76px !important; }
+.text-panel .sticker-tray > img:nth-child(3) { width: 66px !important; }
+.player-panel .sticker-tray > img:nth-child(1) { width: 52px !important; }
+.player-panel .sticker-tray > img:nth-child(2) { width: 86px !important; }
+.settings-panel .sticker-tray > img:nth-child(1) { width: 62px !important; }
+.settings-panel .sticker-tray > img:nth-child(2) { width: 74px !important; }
+.settings-panel .sticker-tray > img:nth-child(3) { width: 60px !important; }
+.settings-panel .sticker-tray > img:nth-child(4) { width: 54px !important; }
+
+/* Paneles y botones con bordes más suaves, claros y redondeados */
+.panel {
+  border-color: #bfe3e6 !important;
+  border-radius: 25px !important;
+  box-shadow: inset 0 0 0 3px #fff, 0 4px 10px #8bbfc522 !important;
+}
+.panel h2 {
+  border-color: #f0cbd7 !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 0 0 2px #fff, 0 2px 5px #d9b8c322 !important;
+}
+button, select {
+  border-radius: 18px !important;
+}
+button {
+  border-color: #a9dfe5 !important;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 5px #80c6d122 !important;
+}
+.controls button { border-radius: 20px !important; }
+
+/* ===== bloque de estilo original #2  ===== */
+
+/* Ajustes pedidos: sin medallones de trébol, sin sticker floral y globo :3 reubicado */
+.panel:before { content:none !important; display:none !important; }
+.player-panel .sticker-smile {
+  left:auto !important; right:10px !important;
+  top:10px !important; bottom:auto !important;
+  width:44px !important; opacity:.88;
+}
+.settings-panel .sticker-momonga {
+  background:transparent !important;
+  filter:drop-shadow(0 3px 4px #397f9130) !important;
+}
+
+/* ===== bloque de estilo original #3  ===== */
+
+/* FINAL COMPOSITION FIX: browser chrome above the original pink awning */
+main:before {
+  display:block !important;
+  top:44px !important;
+  height:66px !important;
+  z-index:0 !important;
+}
+main:after { display:block !important; }
+main > .browser-strip {
+  position:relative !important;
+  z-index:6 !important;
+  grid-column:1 / -1 !important;
+  order:0 !important;
+  margin:0 8px 12px !important;
+  min-height:36px !important;
+  border-radius:22px !important;
+}
+@container dxw (max-width:680px) {
+  main:before { top:44px !important; height:58px !important; }
+  main > .browser-strip { margin:0 2px 10px !important; }
+}
+/* Stickers float over the panel decoration; they do not create rows or push content. */
+.text-panel, .player-panel, .settings-panel { position:relative !important; overflow:visible !important; }
+.sticker-tray {
+  position:absolute !important;
+  inset:0 !important;
+  width:auto !important;
+  height:auto !important;
+  display:block !important;
+  margin:0 !important;
+  padding:0 !important;
+  clear:none !important;
+  pointer-events:none !important;
+  z-index:5 !important;
+}
+.sticker-tray > img.sticker {
+  position:absolute !important;
+  display:block !important;
+  flex:none !important;
+  object-fit:contain !important;
+  height:auto !important;
+  max-width:none !important;
+  max-height:none !important;
+  margin:0 !important;
+  opacity:1 !important;
+  transform:none !important;
+  z-index:5 !important;
+}
+/* Text panel: ornaments stay outside the writing surface. */
+.text-panel .sticker-clover { width:54px !important; right:-26px !important; top:-28px !important; left:auto !important; bottom:auto !important; }
+.text-panel .sticker-chat { width:66px !important; right:-30px !important; bottom:-32px !important; left:auto !important; top:auto !important; }
+.text-panel .sticker-chef { width:62px !important; left:-30px !important; bottom:-28px !important; right:auto !important; top:auto !important; }
+/* Player panel: separate floating corners, never over the reading text. */
+.player-panel .sticker-smile { width:54px !important; left:-28px !important; top:-28px !important; right:auto !important; bottom:auto !important; }
+.player-panel .sticker-plush { width:72px !important; right:-30px !important; bottom:-30px !important; left:auto !important; top:auto !important; }
+/* Settings panel: stagger the four stickers around the outer edge. */
+.settings-panel .sticker-monkey { width:58px !important; right:-28px !important; top:-26px !important; left:auto !important; bottom:auto !important; }
+.settings-panel .sticker-momonga { width:50px !important; left:-27px !important; top:-24px !important; right:auto !important; bottom:auto !important; }
+.settings-panel .sticker-chiikawa { width:62px !important; right:-30px !important; bottom:-30px !important; left:auto !important; top:auto !important; }
+.settings-panel .sticker-green { width:48px !important; left:-26px !important; bottom:-25px !important; right:auto !important; top:auto !important; }
+@container dxw (max-width:680px) {
+  .text-panel .sticker-clover { width:42px !important; right:-12px !important; top:-22px !important; }
+  .text-panel .sticker-chat { width:48px !important; right:-12px !important; bottom:-24px !important; }
+  .text-panel .sticker-chef { width:48px !important; left:-12px !important; bottom:-22px !important; }
+  .player-panel .sticker-smile { width:42px !important; left:-12px !important; top:-22px !important; }
+  .player-panel .sticker-plush { width:58px !important; right:-12px !important; bottom:-24px !important; }
+  .settings-panel .sticker-monkey { width:44px !important; right:-12px !important; top:-20px !important; }
+  .settings-panel .sticker-momonga { width:40px !important; left:-12px !important; top:-20px !important; }
+  .settings-panel .sticker-chiikawa { width:48px !important; right:-12px !important; bottom:-24px !important; }
+  .settings-panel .sticker-green { width:38px !important; left:-12px !important; bottom:-20px !important; }
+}
+
+/* ===== bloque de estilo original #4  ===== */
+
+/* Final layout: text editor over narrator on the left; configuration on the right. */
+main { display:flex !important; flex-direction:column !important; gap:14px !important; }
+.browser-strip {
+  width:100% !important; min-height:42px !important; margin:0 !important;
+  display:flex !important; align-items:center !important; gap:12px !important;
+  padding:6px 14px !important; position:relative !important; z-index:20 !important;
+  border-radius:18px !important;
+}
+.browser-strip::before {
+  content:'http://dictadoxd.com' !important;
+  display:flex !important; align-items:center !important; flex:1 1 auto !important;
+  min-width:0 !important; height:27px !important; padding:0 14px !important;
+  border:1px solid #ead8d1 !important; border-radius:9px !important;
+  background:linear-gradient(180deg,#fff 0%,#fffaf7 100%) !important;
+  color:#c2a5a0 !important; font:11px/1.2 'Trebuchet MS',Arial,sans-serif !important;
+  letter-spacing:.02em !important; box-shadow:inset 0 1px 2px #b99c8d18 !important;
+}
+.browser-strip .window-controls { flex:0 0 auto !important; white-space:nowrap !important; font-size:15px !important; }
+main:before { top:0 !important; height:66px !important; z-index:0 !important; }
+main:after { z-index:1 !important; }
+main > .browser-strip, main > header, main > .star-divider, main > .workspace, main > p.small { position:relative; z-index:2; }
+.workspace {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr) !important;
+  align-items:start !important; gap:16px !important; min-width:0 !important;
+}
+.left-stack { display:flex !important; flex-direction:column !important; gap:16px !important; min-width:0 !important; }
+.right-stack { display:block !important; min-width:0 !important; }
+.text-panel,.player-panel,.settings-panel { width:100% !important; min-width:0 !important; margin:0 !important; }
+.text-panel { order:0 !important; }
+.player-panel { order:1 !important; min-height:0 !important; display:flex !important; flex-direction:column !important; }
+.player-panel .current { flex:0 1 auto !important; min-height:160px !important; }
+.settings-panel { height:auto !important; align-self:start !important; }
+/* Stickers stay on the outside edges, never over readable panel content. */
+.panel,.sticker-tray { overflow:visible !important; }
+.sticker-tray { position:absolute !important; inset:0 !important; width:auto !important; height:auto !important; margin:0 !important; padding:0 !important; display:block !important; pointer-events:none !important; z-index:8 !important; }
+.sticker-tray > img.sticker { position:absolute !important; display:block !important; object-fit:contain !important; height:auto !important; max-width:58px !important; max-height:58px !important; margin:0 !important; opacity:1 !important; transform:none !important; z-index:8 !important; }
+.text-panel .sticker-clover { width:42px !important; left:-20px !important; top:-20px !important; right:auto !important; bottom:auto !important; }
+.text-panel .sticker-chat { width:48px !important; right:-20px !important; top:auto !important; bottom:-20px !important; left:auto !important; }
+.text-panel .sticker-chef { width:44px !important; left:auto !important; right:34px !important; top:-22px !important; bottom:auto !important; }
+.player-panel .sticker-smile { width:42px !important; left:-20px !important; top:auto !important; bottom:-20px !important; right:auto !important; }
+.player-panel .sticker-plush { width:52px !important; right:-22px !important; bottom:-20px !important; left:auto !important; top:auto !important; }
+.settings-panel .sticker-monkey { width:48px !important; right:-22px !important; top:-20px !important; left:auto !important; bottom:auto !important; }
+.settings-panel .sticker-chiikawa { width:48px !important; left:-22px !important; bottom:-20px !important; right:auto !important; top:auto !important; }
+.settings-panel .sticker-green { width:42px !important; right:28px !important; bottom:-22px !important; left:auto !important; top:auto !important; }
+@container dxw (max-width:760px){
+ .workspace { grid-template-columns:minmax(0,1fr) !important; gap:22px !important; }
+ .left-stack { gap:20px !important; }
+ .browser-strip { min-height:38px !important; }
+ .browser-strip::before { content:'http://dictadoxd.com' !important; }
+ .text-panel .sticker-clover { left:-8px !important; top:-18px !important; }
+ .text-panel .sticker-chat { right:-8px !important; bottom:-18px !important; }
+ .text-panel .sticker-chef { right:30px !important; top:-18px !important; }
+ .player-panel .sticker-smile { left:-8px !important; bottom:-18px !important; }
+ .player-panel .sticker-plush { right:-8px !important; bottom:-18px !important; }
+ .settings-panel .sticker-monkey { right:-8px !important; top:-18px !important; }
+ .settings-panel .sticker-chiikawa { left:-8px !important; bottom:-18px !important; }
+ .settings-panel .sticker-green { right:26px !important; bottom:-18px !important; }
+}
+
+/* ===== bloque de estilo original #5  ===== */
+
+/* Definitive layout and decoration pass */
+main {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  grid-auto-flow:row !important;
+  align-items:start !important;
+  gap:14px !important;
+  box-sizing:border-box !important;
+}
+main > .browser-strip,
+main > header,
+main > .star-divider,
+main > .workspace,
+main > p.small {
+  grid-column:1 / -1 !important;
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+}
+main > .browser-strip {
+  min-height:48px !important;
+  padding:7px 12px !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  border-radius:18px !important;
+  position:relative !important;
+  z-index:10 !important;
+}
+main > .browser-strip::before {
+  flex:1 1 0 !important;
+  width:auto !important;
+  min-width:0 !important;
+  height:31px !important;
+  box-sizing:border-box !important;
+}
+main > .browser-strip .window-controls { flex:0 0 auto !important; }
+main:before { top:0 !important; height:66px !important; }
+.workspace {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr) !important;
+  align-items:start !important;
+  gap:16px !important;
+  width:100% !important;
+  min-width:0 !important;
+}
+.left-stack { display:flex !important; flex-direction:column !important; gap:16px !important; min-width:0 !important; }
+.right-stack { display:block !important; min-width:0 !important; }
+.text-panel,.player-panel,.settings-panel { position:relative !important; width:100% !important; min-width:0 !important; margin:0 !important; box-sizing:border-box !important; }
+.text-panel { order:0 !important; }
+.player-panel { order:1 !important; display:flex !important; flex-direction:column !important; min-height:0 !important; }
+.player-panel .current { flex:0 0 auto !important; min-height:340px !important; height:auto !important; box-sizing:border-box !important; }
+.settings-panel { align-self:start !important; height:auto !important; }
+/* Only three stickers remain. Each sits in a reserved panel corner, never over text or controls. */
+.sticker-tray { position:absolute !important; inset:0 !important; width:auto !important; height:auto !important; margin:0 !important; padding:0 !important; display:block !important; pointer-events:none !important; z-index:8 !important; }
+.sticker-tray > img.sticker { display:none !important; }
+.text-panel, .player-panel, .settings-panel { padding-bottom:62px !important; }
+.text-panel .sticker-chef,
+.player-panel .sticker-plush,
+.settings-panel .sticker-green {
+  display:block !important;
+  position:absolute !important;
+  width:44px !important;
+  height:auto !important;
+  max-width:44px !important;
+  max-height:44px !important;
+  right:14px !important;
+  left:auto !important;
+  top:auto !important;
+  bottom:9px !important;
+  margin:0 !important;
+  transform:none !important;
+  object-fit:contain !important;
+  opacity:.96 !important;
+  z-index:8 !important;
+}
+@container dxw (max-width:680px) {
+  .workspace { grid-template-columns:minmax(0,1fr) !important; gap:22px !important; }
+  .left-stack { gap:20px !important; }
+  main > .browser-strip { min-height:44px !important; }
+  main > .browser-strip::before { content:'http://dictadoxd.com' !important; }
+}
+
+/* ===== bloque de estilo original #6  ===== */
+
+/* Corrección final basada en las marcas de la captura */
+.dx-root, .dx-body { min-height:100%; }
+.dx-body {
+  background-color:#eafaff !important;
+  background-image:url("img/dx-02.webp") !important;
+  background-repeat:repeat-y !important;
+  background-position:center top !important;
+  background-size:cover !important;
+  background-attachment:fixed !important;
+}
+.dx-body:before { display:none !important; content:none !important; }
+main {
+  width:min(940px, calc(100% - 24px)) !important;
+  max-width:940px !important;
+  margin:0 auto 30px !important;
+  padding-top:0 !important;
+  overflow:visible !important;
+}
+/* La franja imita el navegador y ocupa TODO el ancho exterior de la página. */
+main > .browser-strip {
+  display:flex !important;
+  box-sizing:border-box !important;
+  width:calc(100% + 34px) !important;
+  max-width:none !important;
+  min-height:48px !important;
+  margin:0 -17px 14px !important;
+  padding:7px 18px !important;
+  position:relative !important;
+  inset:auto !important;
+  z-index:30 !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:14px !important;
+  border:1px solid #c9e4eb !important;
+  border-radius:0 !important;
+  background:linear-gradient(180deg,#fff 0%,#f4fbff 100%) !important;
+  box-shadow:0 2px 6px #6faeb522 !important;
+}
+main > .browser-strip::before {
+  content:'http://dictadoxd.com' !important;
+  display:flex !important;
+  flex:1 1 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  height:31px !important;
+  box-sizing:border-box !important;
+  align-items:center !important;
+  padding:0 14px !important;
+  border:1px solid #d9e7eb !important;
+  border-radius:18px !important;
+  background:#fff !important;
+  color:#9aabb0 !important;
+  font:11px/1.2 'Trebuchet MS',Arial,sans-serif !important;
+  letter-spacing:0 !important;
+  box-shadow:inset 0 1px 2px #0000000b !important;
+}
+main > .browser-strip .window-dots { order:2 !important; flex:0 0 auto !important; }
+main > .browser-strip .window-controls { order:3 !important; flex:0 0 auto !important; white-space:nowrap !important; }
+/* Un solo sticker por panel, anclado FUERA del área de lectura. */
+.sticker-tray { position:absolute !important; inset:0 !important; width:auto !important; height:auto !important; margin:0 !important; padding:0 !important; display:block !important; pointer-events:none !important; z-index:12 !important; }
+.sticker-tray > img.sticker { display:none !important; position:absolute !important; width:42px !important; height:auto !important; max-width:42px !important; max-height:42px !important; object-fit:contain !important; margin:0 !important; padding:0 !important; transform:none !important; opacity:1 !important; }
+.text-panel, .player-panel, .settings-panel { position:relative !important; overflow:visible !important; }
+/* Esquinas exteriores izquierdas de los dos bloques de la columna izquierda. */
+.text-panel .sticker-clover { display:block !important; left:-24px !important; right:auto !important; top:8px !important; bottom:auto !important; }
+.player-panel .sticker-plush { display:block !important; left:-24px !important; right:auto !important; top:8px !important; bottom:auto !important; width:48px !important; max-width:48px !important; max-height:48px !important; }
+/* Esquina exterior derecha de configuración. */
+.settings-panel .sticker-green { display:block !important; right:-24px !important; left:auto !important; top:8px !important; bottom:auto !important; width:40px !important; max-width:40px !important; max-height:40px !important; }
+@container dxw (max-width:760px) {
+  main { width:calc(100% - 20px) !important; padding-left:12px !important; padding-right:12px !important; }
+  main > .browser-strip { width:calc(100% + 24px) !important; margin-left:-12px !important; margin-right:-12px !important; min-height:44px !important; padding:6px 10px !important; }
+  main > .browser-strip::before { content:'http://dictadoxd.com' !important; }
+  .sticker-tray > img.sticker { width:34px !important; max-width:34px !important; max-height:34px !important; }
+  .text-panel .sticker-clover { left:-10px !important; top:-18px !important; }
+  .player-panel .sticker-plush { left:auto !important; right:-10px !important; top:-18px !important; width:38px !important; max-width:38px !important; max-height:38px !important; }
+  .settings-panel .sticker-green { right:-10px !important; top:-18px !important; width:32px !important; max-width:32px !important; max-height:32px !important; }
+}
+
+/* ===== bloque de estilo original #7  ===== */
+
+/* Stickers visibles otra vez: una sola imagen por ubicación, siempre fuera del contenido. */
+.sticker-tray {
+  position:absolute !important; inset:0 !important; width:auto !important; height:auto !important;
+  display:block !important; margin:0 !important; padding:0 !important;
+  pointer-events:none !important; z-index:20 !important;
+}
+.sticker-tray > img.sticker {
+  display:none !important; position:absolute !important; object-fit:contain !important;
+  width:40px !important; height:auto !important; max-width:40px !important; max-height:40px !important;
+  margin:0 !important; padding:0 !important; transform:none !important; opacity:1 !important;
+}
+.text-panel,.player-panel,.settings-panel { position:relative !important; overflow:visible !important; }
+/* Bloque de texto: dos ubicaciones exteriores, a izquierda y derecha del borde superior. */
+.text-panel .sticker-clover { display:block !important; left:-25px !important; right:auto !important; top:-17px !important; bottom:auto !important; }
+.text-panel .sticker-chat { display:block !important; right:-25px !important; left:auto !important; top:-17px !important; bottom:auto !important; width:38px !important; max-width:38px !important; max-height:38px !important; }
+/* Narrador: esquinas exteriores opuestas. */
+.player-panel .sticker-smile { display:block !important; left:-25px !important; right:auto !important; top:-17px !important; bottom:auto !important; width:38px !important; max-width:38px !important; max-height:38px !important; }
+.player-panel .sticker-plush { display:block !important; right:-25px !important; left:auto !important; bottom:-17px !important; top:auto !important; width:44px !important; max-width:44px !important; max-height:44px !important; }
+/* Configuración: borde exterior derecho arriba y abajo. */
+.settings-panel .sticker-monkey { display:block !important; right:-25px !important; left:auto !important; top:-17px !important; bottom:auto !important; width:38px !important; max-width:38px !important; max-height:38px !important; }
+.settings-panel .sticker-green { display:block !important; right:-25px !important; left:auto !important; bottom:-17px !important; top:auto !important; width:42px !important; max-width:42px !important; max-height:42px !important; }
+/* Mantener separación vertical suficiente para que las decoraciones exteriores no se toquen. */
+.left-stack { gap:30px !important; }
+.workspace { column-gap:26px !important; }
+/* La barra falsa mide exactamente lo mismo que el contenedor de la página. */
+main > .browser-strip { width:100% !important; max-width:100% !important; margin:0 0 14px !important; box-sizing:border-box !important; }
+@container dxw (max-width:760px) {
+  .sticker-tray > img.sticker { width:32px !important; max-width:32px !important; max-height:32px !important; }
+  .text-panel .sticker-clover { left:-13px !important; top:-14px !important; }
+  .text-panel .sticker-chat { right:-13px !important; top:-14px !important; width:30px !important; max-width:30px !important; max-height:30px !important; }
+  .player-panel .sticker-smile { left:-13px !important; top:-14px !important; width:30px !important; max-width:30px !important; max-height:30px !important; }
+  .player-panel .sticker-plush { right:-13px !important; bottom:-14px !important; width:34px !important; max-width:34px !important; max-height:34px !important; }
+  .settings-panel .sticker-monkey { right:-13px !important; top:-14px !important; width:30px !important; max-width:30px !important; max-height:30px !important; }
+  .settings-panel .sticker-green { right:-13px !important; bottom:-14px !important; width:32px !important; max-width:32px !important; max-height:32px !important; }
+  .left-stack { gap:30px !important; }
+}
+
+/* ===== bloque de estilo original #8  ===== */
+
+/* Paleta pastel lisa + fondo floral solicitado */
+.dx-root, .dx-body {
+  background: url("img/dx-05.webp") center top / cover fixed no-repeat !important;
+  background-color:#fbfff7 !important;
+  background-image: url("img/dx-05.webp") !important;
+  background-repeat: repeat-y !important;
+  background-size: 100% auto !important;
+  background-attachment: fixed !important;
+}
+.dx-body::before, .dx-body::after { background:none !important; opacity:0 !important; content:none !important; display:none !important; }
+main::before, main::after { background:none !important; content:none !important; display:none !important; }
+/* Superficies claras y translúcidas para que se vea la imagen de fondo */
+main { background:rgba(250,255,247,.88) !important; }
+header, .panel, .text-panel, .player-panel, .settings-panel {
+  background:rgba(250,255,247,.93) !important;
+  border-color:#c8dfb5 !important;
+}
+/* Botones lisos, sin rayas, texturas ni degradados: verde predominante */
+button, .btn, .control-button, select, input[type="button"], input[type="submit"] {
+  background:#e3f2d4 !important;
+  background-image:none !important;
+  border:1px solid #b9d59f !important;
+  color:#587b4b !important;
+  box-shadow:0 2px 5px rgba(107,145,82,.13), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  border-radius:14px !important;
+}
+button.primary, .btn.primary, .primary, button[type="submit"] {
+  background:#d8edc5 !important; background-image:none !important;
+  border-color:#afd092 !important; color:#4f7544 !important;
+}
+button.subtle, .subtle { background:#fce8ee !important; background-image:none !important; border-color:#edcbd5 !important; color:#956d7a !important; }
+button:nth-of-type(4n+2), .controls button:nth-child(2) { background:#fff3cf !important; border-color:#ead9a4 !important; color:#88784a !important; }
+button:nth-of-type(4n+3), .controls button:nth-child(3) { background:#e1f1f8 !important; border-color:#bfdce9 !important; color:#5d8290 !important; }
+button:hover, .btn:hover, .control-button:hover { filter:brightness(.98) !important; transform:translateY(-1px); }
+/* Campos de entrada permanecen blancos y legibles */
+textarea, input, select { background:#fffefb !important; background-image:none !important; }
+/* Cabeceras de panel sin patrones decorativos */
+.panel h2, .panel-title { background-color:#fcebf0 !important; background-image:none !important; }
+.browser-strip { width:100% !important; max-width:100% !important; box-sizing:border-box !important; }
+
+/* ===== bloque de estilo original #9  ===== */
+
+/* RETRO CANDY: degradados luminosos, translúcidos y sin patrones */
+button, .btn, .control-button, input[type="button"], input[type="submit"], .controls button, .browser-strip .window-controls {
+  background-image:linear-gradient(180deg,rgba(255,255,255,.76) 0%,rgba(255,255,255,.18) 38%,rgba(92,150,70,.10) 100%) !important;
+  background-color:rgba(183,235,133,.88) !important;
+  border:1px solid rgba(112,177,76,.72) !important;
+  color:#477b36 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 3px rgba(83,142,48,.12),0 2px 5px rgba(79,135,53,.16) !important;
+  text-shadow:0 1px rgba(255,255,255,.65) !important;
+  filter:saturate(1.18) !important;
+}
+/* Alternancia de tonos candy: verde predominante, luego rosa, amarillo y celeste */
+button:nth-of-type(4n+2), .controls button:nth-child(2), .btn.pink, button.pink {
+  background-color:rgba(255,171,202,.88) !important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.12) 45%,rgba(208,91,145,.13)) !important;
+  border-color:#ed9fbd !important;color:#9a496e !important;
+  box-shadow:inset 0 1px 0 #ffffffd9,inset 0 -2px 3px #c65a8a20,0 2px 5px #d4779c30 !important;
+}
+button:nth-of-type(4n+3), .controls button:nth-child(3), .btn.yellow, button.yellow {
+  background-color:rgba(255,224,125,.9) !important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.12) 45%,rgba(205,153,44,.12)) !important;
+  border-color:#eac65e !important;color:#89651f !important;
+  box-shadow:inset 0 1px 0 #ffffffdc,inset 0 -2px 3px #c99b3520,0 2px 5px #c99b3530 !important;
+}
+button:nth-of-type(4n), .controls button:nth-child(4), .btn.blue, button.blue {
+  background-color:rgba(145,220,239,.88) !important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.12) 45%,rgba(64,147,177,.13)) !important;
+  border-color:#83cadd !important;color:#397b91 !important;
+  box-shadow:inset 0 1px 0 #ffffffdc,inset 0 -2px 3px #438fa820,0 2px 5px #438fa830 !important;
+}
+button.primary, .btn.primary, .primary, button[type="submit"] {
+  background-color:rgba(166,231,112,.94) !important;
+  background-image:linear-gradient(180deg,#faffdf 0%,#c8f28b 48%,#9cda5d 100%) !important;
+  border-color:#8fc653 !important;color:#3e762d !important;
+}
+button:hover, .btn:hover, .control-button:hover {
+  filter:brightness(1.06) saturate(1.12) !important; transform:translateY(-1px);
+}
+button:active, .btn:active, .control-button:active {
+  transform:translateY(1px) !important;
+  box-shadow:inset 0 2px 4px rgba(70,110,45,.18) !important;
+}
+/* Evitar rayas/texturas: cada control usa un degradado liso */
+button, .btn, .control-button, input[type="button"], input[type="submit"] { background-repeat:no-repeat !important; }
+
+/* ===== bloque de estilo original #10  ===== */
+
+.text-panel[hidden]{display:none!important}
+.inline-text-editor{margin:12px 0 16px;padding:14px;border:2px solid #a8dc83;border-radius:18px;background:linear-gradient(145deg,#f3ffe5,#fff0f7);}
+.inline-text-editor[hidden]{display:none!important}
+.inline-text-editor textarea{width:100%;min-height:190px;resize:vertical;box-sizing:border-box;border:2px solid #b7df91;border-radius:14px;padding:13px;background:#fffef8;color:#40583b;font:inherit;}
+#toggleTextEdit{margin-left:auto}
+.player-panel.editing .controls,.player-panel.editing #restart,.player-panel.editing .progress-wrap,.player-panel.editing #position,.player-panel.editing #percent,.player-panel.editing .current,.player-panel.editing .row:has(#remaining){display:none!important}
+
+/* ===== bloque de estilo original #11  ===== */
+
+/* Ajustes del editor integrado: controles arriba y edición debajo del teleprompter */
+.player-panel > h2 { display:flex; align-items:center; }
+#toggleTextEdit { margin:14px auto 0 !important; }
+.inline-text-editor { order: 20; }
+.player-panel.editing #toggleTextEdit { margin-top:14px !important; }
+
+/* ===== bloque de estilo original #12 id="responsive-layout-fix" ===== */
+
+/* Correcciones responsive: escritorio en dos columnas y controles móviles opacos. */
+@container dxw (min-width: 761px) {
+  .workspace {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.18fr) minmax(300px, .82fr) !important;
+    align-items: start !important;
+    gap: 22px !important;
+    width: 100% !important;
+  }
+  .workspace > .left-stack,
+  .workspace > .right-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 18px !important;
+  }
+  .workspace > .left-stack > .player-panel,
+  .workspace > .right-stack > .settings-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .player-panel .controls {
+    position: static !important;
+  }
+}
+@container dxw (max-width: 760px) {
+  .workspace {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    gap: 22px !important;
+  }
+  .workspace > .left-stack,
+  .workspace > .right-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 18px !important;
+  }
+  /* Los controles flotantes no deben dejar ver texto ni paneles por detrás. */
+  .dx-body {
+    padding-bottom: calc(290px + env(safe-area-inset-bottom)) !important;
+  }
+  .player-panel .controls {
+    background: #fbfff4 !important;
+    background-image: linear-gradient(145deg, #ffffff 0%, #f5ffe9 56%, #fff8fb 100%) !important;
+    opacity: 1 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    z-index: 9999 !important;
+    isolation: isolate !important;
+    box-shadow: 0 5px 22px rgba(73,125,54,.24),
+                inset 0 1px 0 #ffffff,
+                0 0 0 1px rgba(168,217,135,.18) !important;
+  }
+  .player-panel .controls::before,
+  .player-panel .controls::after {
+    opacity: 1 !important;
+  }
+}
+
+/* ===== bloque de estilo original #13  ===== */
+
+/* Ajustes finales solicitados */
+@container dxw (min-width: 761px){
+  main > .workspace{display:grid!important;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)!important;align-items:start!important;gap:16px!important}
+  .workspace>.left-stack{display:flex!important;flex-direction:column!important;min-width:0!important}
+  .workspace>.right-stack{display:block!important;min-width:0!important}
+}
+@container dxw (max-width:760px){
+  main>.workspace{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  .workspace>.left-stack,.workspace>.right-stack{min-width:0!important;width:100%!important}
+}
+/* Botones pastel con volumen 3D; los verdes mantienen su degradado original */
+button:not(.primary):not(#applyChanges), .controls button:not(.primary){
+ background:linear-gradient(180deg,#fffafd 0%,#fbe2ec 48%,#efc8d9 100%)!important;
+ border:1px solid #dfb4c5!important;color:#876b77!important;
+ box-shadow:inset 0 2px 0 #ffffffeb,inset 0 -2px 0 #c994aa55,0 3px 0 #d2a5b8,0 5px 9px #a77b8a25!important;
+}
+#prev,#restart,#toggleTextEdit,#clearText{background:linear-gradient(180deg,#fffafd 0%,#fbe8f0 52%,#f1d3e0 100%)!important}
+#next{background:linear-gradient(180deg,#fbffff 0%,#e3f5f8 52%,#cce9ef 100%)!important;border-color:#b5d9e0!important;color:#607f88!important;box-shadow:inset 0 2px 0 #fff,inset 0 -2px 0 #9ccbd455,0 3px 0 #a9d0d8,0 5px 9px #789eaa25!important}
+button.primary:not(#applyChanges){background:linear-gradient(180deg,#f5fdff 0%,#dff4f8 50%,#c3e8ee 100%)!important;border-color:#a8d3dc!important;color:#557b84!important;box-shadow:inset 0 2px 0 #fff,inset 0 -2px 0 #8ebbc455,0 3px 0 #9fcbd4,0 5px 9px #789eaa25!important}
+#applyChanges{background:linear-gradient(180deg,#d9f9a8 0%,#b8eb79 48%,#91d354 100%)!important}
+button:active:not(:disabled){transform:translateY(2px)!important}
+.player-panel .shortcut-note{margin:8px 0 5px!important;padding:4px 8px!important;background:#f2f6ed!important;border-radius:7px!important;text-decoration:none!important;color:#82917a!important;font-size:10px!important;line-height:1.25!important}
+.player-panel .shortcut-note .shortcut-chevron{font-size:12px!important}
+.player-panel #toggleTextEdit{display:inline-block!important;margin:7px 8px 0 0!important;vertical-align:middle!important}
+.player-panel #restart{display:inline-block!important;margin:7px 0 0 0!important;vertical-align:middle!important}
+.player-panel #toggleTextEdit,.player-panel #restart{min-height:36px!important;padding:7px 12px!important;font-size:12px!important}
+@container dxw (max-width:680px){
+  header .eyebrow,header .ornament,header .decoration{white-space:nowrap!important;font-size:clamp(9px,2.8cqw,13px)!important;letter-spacing:0!important}
+  .player-panel #toggleTextEdit,.player-panel #restart{font-size:11px!important;padding:7px 9px!important}
+}
+
+/* ===== bloque de estilo original #14  ===== */
+
+/* Titulos de seccion: texto simple, sin apariencia de boton */
+.panel h2 {
+  display:block !important;
+  width:auto !important; max-width:100% !important;
+  margin:0 0 13px !important; padding:0 !important;
+  border:0 !important; border-radius:0 !important;
+  background:transparent !important; background-image:none !important;
+  box-shadow:none !important; text-shadow:none !important;
+  color:#557b52 !important;
+  font-family:'Trebuchet MS','Arial Rounded MT Bold',Verdana,sans-serif !important;
+  font-size:clamp(1.08rem,2cqw,1.35rem) !important;
+  font-weight:500 !important; line-height:1.25 !important;
+}
+.panel h2:before { content:none !important; display:none !important; }
+/* Superficies verde menta mucho mas claras, casi blancas */
+.text-panel,.player-panel,.settings-panel {
+  background:#fdfffb !important;
+  background-image:none !important;
+}
+/* La foto del banner tambien aparece suavemente detras del titulo */
+header {
+  position:relative !important;
+  isolation:isolate !important;
+  overflow:hidden !important;
+  background-color:#fffdfb !important;
+}
+header::before {
+  content:'' !important;
+  position:absolute !important; inset:0 !important;
+  background-image:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.75)), url('img/dx-03.webp') !important;
+  background-size:cover !important;
+  background-position:center !important;
+  opacity:.24 !important;
+  pointer-events:none !important;
+  z-index:-1 !important;
+}
+header > * { position:relative; z-index:1; }
+header h1 {
+  font-family:'Trebuchet MS','Arial Rounded MT Bold',Verdana,sans-serif !important;
+}
+
+/* ===== bloque de estilo original #15 id="remaining-time-style" ===== */
+
+#remainingTimeDisplay{display:flex;justify-content:center;align-items:center;width:100%;box-sizing:border-box;margin:9px 0 10px;padding:8px 12px;border-radius:12px;background:linear-gradient(145deg,#f4ffe9,#ffffff 65%,#fdf5f8);color:#66845d;font-size:14px;font-weight:700;letter-spacing:.15px;text-align:center;box-shadow:inset 0 1px 0 #fff,0 2px 7px rgba(105,135,83,.10)}
+#remainingTimeDisplay #remaining{margin:0!important;text-decoration:none!important}
+@container dxw (max-width:600px){#remainingTimeDisplay{font-size:13px;padding:7px 9px;margin:7px 0 8px}}
+
+/* ===== bloque de estilo original #16 id="plain-window-control-symbols" ===== */
+
+/* Los tres símbolos son decorativos: sin apariencia de botón ni fondo compartido. */
+main > .browser-strip .window-controls {
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  gap:12px !important; padding:0 !important; margin:0 2px 0 0 !important;
+  border:0 !important; border-radius:0 !important; outline:0 !important;
+  background:transparent !important; background-image:none !important;
+  box-shadow:none !important; text-shadow:none !important; filter:none !important;
+  color:#718b68 !important; font:400 15px/1 Arial,sans-serif !important;
+  letter-spacing:0 !important; white-space:nowrap !important;
+}
+main > .browser-strip .window-controls span {
+  display:inline-block !important; padding:0 !important; margin:0 !important;
+  border:0 !important; background:transparent !important; box-shadow:none !important;
+  color:inherit !important; font:inherit !important; text-shadow:none !important;
+}
+
+/* ===== bloque de estilo original #17 id="stickers-corners-final" ===== */
+
+/* Stickers en las esquinas superiores solicitadas */
+.player-panel .current { position: relative !important; }
+.player-panel .current > .sticker-plush {
+  position: absolute !important;
+  display: block !important;
+  top: 8px !important;
+  right: 8px !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+  height: auto !important;
+  z-index: 4 !important;
+  transform: rotate(5deg) !important;
+  pointer-events: none !important;
+}
+.settings-panel { position: relative !important; }
+.settings-panel .sticker-tray { position: static !important; }
+.settings-panel .sticker-tray > .sticker-green {
+  position: absolute !important;
+  display: block !important;
+  top: 8px !important;
+  right: 10px !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+  height: auto !important;
+  z-index: 4 !important;
+  transform: rotate(6deg) !important;
+  pointer-events: none !important;
+}
+@container dxw (max-width:760px) {
+  .player-panel .current > .sticker-plush { top: 7px !important; right: 7px !important; width: 39px !important; max-width:39px !important; max-height:39px !important; }
+  .settings-panel .sticker-tray { position: static !important; }
+.settings-panel .sticker-tray > .sticker-green { top: 7px !important; right: 7px !important; width: 39px !important; max-width:39px !important; max-height:39px !important; }
+}
+
+/* ===== bloque de estilo original #18 id="teleprompter-height-fix" ===== */
+
+/* Aumenta de verdad la altura del papel del teleprompter */
+.player-panel .current {
+  min-height: 610px !important;
+  height: 610px !important;
+  flex: 0 0 610px !important;
+  box-sizing: border-box !important;
+}
+.player-panel .current .word {
+  min-height: 0 !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+}
+@container dxw (max-width: 760px) {
+  .player-panel .current {
+    min-height: 360px !important;
+    height: 360px !important;
+    flex: 0 0 360px !important;
+  }
+}
+
+/* ===== bloque de estilo original #19 id="teleprompter-clean-paper" ===== */
+
+/* Teleprompter: papel limpio con renglones muy suaves, sin puntitos */
+.player-panel .current {
+  background-color:#fff !important;
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 30px, #edf0e9 30px, #edf0e9 31px) !important;
+  background-size:100% 31px !important;
+  border:1px solid #e2e8dc !important;
+  box-shadow:inset 0 0 0 2px #fff !important;
+}
+.player-panel .current .word { background:transparent !important; }
+
+/* ===== bloque de estilo original #20 id="dictadox-final-details" ===== */
+
+/* Atajos discretos, pegados al teleprompter */
+.player-panel .shortcut-note{
+ display:flex; align-items:center; gap:5px; flex-wrap:wrap;
+ margin:7px 2px 5px; padding:0 0 3px;
+ color:#91a487; font-size:10px; line-height:1.25;
+ text-decoration:underline; text-decoration-color:#d9e4d0;
+ text-underline-offset:3px;
+}
+.player-panel .shortcut-chevron{font-size:15px;line-height:1;color:#86a27a;font-weight:700}
+.player-panel .shortcut-note #remaining{margin-left:auto;text-decoration:none}
+/* Encabezados centrados en pantallas pequeñas */
+@container dxw (max-width:680px){
+ .player-panel h2,.settings-panel h2{text-align:center !important;width:100% !important;margin-left:auto !important;margin-right:auto !important}
+}
+/* Todos los botones de color conservan un relieve 3D visible */
+button,.btn,.control-button{
+ border-style:solid !important;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.92),
+            inset 0 -2px 0 rgba(80,95,65,.10),
+            0 3px 0 rgba(105,135,83,.42),
+            0 5px 9px rgba(85,115,70,.13) !important;
+ transition:transform .12s ease,box-shadow .12s ease,filter .12s ease !important;
+}
+button:hover:not(:disabled),.btn:hover,.control-button:hover{
+ transform:translateY(-1px) !important;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.96),inset 0 -2px 0 rgba(80,95,65,.10),
+            0 4px 0 rgba(105,135,83,.42),0 7px 12px rgba(85,115,70,.16) !important;
+}
+button:active:not(:disabled),.btn:active,.control-button:active{
+ transform:translateY(2px) !important;
+ box-shadow:inset 0 2px 4px rgba(80,95,65,.18),0 1px 0 rgba(105,135,83,.42) !important;
+}
+
+/* ===== bloque de estilo original #21 id="buddybuddy-redesign-final" ===== */
+
+/* BuddyBuddy / retro messenger look */
+.dx-root{
+ --ink:#53664b; --muted:#84947a; --cream:#fbfff0; --paper:#fffef7;
+ --pink:#f6d9e5; --pink-deep:#d9a9bd; --mint:#e6f4cf; --yellow:#f5f7c9;
+ --line:#b9c99e; --shadow:0 3px 10px #627c4520;
+}
+.dx-root,.dx-body{min-height:100%}
+.dx-body{
+ background-color:transparent !important;
+ background-repeat:repeat !important;
+ background-position:center top !important;
+ background-attachment:fixed !important;
+}
+/* Quitamos halos, degradados y adornos superpuestos: queda solo la imagen de fondo del .dx-body. */
+.dx-body:before,.dx-body:after,main:before,main:after{display:none !important;content:none !important;background:none !important}
+main{
+ width:min(940px,calc(100% - 28px)) !important;
+ max-width:940px !important;
+ margin:0 auto 28px !important;
+ padding:0 0 22px !important;
+ display:grid !important;
+ grid-template-columns:minmax(0,1fr) !important;
+ gap:14px !important;
+ background:rgba(250,255,244,.90) !important;
+ border:1px solid #b9cda4 !important;
+ border-radius:20px !important;
+ box-shadow:0 5px 18px #597b3a20 !important;
+ overflow:visible !important;
+}
+/* La barra superior es una ventana completa, no una mini pastilla. */
+main > .browser-strip{
+ grid-column:1/-1 !important;
+ width:100% !important; max-width:none !important;
+ min-height:52px !important; height:52px !important;
+ margin:0 !important; padding:7px 15px !important;
+ display:flex !important; align-items:center !important;
+ gap:12px !important; box-sizing:border-box !important;
+ position:relative !important; z-index:30 !important;
+ border:1px solid #9dbb73 !important;
+ border-radius:19px 19px 8px 8px !important;
+ background:linear-gradient(180deg,#c9ef83 0%,#a9d95e 48%,#8fc84e 100%) !important;
+ box-shadow:inset 0 2px 3px #ffffffa8,0 2px 5px #526c3825 !important;
+}
+main > .browser-strip::before{
+ content:'http://dictadoxd.com' !important;
+ display:flex !important; align-items:center !important;
+ flex:1 1 auto !important; width:auto !important; min-width:0 !important;
+ height:34px !important; padding:0 16px !important;
+ border:1px solid #b8c9a6 !important; border-radius:18px !important;
+ background:#fbfff7 !important; color:#84947a !important;
+ font:12px/1.2 'Trebuchet MS',Arial,sans-serif !important;
+ box-shadow:inset 0 1px 3px #526c381b,0 1px 1px #ffffffaa !important;
+ white-space:nowrap !important; overflow:hidden !important;
+}
+main > .browser-strip .window-dots{order:0 !important;display:flex !important;gap:5px !important;flex:0 0 auto !important}
+main > .browser-strip .window-dots i{width:9px !important;height:9px !important;border-radius:50% !important;background:#eef8df !important;border:1px solid #8fb66a !important;box-shadow:none !important}
+main > .browser-strip .window-controls{order:2 !important;flex:0 0 auto !important;white-space:nowrap !important;color:#52743b !important;font:bold 15px/1 Arial,sans-serif !important;letter-spacing:3px !important}
+/* Header y paneles como una ventana de mensajería retro */
+header{
+ background:linear-gradient(180deg,#fafff2,#f0f8e6) !important;
+ border:1px solid #c7d9ae !important;border-radius:12px !important;
+ box-shadow:inset 0 1px 0 #fff,0 2px 6px #627c4515 !important;
+}
+header h1{color:#557b52 !important;text-shadow:1px 1px #fff !important}
+header p{color:#84947a !important}
+.text-panel,.player-panel,.settings-panel{
+ position:relative !important; overflow:visible !important;
+ background:#fbfff4 !important;
+ border:1px solid #bfd0a9 !important;
+ border-radius:15px !important;
+ box-shadow:inset 0 1px 0 #fff,0 3px 9px #627c4518 !important;
+}
+.text-panel h2,.player-panel h2,.settings-panel h2,
+.text-panel .panel-title,.player-panel .panel-title,.settings-panel .panel-title{
+ border-radius:13px !important;
+}
+button,.btn,.control-button,select,input,textarea{
+ border-radius:10px !important;
+}
+button,.btn,.control-button{
+ border-color:#b8c99f !important;
+ box-shadow:0 2px 0 #a5b98b55 !important;
+}
+textarea,input,select{
+ background:#fffef8 !important;border-color:#c4cfb4 !important;
+ color:#586b50 !important;
+}
+/* Stickers: tres únicos, uno por panel, cada uno en su propio margen exterior. */
+.sticker-tray{position:absolute !important;inset:0 !important;display:block !important;pointer-events:none !important;z-index:25 !important}
+.sticker-tray > img.sticker{
+ display:none !important;position:absolute !important;object-fit:contain !important;
+ margin:0 !important;padding:0 !important;transform:none !important;
+ max-height:48px !important;max-width:48px !important;
+}
+.text-panel .sticker-clover{
+ display:block !important;left:-18px !important;right:auto !important;
+ top:-19px !important;bottom:auto !important;width:42px !important;height:auto !important
+}
+.player-panel .sticker-plush{
+ display:block !important;right:-18px !important;left:auto !important;
+ top:-19px !important;bottom:auto !important;width:46px !important;height:auto !important
+}
+.settings-panel .sticker-green{
+ display:block !important;right:-18px !important;left:auto !important;
+ top:-19px !important;bottom:auto !important;width:42px !important;height:auto !important
+}
+/* No mostrar stickers extra ni Momonga eliminado. */
+.sticker-chat,.sticker-smile,.sticker-monkey,.sticker-chiikawa,.sticker-chef{display:none !important}
+@container dxw (max-width:680px){
+ main{width:calc(100% - 18px) !important}
+ main > .browser-strip{height:48px !important;min-height:48px !important;padding:6px 9px !important;gap:7px !important}
+ main > .browser-strip::before{height:31px !important;padding:0 10px !important;font-size:10px !important}
+ .text-panel .sticker-clover{left:-7px !important;top:-15px !important;width:34px !important}
+ .player-panel .sticker-plush{right:-7px !important;top:-15px !important;width:36px !important}
+ .settings-panel .sticker-green{right:-7px !important;top:-15px !important;width:34px !important}
+}
+
+/* Mobile: playback controls stay reachable at the bottom while scrolling. */
+@container dxw (max-width: 680px) {
+  .dx-body { padding-bottom: calc(104px + env(safe-area-inset-bottom)) !important; }
+  .player-panel .controls {
+    position: fixed !important;
+    left: 10px !important;
+    right: 10px !important;
+    bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+    z-index: 9999 !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1.12fr 1fr !important;
+    gap: 9px !important;
+    padding: 10px !important;
+    border: 2px solid #a8d987 !important;
+    border-radius: 23px !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.97), rgba(239,255,220,.96) 48%, rgba(255,239,248,.96)) !important;
+    box-shadow: 0 5px 22px rgba(73,125,54,.22), inset 0 1px 0 rgba(255,255,255,.98) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+  .player-panel .controls button {
+    min-width: 0 !important;
+    min-height: 66px !important;
+    padding: 10px 5px !important;
+    border-radius: 18px !important;
+    font-size: clamp(15px, 4cqw, 18px) !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  .player-panel .controls #play { min-height: 70px !important; }
+  .player-panel .mobile-playback-progress,
+  .player-panel .mobile-gap-control { grid-column: 1 / -1 !important; display:block !important; }
+  .player-panel .mobile-playback-progress { height:9px; overflow:hidden; border-radius:99px; background:rgba(160,205,130,.28); border:1px solid rgba(110,170,85,.48); box-shadow:inset 0 1px 2px rgba(70,110,50,.12); margin:0 2px 1px; }
+  #mobileProgressFill { width:0%; height:100%; border-radius:inherit; background:linear-gradient(90deg,#a8ed72,#d4f66e 48%,#ffb9d7 100%); transition:width .18s ease; }
+  .player-panel .mobile-gap-control { display:flex !important; align-items:center; gap:10px; padding:0 3px 2px; color:#568b45; font-size:12px; font-weight:800; }
+  .player-panel .mobile-gap-control label { white-space:nowrap; }
+  .player-panel .mobile-gap-control strong { color:#d66f9d; }
+  #mobileGap { flex:1; min-width:70px; margin:0; accent-color:#8ed35e; height:24px; touch-action:pan-x; }
+}
+.mobile-playback-progress,.mobile-gap-control { display:none; }
+
+@container dxw (max-width:680px){.header-ornament{white-space:nowrap!important;font-size:clamp(9px,2.6cqw,12px)!important;letter-spacing:0!important;max-width:100%!important}}
+
+/* ===== bloque de estilo original #22  ===== */
+
+/* Ajustes finales solicitados: barra y banner unidos, sin esquinas redondeadas. */
+main { gap:0 !important; }
+main > .browser-strip {
+  margin-bottom:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+main > header {
+  margin-top:0 !important;
+  border-radius:0 !important;
+}
+/* La barra falsa conserva el campo blanco de dirección; se simplifican los controles. */
+main > .browser-strip .window-controls { display:none !important; }
+main > .browser-strip::before { content:'http://dictadoxd.com' !important; }
+/* Dos stickers adicionales reutilizan ilustraciones ya incluidas en el archivo. */
+.text-panel .sticker-chef {
+  display:block !important; position:absolute !important;
+  right:-20px !important; top:42px !important; left:auto !important; bottom:auto !important;
+  width:34px !important; max-width:34px !important; max-height:34px !important;
+}
+.settings-panel .sticker-chiikawa {
+  display:block !important; position:absolute !important;
+  left:-20px !important; top:44px !important; right:auto !important; bottom:auto !important;
+  width:34px !important; max-width:34px !important; max-height:34px !important;
+}
+@container dxw (max-width:760px){
+  .text-panel .sticker-chef { right:-8px !important; top:34px !important; width:28px !important; max-width:28px !important; max-height:28px !important; }
+  .settings-panel .sticker-chiikawa { left:-8px !important; top:34px !important; width:28px !important; max-width:28px !important; max-height:28px !important; }
+}
+
+/* ===== bloque de estilo original #23 id="final-browser-and-timer-fix" ===== */
+
+/* Barra superior: controles de ventana visibles y esquinas superiores redondeadas. */
+main > .browser-strip{border-radius:14px 14px 0 0 !important;}
+main > .browser-strip .window-controls{display:block !important;visibility:visible !important;opacity:1 !important;}
+main > header{border-radius:0 !important;}
+/* El reloj queda por encima de TODO el recuadro del teleprompter. */
+#remainingTimeDisplay{margin:0 0 9px !important;padding:9px 12px !important;border-radius:12px 12px 0 0 !important;font-size:15px !important;}
+#remainingTimeDisplay #remaining{font-variant-numeric:tabular-nums;letter-spacing:1px;}
+
+/* ===== bloque de estilo original #24 id="timer-bop-and-rabbit-spacing" ===== */
+
+#remaining{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+#remaining:focus-visible{outline:2px solid #a9c98f;outline-offset:4px;border-radius:7px}
+@keyframes timerBop{0%{transform:scale(1)}35%{transform:scale(1.12)}65%{transform:scale(.96)}100%{transform:scale(1)}}
+#remaining.timer-bop{display:inline-block;animation:timerBop .38s cubic-bezier(.2,.8,.3,1)}
+/* Bajamos un poco el conejito para separarlo del sticker de estrellas. */
+.player-panel .sticker-plush{top:5px !important;bottom:auto !important}
+@container dxw (max-width:760px){.player-panel .sticker-plush{top:7px !important;bottom:auto !important}}
+
+/* ===== bloque de estilo original #25 id="teleprompter-height-final" ===== */
+
+/* Teleprompter un poco más largo hacia abajo para aprovechar el espacio inferior. */
+.player-panel .current { min-height: 380px !important; }
+@container dxw (max-width: 760px) {
+  .player-panel .current { min-height: 235px !important; }
+}
+
+/* ===== bloque de estilo original #26 id="dictadox-document-import-styles" ===== */
+
+.dictadox-import-area{
+  display:flex; flex-direction:column; align-items:flex-start; gap:6px;
+  margin:12px 0 14px; padding:12px 14px;
+  border:1.5px dashed #a8c98c; border-radius:14px;
+  background:rgba(255,255,255,.68);
+}
+#dictadoxImportButton{margin:0 !important;}
+.dictadox-import-help{color:#71856a; line-height:1.4;}
+.dictadox-import-status{min-height:0; color:#66885c; line-height:1.4;}
+.dictadox-import-status:empty{display:none;}
+@container dxw (max-width:760px){
+  .dictadox-import-area{padding:10px 11px;}
+}
+/* Escritorio: un pequeño margen visual entre el papel y los controles */
+@container dxw (min-width:761px){
+  .player-panel .current{margin-bottom:10px !important;}
+}
+
+/* ===== bloque de estilo original #27 id="dictadox-final-layout-tune" ===== */
+
+@container dxw (min-width: 761px) {
+  /* Levanta los dos paneles juntos y elimina el sobrante inferior. */
+  main > .workspace {
+    align-items: stretch !important;
+    transform: translateY(-5px) !important;
+  }
+  .workspace > .left-stack,
+  .workspace > .right-stack {
+    align-self: stretch !important;
+    min-height: 0 !important;
+  }
+  .workspace > .left-stack > .player-panel,
+  .workspace > .right-stack > .settings-panel {
+    box-sizing: border-box !important;
+    padding-bottom: 9px !important;
+  }
+
+  /* Más alto solamente el papel de "Tu texto". */
+  .player-panel > .current {
+    height: 660px !important;
+    min-height: 660px !important;
+    flex: 0 0 660px !important;
+    margin-bottom: 7px !important;
+    overflow-y: auto !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+  .player-panel > .current::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+  }
+
+  /* Los dos botones comparten una única fila y exactamente el mismo tamaño. */
+  .player-panel .action-buttons-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+    width: 100% !important;
+    margin: 7px 0 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .player-panel .action-buttons-row > #toggleTextEdit,
+  .player-panel .action-buttons-row > #restart {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    height: 38px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 6px 8px !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
+    line-height: 1.15 !important;
+  }
+}
+@container dxw (max-width: 760px) {
+  .player-panel .action-buttons-row {
+    display: flex !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .player-panel .action-buttons-row > #toggleTextEdit,
+  .player-panel .action-buttons-row > #restart {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 6px 5px !important;
+    font-size: 10px !important;
+    white-space: normal !important;
+  }
+}
+
+/* ===== bloque de estilo original #28 id="dictadox-alignment-and-spacing-final" ===== */
+
+@container dxw (min-width: 761px) {
+  main > .workspace {
+    transform: none !important;
+    align-items: stretch !important;
+  }
+  .workspace > .left-stack {
+    position: relative !important;
+    top: -6px !important;
+    height: calc(100% + 6px) !important;
+    min-height: 0 !important;
+    align-self: stretch !important;
+  }
+  .workspace > .right-stack {
+    position: static !important;
+    height: 100% !important;
+    align-self: stretch !important;
+  }
+  .workspace > .left-stack > .player-panel {
+    height: 100% !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    padding-bottom: 14px !important;
+  }
+  .workspace > .right-stack > .settings-panel {
+    height: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .player-panel .action-buttons-row {
+    margin-bottom: 0 !important;
+  }
+}
+
+/* ===== bloque de estilo original #29 id="dictadox-final-star-and-bottom-clearance" ===== */
+
+/* Tira de estrellas: centrada entre el encabezado y los bloques.
+   Antes tenía margen negativo (-5px) y quedaba metida en el borde del
+   encabezado y debajo de los bloques. Ahora ocupa su propio espacio y
+   tiene el mismo aire arriba y abajo, así que nada se le encima. */
+main > header { margin-bottom: 0 !important; }
+main > .star-divider {
+  display: block !important;
+  height: 25px !important;
+  margin-top: 10px !important;      /* aire entre encabezado y estrellas */
+  margin-bottom: 10px !important;   /* mismo aire entre estrellas y bloques */
+  object-fit: contain !important;
+  object-position: 50% 50% !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+@container dxw (min-width: 761px) {
+  /* Los bloques arrancan justo debajo del aire de las estrellas (sin el
+     desplazamiento de 6px que los pisaba) y conservan el colchón de 6px
+     abajo, para que ambas columnas sigan alineadas y no toquen la línea rosa. */
+  .workspace > .left-stack,
+  .workspace > .right-stack {
+    position: relative !important;
+    top: 0 !important;
+    height: calc(100% - 6px) !important;
+    min-height: 0 !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+  }
+
+  .workspace > .left-stack > .player-panel,
+  .workspace > .right-stack > .settings-panel {
+    height: 100% !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Conserva un pequeño colchón entre la fila de botones y el borde inferior. */
+  .player-panel .action-buttons-row {
+    margin-bottom: 14px !important;
+  }
+}
+
