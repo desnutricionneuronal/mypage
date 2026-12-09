@@ -10,6 +10,12 @@
 (function () {
   'use strict';
   const DX = window.DX = window.DX || {};
+  // 🔗 Dirección limpia: se sacan las etiquetas de seguimiento que agregan otros sitios (?utm_source=chatgpt.com, ?fbclid=…)
+  try {
+    const u = new URL(location.href);
+    const junk = [...u.searchParams.keys()].filter(k => /^(utm_\w+|fbclid|gclid|msclkid|ref)$/i.test(k));
+    if (junk.length) { junk.forEach(k => u.searchParams.delete(k)); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+  } catch (e) { /* nada */ }
   const LS_LIST = 'dxProfiles', LS_CUR = 'dxProfile';
   const get = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.warn('perfiles', e); } };
