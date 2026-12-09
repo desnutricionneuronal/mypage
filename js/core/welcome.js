@@ -31,9 +31,9 @@
   P.paintAvatar = async el => {
     const url = await P.picURL();
     // Sin foto: el conejito sobre un cielo celeste que llena todo el cuadro (sin bordes del ícono)
-    const bunny = DX.bunnyHeadsetImg || DX.bunnyIdleImg;
+    const bunny = DX.bunnyReadingImg || DX.bunnyHeadsetImg || DX.bunnyIdleImg;
     el.replaceChildren(url ? h('img', { src: url, alt: 'Foto de perfil' })
-      : bunny ? h('span.wl-defava.wl-defbunny', h('img', { src: bunny, alt: '', draggable: 'false' }))
+      : bunny ? h('span.wl-defava.wl-defbunny', { class: bunny === DX.bunnyReadingImg ? 'wl-defava wl-defbunny wl-bust' : 'wl-defava wl-defbunny' }, h('img', { src: bunny, alt: '', draggable: 'false' }))
       : h('span.wl-defava', { html: U.uniqIds(DX.appIcons.assistant || '') }));
   };
   P.pickPhoto = () => new Promise(resolve => {
@@ -75,8 +75,8 @@
   }
   /** Avatar de otro perfil (de la lista): su foto chiquita o el conejito. */
   const paintListAvatar = (el, p) => {
-    const bunny = DX.bunnyHeadsetImg || DX.bunnyIdleImg;
-    el.replaceChildren(p.pic ? h('img', { src: p.pic, alt: '' }) : bunny ? h('span.wl-defava.wl-defbunny', h('img', { src: bunny, alt: '', draggable: 'false' })) : h('span.wl-defava', { html: U.uniqIds(DX.appIcons.assistant || '') }));
+    const bunny = DX.bunnyReadingImg || DX.bunnyHeadsetImg || DX.bunnyIdleImg;
+    el.replaceChildren(p.pic ? h('img', { src: p.pic, alt: '' }) : bunny ? h('span.wl-defava.wl-defbunny', { class: bunny === DX.bunnyReadingImg ? 'wl-defava wl-defbunny wl-bust' : 'wl-defava wl-defbunny' }, h('img', { src: bunny, alt: '', draggable: 'false' })) : h('span.wl-defava', { html: U.uniqIds(DX.appIcons.assistant || '') }));
   };
 
   /* ---------- 👥 Nuevo perfil / cambiar de perfil (menú Inicio) ---------- */

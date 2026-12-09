@@ -384,6 +384,13 @@ html.dx-fit .win-titlebar { flex-basis: 30px; }
 .wl-defbunny::after { content: ''; position: absolute; left: -10%; right: -10%; bottom: -18%; height: 38%; border-radius: 50%; background: radial-gradient(closest-side, #a6e48a, #7ccc5e); }
 .wl-defbunny img { position: absolute; z-index: 1; left: 50%; bottom: 2%; height: 92%; width: auto; transform: translateX(-50%) scaleX(-1); object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,60,100,.3)); }
 .sm-avatar .wl-defbunny img { bottom: 0; }
+/* Conejito leyendo: retrato del torso para arriba (cabeza y un poco del libro) */
+.wl-defbunny.wl-bust img, .sm-avatar .wl-defbunny.wl-bust img { top: -13%; bottom: auto; height: 158%; transform: translateX(-50%); }
+.wl-defbunny.wl-bust::after { bottom: -16%; height: 40%; }
+/* Brillo de botón de vidrio encima (reflejo arriba + borde de luz) */
+.wl-defbunny.wl-bust::before { content: ''; position: absolute; z-index: 2; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,.08) 40%, rgba(255,255,255,0) 42%), radial-gradient(90% 45% at 50% 108%, rgba(255,255,255,.4), rgba(255,255,255,0) 70%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), inset 0 -6px 12px rgba(0,70,140,.18); }
 .wl-name { margin-top: 18px; font: 400 26px 'Segoe UI', 'Trebuchet MS', sans-serif; text-shadow: 0 1px 2px rgba(0,40,100,.9), 0 0 10px rgba(0,50,130,.6); }
 .wl-entry { margin-top: 12px; display: flex; align-items: center; gap: 8px; padding-left: 42px; /* compensa la flecha: la barra queda centrada */ }
 .wl-field { width: 230px; height: 30px; padding: 0 10px; text-align: left; cursor: pointer; border-radius: 3px; font: 13px 'Segoe UI', sans-serif; color: #5b6d80; box-sizing: border-box;

@@ -1,4 +1,4 @@
-﻿<#
+<#
   Genera una versión de UN SOLO ARCHIVO del escritorio (como el DictadoXD original):
   inserta los CSS, los JS y las imágenes (en base64) dentro del HTML.
   Uso (desde la carpeta del proyecto):
@@ -31,6 +31,8 @@ $html = [regex]::Replace($html, '(?:\.\./)?(?:apps/dictadoxd/)?img/(dx-\d+\.(web
   }
   $cache[$name]
 })
+# 4) Ícono de la pestaña -> data URI
+$html = $html.Replace('href="img/favicon.svg"', 'href="data:image/svg+xml;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $root 'img\favicon.svg'))) + '"')
 $dest = Join-Path $root $Out
 New-Item -ItemType Directory -Force (Split-Path -Parent $dest) | Out-Null
 [IO.File]::WriteAllText($dest, $html, $utf8)
