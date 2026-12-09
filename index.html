@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DictadoXD · Escritorio de estudio</title>
+<link rel="stylesheet" href="css/desktop.css">
+<link rel="stylesheet" href="css/apps.css">
+<link rel="stylesheet" href="css/study.css">
+<link rel="stylesheet" href="css/phone.css">
+</head>
+<body>
+<div id="desktop">
+  <div id="wallpaper"></div>
+  <nav id="desktop-icons" aria-label="Aplicaciones"></nav>
+  <div id="sticky-layer" aria-label="Notas adhesivas"></div>
+  <div id="window-layer"></div>
+  <div id="sticky-top-layer" aria-label="Notas adhesivas encima de las ventanas"></div>
+</div>
+
+<div id="taskbar" role="toolbar" aria-label="Barra de tareas">
+  <button id="tb-start" type="button" title="Inicio" aria-label="Inicio"><span>✿</span></button>
+  <div id="tb-tasks"></div>
+  <div id="tb-tray">
+    <div id="tb-clock"></div>
+  </div>
+</div>
+<div id="start-menu" hidden></div>
+<div id="overlay-layer"></div>
+
+<!-- =====================================================================
+     DictadoXD ORIGINAL. Esta plantilla no se muestra ni ejecuta nada por sí
+     sola: la ventana de DictadoXD la clona UNA vez dentro de su shadow root.
+     ===================================================================== -->
+<template id="tpl-dictadoxd">
+<link rel="stylesheet" href="apps/dictadoxd/dictadoxd.css">
+<link rel="stylesheet" href="apps/dictadoxd/desktop-adapter.css">
+<div class="dx-root"><div class="dx-body">
+<main>
+<div aria-hidden="true" class="browser-strip">
+<span class="window-dots"><i></i><i></i><i></i></span>
+<span aria-hidden="true" class="window-controls"><span>−</span><span>□</span><span>×</span></span>
+</div><header>
+<img alt="Conejitos decorativos" class="header-rabbits" src="apps/dictadoxd/img/dx-03.webp"/>
+<div aria-hidden="true" class="header-ornament" style="font-size:25px;letter-spacing:8px;margin-top:7px;color:#71936a;text-shadow:1px 2px white">⊹　︶︶　୨୧　︶︶　⊹</div>
+<h1>DictadoXD</h1>
+<p>yada yada yada dictado de voz yada yada con velocidad regulable yada yada,etc</p>
+</header><img alt="" aria-hidden="true" class="star-divider" src="apps/dictadoxd/img/dx-06.png"/><div class="workspace"><div class="left-stack"><section class="panel text-panel" hidden="True">
+<div class="row between">
+<h2>𖦹.✧˚Tu texto˚₊۶ৎ˙⋆</h2>
+</div>
+<div aria-hidden="true" class="sticker-tray"><img alt="" class="sticker sticker-clover" src="apps/dictadoxd/img/dx-07.png"/><img alt="" class="sticker sticker-chat" src="apps/dictadoxd/img/dx-08.png"/><img alt="Sticker verde con gorro de chef" class="sticker sticker-chef" src="apps/dictadoxd/img/dx-09.png"/></div></section><section class="panel player-panel">
+<h2>𖦹.✧˚Reproductor˚₊۶ৎ˙⋆</h2>
+<div class="controls">
+<div aria-label="Progreso de lectura" class="mobile-playback-progress"><div id="mobileProgressFill"></div></div>
+<div class="mobile-gap-control"><label for="mobileGap">Pausa <strong id="mobileGapValue">0,6 s</strong></label><input aria-label="Ajustar pausa entre palabras" id="mobileGap" max="3" min="0" step="0.1" type="range" value="0.6"/></div>
+<button id="prev" title="Paso anterior">← Anterior</button>
+<button class="primary" disabled="" id="play">▶ Reproducir</button>
+<button id="next" title="Paso siguiente">Siguiente →</button>
+</div>
+<div class="row between" style="margin-top:12px">
+<span aria-live="polite" class="status" id="status">Listo para comenzar.</span>
+</div>
+<div class="progress-wrap"><div id="progress"></div></div>
+<div class="row between small">
+<span id="position">Paso 0 de 0</span>
+<span id="percent">0 %</span>
+</div>
+<div aria-live="off" class="current">
+<div class="hint">TU TEXTO · SEGUIMIENTO DE LECTURA</div>
+<div aria-label="Texto completo con la palabra pronunciada resaltada" class="word" id="fullText">Pegá un texto para verlo acá.</div>
+<img alt="Conejito de peluche con trébol verde" class="sticker sticker-plush" src="apps/dictadoxd/img/dx-10.png"/></div><div class="shortcut-note"><span class="shortcut-chevron">›</span> Atajos: ← / → palabra anterior o siguiente · Espacio pausar / reanudar.<span id="remaining"></span></div><button class="subtle" id="toggleTextEdit" style="display:block; margin:14px auto 0;">✎ Editar texto</button><button class="subtle" id="restart">↺ Reiniciar desde el principio</button><div class="inline-text-editor" hidden="True" id="inlineTextEditor"><span class="small count" id="textStats">0 palabras · 0 caracteres</span><div class="small">Editá tu dictado y guardalo para continuar leyendo.</div>
+<div class="dictadox-import-area">
+  <input id="dictadoxDocumentInput" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
+  <button class="subtle" id="dictadoxImportButton" type="button">↑ Importar documento</button>
+  <div class="small dictadox-import-help">PDF, Word o TXT. Para Google Docs: descargalo como PDF o Word y subilo acá.</div>
+  <div class="small dictadox-import-status" id="dictadoxImportStatus" role="status" aria-live="polite"></div>
+</div>
+<textarea id="sourceText" placeholder="Pegá o escribí acá el texto que querés practicar..." spellcheck="false"></textarea><button class="subtle" id="clearText" style="margin-top:10px;" type="button">✕ Borrar texto</button><div class="row between" style="margin-top:12px">
+<span class="small">El texto queda en esta página mientras la mantengas abierta.</span>
+</div><button class="primary" id="saveTextEdit">Guardar y volver al narrador</button></div>
+<img alt="" class="sticker sticker-smile" src="apps/dictadoxd/img/dx-11.png"/></section></div><div class="right-stack"><section class="panel settings-panel">
+<h2>𖦹.✧˚Configuracion del dictado˚₊۶ৎ˙⋆</h2>
+<p class="config-intro">Primero detectamos el idioma de tu texto; después te mostramos las voces compatibles que tenga tu dispositivo.</p>
+<div class="row">
+<div class="config-block" style="flex:1 1 260px">
+<h3>Idioma del texto</h3>
+<label for="languageSelect">Idioma detectado (podés cambiarlo)</label>
+<select id="languageSelect">
+<option value="auto">Detectar automáticamente</option>
+<option value="es">Español</option><option value="en">Inglés</option>
+<option value="pt">Portugués</option><option value="fr">Francés</option>
+<option value="it">Italiano</option><option value="de">Alemán</option>
+<option value="ja">Japonés</option><option value="zh">Chino</option>
+<option value="ru">Ruso</option><option value="other">Otro idioma</option>
+</select>
+<div aria-live="polite" class="small voice-help" id="languageHelp">Esperando el texto…</div>
+</div>
+<div class="config-block" style="flex:2 1 300px">
+<h3>Voz para leerlo</h3>
+<label for="voiceSelect">Voces disponibles para ese idioma</label>
+<select id="voiceSelect"><option value="">Cargando voces...</option></select>
+<div aria-live="polite" class="small voice-help" id="voiceHelp">Las voces dependen del navegador y del sistema operativo.</div>
+</div>
+</div>
+<div class="row" style="margin-top:14px">
+<div class="config-block setting">
+<h3>Velocidad</h3>
+<label for="rate">Velocidad de pronunciación <span class="value" id="rateValue">1,0×</span></label>
+<input id="rate" max="2" min=".5" step=".05" type="range" value="1"/>
+<div class="small">×2 acelera la voz y elimina el espacio entre palabras.</div>
+</div>
+<div class="config-block setting">
+<h3>Pausas</h3>
+<label for="gap">Pausa entre palabras: <span class="value" id="gapValue">0,6 s</span></label>
+<input id="gap" max="3" min="0" step=".1" type="range" value=".6"/>
+<div class="row between small"><span>Sin pausa</span><span>3 s</span></div>
+<div class="small">Más a la izquierda = palabras más seguidas. En velocidad ×2, la pausa queda automáticamente en cero.</div>
+</div>
+</div>
+<div class="row" style="justify-content:flex-end;margin-top:14px">
+<button class="primary" id="applyChanges" type="button">Aplicar cambios</button>
+</div>
+<div aria-hidden="true" class="sticker-tray"><img alt="" class="sticker sticker-monkey" src="apps/dictadoxd/img/dx-12.png"/><img alt="" class="sticker sticker-chiikawa" src="apps/dictadoxd/img/dx-13.png"/><img alt="Personaje verde redondo" class="sticker sticker-green" src="apps/dictadoxd/img/dx-14.png"/></div></section></div></div><p class="small">La lectura utiliza las voces de síntesis de voz que ofrece el navegador y el sistema operativo. Para una mayor variedad de voces, probá abrir esta página en Chrome o Edge y revisá las voces instaladas en tu dispositivo.</p></main>
+</div></div>
+</template>
+
+<script src="js/core/util.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/data.js"></script>
+<script src="js/core/ui.js"></script>
+<script src="js/core/dnd.js"></script>
+<script src="js/core/wm.js"></script>
+<script src="js/core/stickies.js"></script>
+<script src="js/core/app-icons.js"></script>
+<script src="js/apps/dictadoxd-original.js"></script>
+<script src="js/apps/dictadoxd-app.js"></script>
+<script src="js/apps/files.js"></script>
+<script src="js/apps/viewer.js"></script>
+<script src="js/apps/notes.js"></script>
+<script src="js/apps/tasks.js"></script>
+<script src="js/core/widgets.js"></script>
+<script src="js/core/shop-art.js"></script>
+<script src="js/core/carrots.js"></script>
+<script src="js/core/bunny-needs.js"></script>
+<script src="js/apps/calendar.js"></script>
+<script src="js/core/brain.js"></script>
+<script src="js/core/bunny-art.js"></script>
+<script src="js/core/bunny-wear.js"></script>
+<script src="js/core/bunny-dirt.js"></script>
+<script src="js/core/bunny-bed-art.js"></script>
+<script src="js/core/bunny-health.js"></script>
+<script src="js/apps/bunny-pets.js"></script>
+<script src="js/apps/bunny-care.js"></script>
+<script src="js/apps/assistant.js"></script>
+<script src="js/apps/browser.js"></script>
+<script src="js/core/backup.js"></script>
+<script src="js/core/gsync.js"></script>
+<script src="js/study/ink.js"></script>
+<script src="js/study/studio.js"></script>
+<script src="js/study/notebook.js"></script>
+<script src="js/study/bunny-img.js"></script>
+<script src="js/study/productivity.js"></script>
+<script src="js/study/flashcards.js"></script>
+<script src="js/core/phone.js"></script>
+<script src="js/core/welcome.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
