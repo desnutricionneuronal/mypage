@@ -17,7 +17,9 @@
     size: { w: 1000, h: 660 }, minSize: { w: 380, h: 340 },
     create(ctx) {
       let today = U.today();
-      const st = { month: (ctx.params.date || today).slice(0, 7), day: ctx.params.date || null };
+      const isPhone = () => !!(DX.phone && DX.phone.on);
+      // En el celular siempre hay un día elegido (hoy, al abrir): su agenda se ve debajo del mes
+      const st = { month: (ctx.params.date || today).slice(0, 7), day: ctx.params.date || (isPhone() ? today : null) };
       const root = h('div.app.app-cal');
       ctx.body.append(root);
       const title = h('b.c-title');
@@ -27,17 +29,51 @@
         title,
         h('button.btn.sm.blue', { type: 'button', on: { click: () => { st.month = today.slice(0, 7); st.day = today; render(); } } }, 'Hoy'),
         h('span.grow'),
-        h('button.btn.sm', { type: 'button', title: 'Elegir qué días de la semana cursás cada materia (se ven en el calendario)', on: { click: () => subjDaysDialog() } }, '📚 Días de cada materia'),
-        h('button.btn.yellow', { type: 'button', title: 'Crear un pendiente (TP, examen…) que se entrega el día elegido', on: { click: () => newTaskOn(st.day || today) } }, '📋 ＋ Pendiente'),
-        h('button.btn.primary', { type: 'button', on: { click: () => editEvent(null, st.day || today) } }, '＋ Evento'));
+        h('button.btn.sm.c-pc', { type: 'button', title: 'Elegir qué días de la semana cursás cada materia (se ven en el calendario)', on: { click: () => subjDaysDialog() } }, '📚 Días de cada materia'),
+        h('button.btn.yellow.c-pc', { type: 'button', title: 'Crear un pendiente (TP, examen…) que se entrega el día elegido', on: { click: () => newTaskOn(st.day || today) } }, '📋 ＋ Pendiente'),
+        h('button.btn.primary.c-pc', { type: 'button', on: { click: () => editEvent(null, st.day || today) } }, '＋ Evento'),
+        // Celular: las opciones van en «⋯» para que el mes tenga lugar
+        h('button.btn.sm.c-menu', { type: 'button', title: 'Más opciones', 'aria-label': 'Más opciones', on: { click: e => { const r = e.currentTarget.getBoundingClientRect(); UI.menu(r.left, r.bottom, [
+          { icon: '📋', label: 'Nuevo pendiente', run: () => newTaskOn(st.day || today) },
+          { icon: '🎀', label: 'Nuevo evento', run: () => editEvent(null, st.day || today) },
+          '-',
+          { icon: '📚', label: 'Días de cada materia', run: () => subjDaysDialog() },
+        ]); } } }, '⋯'));
       const grid = h('div.c-grid');
       const panel = h('aside.c-panel');
-      root.append(head, h('div.c-body', h('div.c-month', h('div.c-week', WEEK.map(d => h('span', d))), grid), panel));
+      const monthBox = h('div.c-month', h('div.c-week', WEEK.map(d => h('span', d))), grid,
+        h('p.c-swipehint', '👆 Tocá un día para ver lo que tiene · deslizá a los costados para cambiar de mes'));
+      root.append(head, h('div.c-body', monthBox, panel),
+        h('button.c-fab', { type: 'button', title: 'Agregar algo al día elegido', 'aria-label': 'Agregar', on: { click: e => { const r = e.currentTarget.getBoundingClientRect(); dayMenu(st.day || today, r.left, r.top); } } }, '＋'));
+      /* Deslizar el mes con el dedo: a la izquierda = mes siguiente, a la derecha = el anterior */
+      (() => {
+        let s = null, swiped = false;
+        monthBox.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; s = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+        monthBox.addEventListener('pointermove', e => {
+          if (!s) return;
+          const dx = e.clientX - s.x, dy = e.clientY - s.y;
+          if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.3) grid.style.transform = `translateX(${dx * 0.5}px)`, grid.style.opacity = String(Math.max(0.4, 1 - Math.abs(dx) / 500));
+        });
+        const end = e => {
+          if (!s) return;
+          const dx = e.clientX - s.x, dy = e.clientY - s.y, fast = Date.now() - s.t < 300; s = null;
+          grid.style.transform = ''; grid.style.opacity = '';
+          if (Math.abs(dx) > (fast ? 40 : 80) && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; shift(dx < 0 ? 1 : -1, true); setTimeout(() => { swiped = false; }, 400); }
+        };
+        monthBox.addEventListener('pointerup', end);
+        monthBox.addEventListener('pointercancel', () => { s = null; grid.style.transform = ''; grid.style.opacity = ''; });
+        monthBox.addEventListener('click', e => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } }, true);
+      })();
 
-      function shift(n) {
+      function shift(n, anim) {
         const [y, m] = st.month.split('-').map(Number);
         const d = new Date(y, m - 1 + n, 1);
-        st.month = U.toISO(d).slice(0, 7); render();
+        st.month = U.toISO(d).slice(0, 7);
+        // En el celular, al cambiar de mes se elige su día 1 (o hoy, si es el mes actual) para que la agenda de abajo coincida
+        if (isPhone()) st.day = st.month === today.slice(0, 7) ? today : `${st.month}-01`;
+        render();
+        grid.classList.remove('c-slide-l', 'c-slide-r'); void grid.offsetWidth;
+        if (anim !== false) grid.classList.add(n > 0 ? 'c-slide-l' : 'c-slide-r');
       }
       /* 📚 Qué materia cae cada día: las materias (o carpetas) con días de clase marcados. */
       function subjOnWeekday() {
@@ -214,6 +250,7 @@
       function renderPanel() {
         U.clear(panel);
         root.classList.toggle('has-day', !!st.day);
+        if (!st.day && isPhone()) st.day = today;
         if (!st.day) { panel.append(h('div.c-panel-empty', h('div', { html: DX.appIcons.calendar }), h('b', 'Elegí un día'), h('span', 'Vas a ver sus eventos y los pendientes de esa fecha.'))); return; }
         const iso = st.day;
         const evs = S.all('events').filter(e => e.date === iso);

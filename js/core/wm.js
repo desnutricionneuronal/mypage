@@ -451,6 +451,13 @@
       DX.profile && DX.profile.newProfile ? h('button.sm-link', { type: 'button', on: { click: () => { toggleMenu(false); DX.profile.newProfile(); } } }, '👤  Nuevo perfil') : null,
       DX.profile && DX.profile.manyProfiles && DX.profile.manyProfiles() ? h('button.sm-link', { type: 'button', on: { click: () => { toggleMenu(false); DX.profile.switchProfile(); } } }, '👥  Cambiar de perfil') : null,
       DX.backup ? h('button.sm-link', { type: 'button', on: { click: () => { toggleMenu(false); DX.backup.dialog(); } } }, '💾  Copia de seguridad') : null,
+      DX.gsync ? h('button.sm-link', { type: 'button', on: { click: async () => {
+        toggleMenu(false);
+        if (!DX.gsync.loggedIn()) { DX.ui.toast('☁ Entrá con tu cuenta para sincronizar.', 'info'); return; }
+        DX.ui.toast('☁ Sincronizando…', 'info');
+        await DX.gsync.syncNow();
+        DX.ui.toast(DX.gsync.state === 'ok' ? `☁ ${DX.gsync.msg || 'Todo al día.'}` : `☁ ${DX.gsync.msg || 'No se pudo sincronizar.'}`, DX.gsync.state === 'ok' ? 'ok' : 'error');
+      } } }, '☁  Sincronizar ahora') : null,
       DX.gsync ? h('button.sm-link', { type: 'button', on: { click: () => { toggleMenu(false); DX.gsync.filesDialog(); } } }, '📂  Mis archivos en la nube') : null,
       h('div.sm-storage', { id: 'sm-storage' }),
       DX.gsync ? h('button.sm-power', { type: 'button', title: 'Cerrar sesión y volver a la pantalla de inicio', on: { click: () => { toggleMenu(false); DX.gsync.signOut(); } } }, h('span.sm-power-ic', '⏻'), h('span', 'Apagar')) : null);

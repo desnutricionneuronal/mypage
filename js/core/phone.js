@@ -88,6 +88,7 @@
     navBar();
     moreAppsTile();
     editIcons();
+    orderWatch();
     fitHomeWatch();
     longPress();
     backButton();
@@ -182,23 +183,96 @@
   }
   P.closeSheet = closeSheet;
 
+  /* ---------- Apps abiertas: baraja de tarjetas, como en un celular ----------
+     Deslizá a los costados para verlas · tocá una para abrirla · deslizala hacia arriba para cerrarla. */
+  /** Copia «foto» de la ventana (sin videos ni páginas incrustadas, que se recargarían). */
+  function snapshot(w) {
+    const c = w.cloneNode(true);
+    c.classList.remove('minimized', 'win-opening', 'active');
+    c.removeAttribute('id'); c.style.zIndex = ''; c.style.transform = 'none'; c.setAttribute('aria-hidden', 'true'); c.inert = true;
+    c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    c.querySelectorAll('iframe, video, audio, object, embed').forEach(x => x.replaceWith(h('div.ph-snap-media')));
+    const src = w.querySelectorAll('canvas'), dst = c.querySelectorAll('canvas');
+    dst.forEach((cv, i) => { try { const img = new Image(); img.src = src[i].toDataURL(); img.style.cssText = cv.style.cssText; img.className = cv.className; img.width = cv.width; img.height = cv.height; cv.replaceWith(img); } catch (e) { /* lienzo protegido */ } });
+    const si = w.querySelectorAll('input, textarea'), di = c.querySelectorAll('input, textarea');
+    di.forEach((x, i) => { if (si[i]) x.value = si[i].value; });
+    return c;
+  }
   function openApps() {
-    const wins = [...document.querySelectorAll('#window-layer > .win')].sort((a, b) => (b.style.zIndex || 0) - (a.style.zIndex || 0));
-    const list = wins.map(w => {
+    closeSheet();
+    const wins = [...document.querySelectorAll('#window-layer > .win')].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0));
+    const navH = (document.getElementById('ph-nav') || { offsetHeight: 48 }).offsetHeight;
+    const vw = innerWidth, vh = innerHeight, availH = vh - navH - 150;
+    const ratio = vh / vw;
+    const cw = Math.round(Math.min(vw * 0.74, 340, availH / ratio)), ch = Math.round(cw * ratio), scale = cw / vw;
+    const track = h('div.ph-deck-track');
+    const deck = h('div#ph-deck', { dataset: { kind: 'open' }, role: 'dialog', 'aria-label': 'Apps abiertas', style: { '--card-w': `${cw}px`, '--card-h': `${ch}px` } },
+      h('div.ph-deck-head', h('b', 'Apps abiertas'), h('span.ph-deck-count')),
+      track,
+      h('div.ph-deck-foot',
+        h('span.ph-deck-hint', 'Deslizá a los costados · tocá para abrir · deslizá hacia arriba para cerrar'),
+        h('button.ph-deck-all', { type: 'button', on: { click: async () => {
+          for (const w of [...document.querySelectorAll('#window-layer > .win')]) await DX.wm.close(w.dataset.win);
+          closeSheet();
+        } } }, '✕ Cerrar todas')));
+    const count = () => {
+      const n = track.querySelectorAll('.ph-card').length;
+      deck.querySelector('.ph-deck-count').textContent = n ? `${n}` : '';
+      if (!n) { U.clear(track); track.append(h('p.ph-deck-empty', 'No hay apps abiertas.', h('br'), 'Tocá un ícono del inicio para abrir una.')); deck.querySelector('.ph-deck-all').hidden = true; deck.querySelector('.ph-deck-hint').hidden = true; }
+    };
+    for (const w of wins) {
       const def = appDef(w.dataset.app) || { title: w.getAttribute('aria-label'), icon: '' };
       const title = (w.querySelector('.win-title') || {}).textContent || def.title;
-      return h('div.ph-open-card',
-        h('button.ph-open-go', { type: 'button', on: { click: () => { closeSheet(); DX.wm.focus(w.dataset.win); } } },
-          h('span.ph-open-ic', { html: U.uniqIds(def.icon || '') }), h('span', title)),
-        h('button.ph-open-x', { type: 'button', title: 'Cerrar la app', 'aria-label': `Cerrar ${title}`, on: { click: e => {
-          DX.wm.close(w.dataset.win);
-          if (!w.isConnected) { const c = e.target.closest('.ph-open-card'); c.remove(); if (!sheet.querySelector('.ph-open-card')) openApps(); }
-        } } }, '✕'));
-    });
-    openSheet('open', 'Apps abiertas', list.length ? h('div.ph-open-list', list)
-      : h('p.ph-empty', 'No hay apps abiertas. Tocá un ícono del inicio para abrir una.'));
+      const shot = h('div.ph-card-shot', h('div.ph-card-scale', { style: { width: `${vw}px`, height: `${vh}px`, transform: `scale(${scale})` } }, snapshot(w)));
+      const card = h('div.ph-card', { role: 'button', tabindex: '0', 'aria-label': `Abrir ${title}` },
+        h('div.ph-card-head', h('span.ph-card-ic', { html: U.uniqIds(def.icon || '') }), h('span.ph-card-t', title),
+          h('button.ph-card-x', { type: 'button', 'aria-label': `Cerrar ${title}`, on: { click: e => { e.stopPropagation(); dismiss(card, w); } } }, '✕')),
+        shot);
+      swipeUp(card, () => dismiss(card, w), () => { closeSheet(); DX.wm.focus(w.dataset.win); });
+      track.append(card);
+    }
+    async function dismiss(card, w) {
+      card.classList.add('gone');
+      await DX.wm.close(w.dataset.win);
+      if (w.isConnected) { card.classList.remove('gone'); card.style.transform = ''; return; }   // no se cerró (por ej. preguntó y dijiste que no)
+      card.style.width = card.offsetWidth + 'px';
+      requestAnimationFrame(() => card.classList.add('shrink'));
+      setTimeout(() => { card.remove(); count(); }, 230);
+    }
+    sheet = deck;
+    document.body.append(deck);
+    root.classList.add('ph-sheet-open');
+    count();
+    pushBack();
+    // Arranca mostrando la última app usada; si hay otra al frente, se ve la siguiente asomándose
+    requestAnimationFrame(() => { const first = track.querySelector('.ph-card'); if (first) track.scrollLeft = 0; });
   }
-
+  /** Tarjeta: toque = abrir · arrastrarla hacia arriba = cerrar (de costado, la baraja se desliza sola). */
+  function swipeUp(card, onClose, onOpen) {
+    let s = null;
+    card.addEventListener('pointerdown', e => { if (e.target.closest('.ph-card-x')) return; s = { x: e.clientX, y: e.clientY, t: Date.now(), dy: 0, mode: null, id: e.pointerId }; });
+    card.addEventListener('pointermove', e => {
+      if (!s) return;
+      const dx = e.clientX - s.x, dy = e.clientY - s.y;
+      if (!s.mode && Math.hypot(dx, dy) > 8) {
+        s.mode = Math.abs(dy) > Math.abs(dx) && dy < 0 ? 'up' : 'side';
+        if (s.mode === 'up') { try { card.setPointerCapture(s.id); } catch (err) { /* nada */ } card.classList.add('dragging'); }
+      }
+      if (s.mode === 'up') { s.dy = Math.min(0, dy); card.style.transform = `translateY(${s.dy}px)`; card.style.opacity = String(Math.max(0.2, 1 + s.dy / 400)); }
+    });
+    const end = e => {
+      if (!s) return;
+      const st = s; s = null; card.classList.remove('dragging');
+      if (st.mode === 'up') {
+        const fast = st.dy < -40 && Date.now() - st.t < 250;
+        if (st.dy < -card.offsetHeight * 0.28 || fast) { card.style.transform = `translateY(${-innerHeight}px)`; card.style.opacity = '0'; onClose(); }
+        else { card.style.transform = ''; card.style.opacity = ''; }
+      } else if (!st.mode && e.type === 'pointerup') onOpen();
+    };
+    card.addEventListener('pointerup', end);
+    card.addEventListener('pointercancel', () => { if (s && s.mode === 'up') { card.style.transform = ''; card.style.opacity = ''; card.classList.remove('dragging'); } s = null; });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter') onOpen(); if (e.key === 'Delete') onClose(); });
+  }
   /* ---------- Ícono «Más aplicaciones» al final del inicio ---------- */
   function moreAppsTile() {
     const tile = h('button.ph-more', { type: 'button', title: 'Más aplicaciones', on: { click: openMore } },
@@ -208,37 +282,112 @@
       h('span.desk-icon-label', 'Más aplicaciones'));
     document.getElementById('desktop-icons').append(tile);
   }
-  /* ---------- Mantener apretado un ícono del inicio: tiembla y aparece la ✕ ----------
-     ✕ = quitarlo del inicio (sigue en «Más aplicaciones»). Tocar en cualquier otro lado = vuelve a la normalidad. */
+  /* ---------- Orden de los íconos del inicio (como en un celular) ----------
+     Se guarda la lista de apps en orden (Configuración › phoneIconOrder) y se aplica con «order» de la grilla. */
+  const homeIcons = () => [...document.querySelectorAll('#desktop-icons .desk-icon')];
+  function applyOrder() {
+    const order = S.setting('phoneIconOrder', []) || [];
+    homeIcons().forEach((el, i) => { const k = order.indexOf(el.dataset.app); el.style.order = String(k < 0 ? 1000 + i : k); });
+    const more = document.querySelector('#desktop-icons .ph-more'); if (more) more.style.order = '99999';
+  }
+  const visualOrder = () => homeIcons().sort((a, b) => (+a.style.order || 0) - (+b.style.order || 0));
+  function orderWatch() {
+    applyOrder();
+    new MutationObserver(() => applyOrder()).observe(document.getElementById('desktop-icons'), { childList: true });
+    S.on(ch => { if (ch.has('settings:phoneIconOrder')) applyOrder(); });
+  }
+
+  /* ---------- Mantener apretado un ícono del inicio: tiembla, aparece la ✕ y se puede ARRASTRAR ----------
+     Sin soltar el dedo, arrastralo a otro lugar del inicio (los demás se corren). Soltado, queda en modo edición:
+     ✕ = quitarlo del inicio (sigue en «Más aplicaciones»); tocar y arrastrar otro ícono lo mueve; tocar afuera = listo. */
   function editIcons() {
     let active = null, swallowUntil = 0;
-    const stop = () => { if (!active) return; active.classList.remove('ph-jiggle'); document.querySelectorAll('.ph-x, .ph-unpin').forEach(x => x.remove()); active = null; };
-    document.addEventListener('contextmenu', e => {
-      if (!P.on) return;
-      const ic = e.target.closest && e.target.closest('#desktop-icons .desk-icon'); if (!ic) return;
-      e.preventDefault(); e.stopImmediatePropagation();
-      stop(); active = ic; ic.classList.add('ph-jiggle');
+    let press = null;   // { ic, x, y } dedo apoyado sobre un ícono en modo edición
+    let drag = null;    // { ic, ghost, dx, dy }
+    const clearDeco = () => document.querySelectorAll('.ph-x, .ph-unpin').forEach(x => x.remove());
+    const stop = () => {
+      if (!active) return;
+      document.querySelectorAll('.ph-jiggle').forEach(x => x.classList.remove('ph-jiggle'));
+      clearDeco(); active = null; press = null; root.classList.remove('ph-editing');
+    };
+    function decorate(ic) {
+      clearDeco();
       const def = appDef(ic.dataset.app);
       ic.querySelector('.desk-icon-img').append(h('span.ph-x', { role: 'button', 'aria-label': `Quitar ${def ? def.title : 'la app'} del inicio` }, '✕'));
       // Botón «Desanclar del inicio» flotando debajo del ícono (fijo en pantalla, sin que lo corte el inicio)
       const r = ic.getBoundingClientRect(), pill = h('span.ph-unpin', { role: 'button' }, 'Desanclar del inicio');
       document.body.append(pill);
-      const w = pill.offsetWidth, nav = (document.getElementById('ph-nav') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
+      const w = pill.offsetWidth, navTop = (document.getElementById('ph-nav') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
       pill.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2))}px`;
-      pill.style.top = `${r.bottom + 6 + pill.offsetHeight > nav - 4 ? r.top - pill.offsetHeight - 6 : r.bottom + 6}px`;
+      pill.style.top = `${r.bottom + 6 + pill.offsetHeight > navTop - 4 ? r.top - pill.offsetHeight - 6 : r.bottom + 6}px`;
+    }
+    function startDrag(x, y) {
+      const ic = press.ic, r = ic.getBoundingClientRect();
+      clearDeco();
+      const ghost = ic.cloneNode(true);
+      ghost.classList.remove('ph-jiggle'); ghost.classList.add('ph-ghost'); ghost.removeAttribute('id');
+      Object.assign(ghost.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, order: '' });
+      document.body.append(ghost);
+      ic.classList.add('ph-drag-src');
+      drag = { ic, ghost, dx: x - r.left, dy: y - r.top };
+      if (navigator.vibrate) try { navigator.vibrate(10); } catch (err) { /* sin vibración */ }
+    }
+    function moveDrag(x, y) {
+      drag.ghost.style.left = `${x - drag.dx}px`; drag.ghost.style.top = `${y - drag.dy}px`;
+      // ¿Sobre qué ícono está el dedo? Ese lugar pasa a ser el del ícono arrastrado
+      const list = visualOrder().filter(el => !el.hidden);
+      const over = list.find(el => { if (el === drag.ic) return false; const r = el.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
+      if (!over) return;
+      const all = visualOrder(), from = all.indexOf(drag.ic), to = all.indexOf(over);
+      all.splice(from, 1); all.splice(to, 0, drag.ic);
+      all.forEach((el, i) => { el.style.order = String(i); });
+    }
+    function endDrag() {
+      const { ic, ghost } = drag; drag = null;
+      const r = ic.getBoundingClientRect();
+      ghost.style.transition = 'left .16s, top .16s, transform .16s'; ghost.style.left = `${r.left}px`; ghost.style.top = `${r.top}px`; ghost.style.transform = 'none';
+      setTimeout(() => { ghost.remove(); ic.classList.remove('ph-drag-src'); }, 170);
+      S.setSetting('phoneIconOrder', visualOrder().map(el => el.dataset.app)).catch(() => {});
+      stop();
+    }
+
+    document.addEventListener('contextmenu', e => {
+      if (!P.on) return;
+      const ic = e.target.closest && e.target.closest('#desktop-icons .desk-icon'); if (!ic) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (drag) return;
+      stop(); active = ic; root.classList.add('ph-editing');
+      homeIcons().forEach(el => el.classList.add('ph-jiggle'));
+      decorate(ic);
+      press = { ic, x: e.clientX, y: e.clientY };   // el dedo sigue apoyado: si se mueve, empieza a arrastrar
       if (navigator.vibrate) try { navigator.vibrate(20); } catch (err) { /* sin vibración */ }
     }, true);
     document.addEventListener('pointerdown', e => {
       if (!active) return;
       e.preventDefault(); e.stopImmediatePropagation(); swallowUntil = Date.now() + 700;
-      if (e.target.closest && e.target.closest('.ph-x, .ph-unpin')) { const id = active.dataset.app; stop(); DX.wm.setIconHidden(id, true); }
+      if (e.target.closest && e.target.closest('.ph-x, .ph-unpin')) { const id = active.dataset.app; stop(); DX.wm.setIconHidden(id, true); return; }
+      const ic = e.target.closest && e.target.closest('#desktop-icons .desk-icon');
+      if (ic) { press = { ic, x: e.clientX, y: e.clientY, fresh: true }; if (ic !== active) { active = ic; decorate(ic); } }
       else stop();
     }, true);
+    document.addEventListener('pointermove', e => {
+      if (!P.on) return;
+      // En el celular los íconos no se arrastran «como en la compu» (eso lo hace este modo)
+      if (e.target.closest && e.target.closest('#desktop-icons .desk-icon')) e.stopPropagation();
+      if (drag) { e.preventDefault(); moveDrag(e.clientX, e.clientY); return; }
+      if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 8) { startDrag(e.clientX, e.clientY); moveDrag(e.clientX, e.clientY); }
+    }, true);
+    const up = e => {
+      if (drag) { e.stopPropagation(); swallowUntil = Date.now() + 700; endDrag(); return; }
+      if (press && press.fresh && e.type === 'pointerup') { press = null; stop(); return; }   // tocó un ícono sin moverlo: sale del modo
+      press = null;
+    };
+    document.addEventListener('pointerup', up, true);
+    document.addEventListener('pointercancel', up, true);
     // El toque que sale del modo (o que tocó la ✕) no abre nada
     document.addEventListener('click', e => { if (Date.now() < swallowUntil) { swallowUntil = 0; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
     P.stopEditIcons = stop;
   }
-
   /** «Más aplicaciones»: TODAS las apps. Mantener apretada una → anclarla al inicio (o quitarla). */
   function openMore() {
     const hidden = DX.wm.hiddenIcons ? DX.wm.hiddenIcons() : [];
@@ -266,6 +415,9 @@
     if (menu) { menu.remove(); return true; }
     if (closeSheet()) return true;
     if (dlg) { dlg.click(); return true; }
+    // Dentro de una app, primero su propio «volver» (por ejemplo, de una nota a la lista de Notas)
+    const inApp = document.querySelector('#window-layer > .win.active:not(.minimized) [data-ph-back]');
+    if (inApp && inApp.offsetParent) { inApp.click(); return true; }
     if (DX.wm.activeId && DX.wm.activeId()) { home(); return true; }
     return false;
   }
@@ -374,6 +526,12 @@
           DX.bunnySound ? row('🔔', 'Sonido', 'Cuando el pet te habla', sw(DX.bunnySound.on(), v => DX.bunnySound.setOn(v))) : null,
           DX.setBunnyCare ? row('🧼', 'Cuidados', 'Hambre, limpieza, energía y diversión', sw(DX.bunnyCareOn(), v => DX.setBunnyCare(v))) : null),
         group('Datos',
+          DX.gsync && DX.gsync.loggedIn() ? row('☁', 'Sincronizar ahora', 'Sube lo nuevo de este celular y trae lo de la compu (también se hace solo)', go('Sincronizar', async e => {
+            const b = e && e.currentTarget; if (b) { b.disabled = true; b.textContent = '…'; }
+            await DX.gsync.syncNow();
+            if (b) { b.disabled = false; b.textContent = 'Sincronizar ›'; }
+            DX.ui.toast(DX.gsync.state === 'ok' ? `☁ ${DX.gsync.msg || 'Todo al día.'}` : `☁ ${DX.gsync.msg || 'No se pudo sincronizar.'}`, DX.gsync.state === 'ok' ? 'ok' : 'error');
+          })) : null,
           DX.gsync && DX.gsync.loggedIn() ? row('📂', 'Mis archivos en la nube', 'Ver, descargar o borrar', go('Abrir', () => DX.gsync.filesDialog())) : null,
           DX.gsync && DX.gsync.loggedIn() ? row('⏻', 'Cerrar sesión', DX.gsync.account(), go('Salir', () => DX.gsync.signOut())) : null,
           DX.backup ? row('💾', 'Copia de seguridad', 'Exportar o importar todo', go('Abrir', () => DX.backup.dialog())) : null));

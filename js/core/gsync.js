@@ -40,8 +40,10 @@
     const prev = pendingMeta.get(`${s}/${id}`); if (prev && prev.t >= t) t = prev.t + 1;
     pendingMeta.set(`${s}/${id}`, del ? { t, del: 1 } : { t });
     clearTimeout(flushT); flushT = setTimeout(flushMeta, 400);
-    if (G.enabled()) schedule(12000);
+    unsent = true;
+    if (G.enabled()) schedule(3000);   // pronto: en el celular la página puede quedar dormida al cambiar de app
   }
+  let unsent = false;   // hay cambios de acá que todavía no se subieron
   /** Se lee y se escribe junto (por si hay otra pestaña abierta anotando cambios). */
   function flushMeta() {
     if (!pendingMeta.size) return;
@@ -213,7 +215,7 @@
   const remoteIdx = new Map(); // store → índice remoto ya mezclado {recs}
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-  async function syncStore(s, files, dirty) {
+  async function syncStore(s, files, dirty, retry) {
     const D = G._drive;
     const f = files.filter(x => x.name === idxName(s)).sort((a, b) => String(b.modifiedTime).localeCompare(String(a.modifiedTime)))[0];
     let remote = remoteIdx.get(s);
@@ -269,6 +271,12 @@
     for (const id of dropBlobs) { const bf = byName.get(blobName(id)); if (bf && upload) await D.remove(bf.id).catch(() => {}); }
     { const cur = ls.get(LS.meta, {}); for (const k in upd) if (!cur[k] || cur[k].t <= upd[k].t) cur[k] = upd[k]; ls.set(LS.meta, cur); }   // sin pisar lo anotado mientras tanto
     if (upload) {
+      // ¿El otro dispositivo subió este mismo índice mientras mezclábamos? Entonces se vuelve a mezclar con lo suyo
+      // (si no, se pisaría lo que acaba de subir, por ejemplo una nota hecha en el celular).
+      if (!retry) {
+        const now = (await D.list()).filter(x => x.name === idxName(s)).sort((a, b) => String(b.modifiedTime).localeCompare(String(a.modifiedTime)))[0];
+        if (now && (!f || now.modifiedTime !== f.modifiedTime)) { remoteIdx.delete(s); const fresh = (await D.list()); return syncStore(s, fresh, dirty, true); }
+      }
       const r = await D.put(idxName(s), new Blob([JSON.stringify(out)], { type: 'application/json' }), f && f.id);
       if (r && r.modifiedTime) seen.set(idxName(s), r.modifiedTime);
     }
@@ -287,6 +295,7 @@
         if (interactive) await getToken();
         setState('syncing', 'Sincronizando…');
         dirtyStores();
+        unsent = false;
         const files = await G._drive.list();
         let changed = false;
         const list = STORES();
@@ -302,6 +311,7 @@
         setState('ok', metaWarn || (changed ? 'Se trajeron cambios del otro dispositivo.' : 'Todo al día.'));
         if (changed) { if (DX.wm && DX.wm.applyWallpaper) DX.wm.applyWallpaper(); }
       } catch (e) {
+        unsent = true;   // se reintenta en la próxima
         console.warn('dxsync', e);
         setState(e.auth ? 'auth' : 'error', e.message || String(e));
       } finally {
@@ -403,8 +413,15 @@
     started = true;
     setState('ok', '');
     schedule(1500);
-    setInterval(() => { if (G.loggedIn()) schedule(0); }, 120000);
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && G.loggedIn()) schedule(500); });
+    setInterval(() => { if (G.loggedIn() && document.visibilityState === 'visible') schedule(0); }, 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (!G.loggedIn()) return;
+      if (document.visibilityState === 'visible') schedule(500);
+      // Al salir de la página (cambiar de app en el celular, cerrar la pestaña): lo pendiente se sube YA
+      else { flushMeta(); if (unsent) { clearTimeout(timer); syncNow(false); } }
+    });
+    window.addEventListener('focus', () => { if (G.loggedIn()) schedule(500); });
+    window.addEventListener('pagehide', () => { flushMeta(); if (unsent && G.loggedIn()) syncNow(false); });
     window.addEventListener('online', () => { if (G.loggedIn()) schedule(500); });
   }
   setTimeout(start, 0);

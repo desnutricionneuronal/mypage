@@ -36,7 +36,7 @@
       const li = e.target.closest && e.target.closest('ul.chk > li');
       if (!li) return null;
       const r = li.getBoundingClientRect();
-      return e.clientX - r.left <= 24 ? li : null;
+      return e.clientX - r.left <= (DX.phone && DX.phone.on ? 40 : 24) ? li : null;   // en el celular, más lugar para el dedo
     },
     toggle(li) { li.dataset.done = li.dataset.done === 'true' ? 'false' : 'true'; },
   };
@@ -61,7 +61,9 @@
       const grid = h('div.n-grid');
       list.append(h('div.n-top',
         h('button.btn.primary.sm', { type: 'button', on: { click: () => newNote() } }, '＋ Nueva nota'),
-        search, folderSel), grid);
+        search, folderSel), grid,
+        // Celular: botón redondo «＋» abajo a la derecha, a mano del pulgar
+        h('button.n-fab', { type: 'button', title: 'Nueva nota', 'aria-label': 'Nueva nota', on: { click: () => newNote() } }, '＋'));
 
       function renderFolders() {
         const cur = st.folder;
@@ -151,6 +153,7 @@
         editor = buildEditor(n);
         root.classList.add('editing');
         renderGrid();
+        editor.isNew = !!isNew;
         if (isNew) editor.focusTitle();
       }
       function buildEditor(n0) {
@@ -218,6 +221,9 @@
           tb('🖍', 'Resaltar', () => exec('hiliteColor', '#fff1a6')),
           tb('🖼', 'Insertar imagen', () => imgIn.click()),
           tb('⌫', 'Quitar formato', () => exec('removeFormat')),
+          h('span.tsep'),
+          tb('↶', 'Deshacer (Ctrl+Z)', () => exec('undo')),
+          tb('↷', 'Rehacer (Ctrl+Y)', () => exec('redo')),
           imgIn);
 
         body.addEventListener('input', change);
@@ -252,22 +258,35 @@
 
         const colors = h('div.n-colors', NOTE_COLORS.map(c => h('button.n-color', { type: 'button', title: 'Color de la nota', class: `n-color${(n.color || '#fffdf2') === c ? ' on' : ''}`, style: { background: c },
           on: { click: e => { n.color = c; editorBox.style.setProperty('--note-bg', c); colors.querySelectorAll('.n-color').forEach(b => b.classList.toggle('on', b === e.currentTarget)); change(); } } })));
-        const pinBtn = h('button.btn.sm', { type: 'button', on: { click: async () => { const cur = S.get('notes', id); if (!cur) return; await D.saveNote({ ...cur, pinned: !cur.pinned }); paintPin(); } } });
+        const pinBtn = h('button.btn.sm.n-pc', { type: 'button', on: { click: async () => { const cur = S.get('notes', id); if (!cur) return; await D.saveNote({ ...cur, pinned: !cur.pinned }); paintPin(); } } });
         const paintPin = () => { const cur = S.get('notes', id); pinBtn.textContent = cur && cur.pinned ? '⭐ Fijada' : '☆ Fijar'; pinBtn.title = cur && cur.pinned ? 'Dejar de fijarla arriba' : 'Mostrarla primero en la lista'; };
         paintPin();
 
         editorBox.append(
           h('div.n-ed-head',
-            h('button.btn.sm.blue.n-back', { type: 'button', on: { click: () => { saveSoon.flush(); root.classList.remove('editing'); markEditing(null); } } }, '← Notas'),
+            h('button.btn.sm.blue.n-back', { type: 'button', 'data-ph-back': '1', on: { click: () => {
+              saveSoon.flush(); root.classList.remove('editing'); markEditing(null);
+              if (editor && editor.id === id && editor.isNew && !title.value.trim() && !body.textContent.trim() && !body.querySelector('img')) { closeEditor(); D.deleteItems([{ kind: 'note', id }]).catch(() => {}); }
+            } } }, '← Notas'),
             h('span.n-where', h('span.small', 'En'), where),
             h('span.grow'), saved,
-            h('button.btn.sm.yellow', { type: 'button', title: 'Pegarla como nota adhesiva en el escritorio', on: { click: () => { saveSoon.flush(); DX.stickies.add(id); } } }, '📌 Al escritorio'),
+            h('button.btn.sm.n-more', { type: 'button', title: 'Más opciones', 'aria-label': 'Más opciones', on: { click: e => {
+              saveSoon.flush(); const cur = S.get('notes', id) || {}; const r = e.currentTarget.getBoundingClientRect();
+              UI.menu(r.left, r.bottom, [
+                { label: cur.pinned ? 'Dejar de fijarla arriba' : 'Fijarla arriba de la lista', icon: '⭐', run: () => pinBtn.click() },
+                { label: 'Al escritorio (adhesiva)', icon: '📌', run: () => DX.stickies.add(id) },
+                DX.linkToTasks ? { label: 'Vincular con pendientes…', icon: '📎', run: () => DX.linkToTasks([{ kind: 'note', id }]) } : null,
+                '-',
+                { label: 'Eliminar nota', icon: '🗑', danger: true, run: () => removeNote(id) },
+              ]);
+            } } }, '⋯'),
+            h('button.btn.sm.yellow.n-pc', { type: 'button', title: 'Pegarla como nota adhesiva en el escritorio', on: { click: () => { saveSoon.flush(); DX.stickies.add(id); } } }, '📌 Al escritorio'),
             pinBtn,
-            h('button.btn.sm.danger', { type: 'button', title: 'Eliminar nota', on: { click: () => removeNote(id) } }, '🗑')),
+            h('button.btn.sm.danger.n-pc', { type: 'button', title: 'Eliminar nota', on: { click: () => removeNote(id) } }, '🗑')),
           title, toolbar, body,
           h('div.n-ed-foot', h('span.small', 'Color'), colors, h('span.grow'),
-            DX.linkToTasks ? h('button.btn.sm', { type: 'button', on: { click: () => { saveSoon.flush(); DX.linkToTasks([{ kind: 'note', id }]); } } }, '📎 Vincular con pendientes') : null,
-            h('button.btn.sm', { type: 'button', on: { click: () => { saveSoon.flush(); closeEditor(); } } }, 'Cerrar')));
+            DX.linkToTasks ? h('button.btn.sm.n-pc', { type: 'button', on: { click: () => { saveSoon.flush(); DX.linkToTasks([{ kind: 'note', id }]); } } }, '📎 Vincular con pendientes') : null,
+            h('button.btn.sm.n-pc', { type: 'button', on: { click: () => { saveSoon.flush(); closeEditor(); } } }, 'Cerrar')));
 
         // Cambios hechos desde otro lado (una adhesiva, el asistente, otra pestaña)
         const unsubE = S.on(ch => {
